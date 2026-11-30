@@ -1,0 +1,32 @@
+{
+  "label": "nob-optimization-equivalence",
+  "steps": 100,
+  "files": 22,
+  "all_files_byte_identical": true,
+  "max_absolute_error": 0,
+  "history_equal_except_cpu_timing": true,
+  "sha256": {
+    "amx.csv": "b6c405f4a232adc14895b2df626b910442b279a6f3cb27034f8a8069244e89a9",
+    "rey.csv": "49c493be2069305ebbf54941704191f3d34ed9797c92b28dcdf55a481e9f4b6c",
+    "nu6.csv": "11be601ac79c650b4d84e826fa02f363cacff4a52b51e9fbe9ca558fd6c9d335",
+    "nu5.csv": "d603e2302322af18cb3f23c208149edc6c570203b88467b4297e4b2c1ac5759a",
+    "rsd.csv": "b7e20b1edbc172cbabba1564e6068168652772694a795ea6f52adeec95850788",
+    "pth.csv": "e6de9393010febd8a83277f3e76f2a0af9fb5c5d4616484dca377603063b0bc9",
+    "favg/afl.xyz": "c7ab730a4cdefa66734c93a0f07752ea04e738c8345f8f1d02718138530939cd",
+    "mntr/mnt.09.csv": "2e3bac50d7ecb342e77d1b55f4b319adc9f1dba5e0eedc2c04fb65bef13fbe1c",
+    "mntr/mnt.08.csv": "57db91ad8474cde2aee3b99088bf4786b406cae56b9800f7711c9421d3dd940f",
+    "mntr/mnt.06.csv": "fd2301d31b564488d4a445ea84c65cebaa41396e840c3d0c68dfb8c4393140c4",
+    "mntr/mnt.07.csv": "7750933c678f6c7a1561fd8737ff6e5f34242e2ad87e45cc4adf1c7f3feabc3f",
+    "mntr/mnt.03.csv": "328a4bcb4ebb87cfbf1c49e91521660853a37040b77a304466b4042e94c9dc7f",
+    "mntr/mnt.05.csv": "8e553fe63189192dd218b50b6217cb60b5c3c6a76d8889b3cd20062cdae42dca",
+    "mntr/mnt.04.csv": "c5541cf3305df0772c45d9aa84579c67684cf80d29e0f2a72c292560e708e12c",
+    "mntr/mnt.02.csv": "1c6f57f3a6adb0f868272e7b1652a1d57768b6789332eba43a9611349f1085fa",
+    "mntr/mnt.01.csv": "f80ae2adeb5bd3fc98717cc046226714e7aae54e26abb059fde5e17b619a4042",
+    "rstt/rstt.0000.bin": "0d22b03c7574da07c4b824df78d801b34f92252e82d47d668c086b3daff9b992",
+    "rstt/rstt.0001.bin": "b821dfaddd206df7908507f9d1b3c06bfb247d0ed7836a8e1943c71204f638f5",
+    "rstt/rstt.0003.bin": "d0d4d1b41fe7ff5b274db02d4f6d53c531f2c42d2f12367e083c9f8f90101393",
+    "rstt/rstt.0002.bin": "e445bf4af64f7dfd30abf798107b4bde9f76a3228eb3b85904fe7a5c5370682a",
+    "flow/fl00050.q": "e9a37d414283dc8fa377de80a2b277b09e3e915eed8fdc8a877e1a6f88e1524b",
+    "flow/fl.xyz": "5dc61077f400b394ba579fc130f7189843c6624fe20255557a9a1992aa36b925"
+  }
+}

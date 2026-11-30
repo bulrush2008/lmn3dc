@@ -1,0 +1,12 @@
+{
+  "fortran": {
+    "steps": 100,
+    "rank0_loop_seconds": 8.310021126,
+    "process_wall_seconds": 8.619676160014933
+  },
+  "cpp": {
+    "steps": 100,
+    "rank0_loop_seconds": 83.770730299,
+    "process_wall_seconds": 84.06309786101338
+  }
+}

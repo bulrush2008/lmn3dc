@@ -1,0 +1,14 @@
+{
+  "label": "stage3-1-advtp",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": 26.288350589,
+  "process_seconds": 26.551532312994823,
+  "binary_sha256": "a49e454d0f3a7ecf5012ac92c30a7a63b48911f8e1684f4efd044a16e4ddd302",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

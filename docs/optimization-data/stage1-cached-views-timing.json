@@ -1,0 +1,14 @@
+{
+  "label": "stage1-cached-views",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": 43.619573908,
+  "process_seconds": 43.90529997900012,
+  "binary_sha256": "19de69d38c3a4f3509c7fd156eae059b92f735ce8d7c9e725b00c1e5c5962ab0",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

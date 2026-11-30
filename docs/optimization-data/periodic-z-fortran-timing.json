@@ -1,0 +1,14 @@
+{
+  "label": "periodic-z-fortran",
+  "language": "fortran",
+  "steps": 11,
+  "loop_seconds": 1.041592855,
+  "process_seconds": 1.3194537929957733,
+  "binary_sha256": "553de5f3fdbc425486b2bb103c91ed51be25dae7fa2f1b188efd92d2f2ae149a",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "label": "production-cpp100",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": null,
+  "process_seconds": 11.805468186008511,
+  "binary_sha256": "660c9b864201dd2156e42de5000df1d8e0e4904ee04a1bb4da3e17a25c98bc75",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

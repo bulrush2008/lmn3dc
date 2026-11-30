@@ -1,0 +1,26 @@
+[
+    {
+        "rank": 0,
+        "values": 458752,
+        "different_values": 380857,
+        "max_absolute_difference": 1.4502288259166107e-15
+    },
+    {
+        "rank": 1,
+        "values": 458752,
+        "different_values": 383740,
+        "max_absolute_difference": 1.1180292802670522e-15
+    },
+    {
+        "rank": 2,
+        "values": 458752,
+        "different_values": 384998,
+        "max_absolute_difference": 1.941155569618047e-15
+    },
+    {
+        "rank": 3,
+        "values": 458752,
+        "different_values": 388444,
+        "max_absolute_difference": 1.4641066137244252e-15
+    }
+]

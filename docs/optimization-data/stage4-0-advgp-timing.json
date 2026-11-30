@@ -1,0 +1,14 @@
+{
+  "label": "stage4-0-advgp",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": 15.378763778,
+  "process_seconds": 15.668463976006024,
+  "binary_sha256": "ec47a50a11e38732aff7cc3763e0f8c291f14e2bfb8f40245e6e7d40081a1291",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

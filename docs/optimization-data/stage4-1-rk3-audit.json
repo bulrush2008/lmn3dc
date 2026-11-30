@@ -1,0 +1,81 @@
+{
+  "file": "rk3.cpp",
+  "changed": [
+    {
+      "line": 59,
+      "lhs": "explt_rk0",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 61,
+      "lhs": "explx_rk0",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 63,
+      "lhs": "exply_rk0",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 65,
+      "lhs": "explz_rk0",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 89,
+      "lhs": "ro",
+      "rhs": "1.e0"
+    },
+    {
+      "line": 91,
+      "lhs": "mu",
+      "rhs": "1.e0"
+    },
+    {
+      "line": 93,
+      "lhs": "kc",
+      "rhs": "1.e0"
+    },
+    {
+      "line": 105,
+      "lhs": "ro",
+      "rhs": "(pt / tp.flat(_i))"
+    },
+    {
+      "line": 137,
+      "lhs": "div2",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 145,
+      "lhs": "rhsfi",
+      "rhs": "(((div2.flat(_i) - div1.flat(_i))) / ((((alph_rk(ks) + beta_rk(ks))) * ht)))"
+    },
+    {
+      "line": 167,
+      "lhs": "fi",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 185,
+      "lhs": "explt_rk0",
+      "rhs": "explt_rk.flat(_i)"
+    },
+    {
+      "line": 187,
+      "lhs": "explx_rk0",
+      "rhs": "explx_rk.flat(_i)"
+    },
+    {
+      "line": 189,
+      "lhs": "exply_rk0",
+      "rhs": "exply_rk.flat(_i)"
+    },
+    {
+      "line": 191,
+      "lhs": "explz_rk0",
+      "rhs": "explz_rk.flat(_i)"
+    }
+  ],
+  "left_with_snapshot_buffer": []
+}

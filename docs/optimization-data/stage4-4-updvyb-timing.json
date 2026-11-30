@@ -1,0 +1,14 @@
+{
+  "label": "stage4-4-updvyb",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": 11.800303243,
+  "process_seconds": 12.10502809699392,
+  "binary_sha256": "de8b9ca5ea2ffa5bd5a6b354082b7b90a600b4459c5b9344d7ddd97ede2012fb",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

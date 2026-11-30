@@ -1,0 +1,24 @@
+{
+    "repeat": 3,
+    "mpi_ranks": 4,
+    "cpu_ids": [
+        0,
+        1,
+        2,
+        3
+    ],
+    "order_per_group": [
+        "fortran",
+        "cpp"
+    ],
+    "steps": 100,
+    "all_groups_byte_identical": true,
+    "max_absolute_error": 0,
+    "median_loop_seconds": {
+        "fortran": 8.028853329,
+        "cpp": 11.504441217
+    },
+    "cpp_to_fortran_ratio": 1.4328872063768148,
+    "timing": "MPI_Wtime, maximum over four ranks; compilation excluded",
+    "includes": "normal output and final flow/restart writes"
+}

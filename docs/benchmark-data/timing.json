@@ -1,0 +1,36 @@
+{
+  "fortran": {
+    "steps": 100,
+    "loop_wall_seconds": 7.959218192,
+    "process_wall_seconds": 8.19332622102229,
+    "loop_seconds_per_step": 0.07959218192,
+    "cpu_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "mpi_ranks": 4,
+    "final_time_printed": "4.969",
+    "last_dt_printed": "0.485E-01",
+    "binary_sha256": "22322207d1454979d7c9c5ea8624312659cef4a5db949b3c9c45141b9a5c9d28"
+  },
+  "cpp": {
+    "steps": 100,
+    "loop_wall_seconds": 82.701370181,
+    "process_wall_seconds": 82.95980839701951,
+    "loop_seconds_per_step": 0.82701370181,
+    "cpu_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "mpi_ranks": 4,
+    "final_time_printed": "4.969",
+    "last_dt_printed": "0.485E-01",
+    "binary_sha256": "300f295c407ba94192194a58cfb0dfb1838a75e3ab671d2ed696cd0b71e65006"
+  },
+  "cpp_to_fortran_loop_ratio": 10.390639907839834,
+  "cpp_to_fortran_process_ratio": 10.125290530256532
+}

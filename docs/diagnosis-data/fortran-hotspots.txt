@@ -1,0 +1,23 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 16K of event 'cpu-clock:u'
+# Event count (approx.): 33276552840
+#
+# Overhead  Symbol                  IPC   [IPC Coverage]
+# ........  ......................  ....................
+#
+     4.53%  [.] 0x00000000002879e8  -      -            
+     3.60%  [.] 0x0000000000287dc1  -      -            
+     2.13%  [.] 0x0000000000010018  -      -            
+     2.00%  [.] 0x00000000000103c9  -      -            
+     1.77%  [.] 0x0000000000197d07  -      -            
+     1.16%  [.] 0x00000000000103cd  -      -            
+     1.10%  [.] 0x0000000000000ad5  -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

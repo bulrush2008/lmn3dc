@@ -1,0 +1,266 @@
+{
+  "file": "modf_io.cpp",
+  "changed": [
+    {
+      "line": 1613,
+      "lhs": "aux",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1615,
+      "lhs": "avy",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1617,
+      "lhs": "awz",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1619,
+      "lhs": "atp",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1621,
+      "lhs": "au2",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1623,
+      "lhs": "av2",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1625,
+      "lhs": "aw2",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1627,
+      "lhs": "at2",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1629,
+      "lhs": "aut",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1631,
+      "lhs": "avt",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1633,
+      "lhs": "awt",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1635,
+      "lhs": "anu",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1637,
+      "lhs": "aeu",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1639,
+      "lhs": "aet",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1786,
+      "lhs": "aux.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(aux.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tlen_avg)"
+    },
+    {
+      "line": 1788,
+      "lhs": "avy.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(avy.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tlen_avg)"
+    },
+    {
+      "line": 1790,
+      "lhs": "awz.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(awz.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tlen_avg)"
+    },
+    {
+      "line": 1792,
+      "lhs": "atp.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(atp.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tlen_avg)"
+    },
+    {
+      "line": 1794,
+      "lhs": "au2.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(au2.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tlen_avg)"
+    },
+    {
+      "line": 1796,
+      "lhs": "av2.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(av2.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tlen_avg)"
+    },
+    {
+      "line": 1798,
+      "lhs": "aw2.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(aw2.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tlen_avg)"
+    },
+    {
+      "line": 1800,
+      "lhs": "at2.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(at2.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tlen_avg)"
+    },
+    {
+      "line": 1802,
+      "lhs": "aut.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(aut.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tlen_avg)"
+    },
+    {
+      "line": 1804,
+      "lhs": "avt.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(avt.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tlen_avg)"
+    },
+    {
+      "line": 1806,
+      "lhs": "awt.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(awt.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tlen_avg)"
+    },
+    {
+      "line": 1808,
+      "lhs": "anu.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(anu.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tlen_avg)"
+    },
+    {
+      "line": 1810,
+      "lhs": "aeu.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(aeu.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tlen_avg)"
+    },
+    {
+      "line": 1812,
+      "lhs": "aet.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(aet.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tlen_avg)"
+    },
+    {
+      "line": 1841,
+      "lhs": "aux",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1843,
+      "lhs": "avy",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1845,
+      "lhs": "awz",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1847,
+      "lhs": "atp",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1849,
+      "lhs": "au2",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1851,
+      "lhs": "av2",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1853,
+      "lhs": "aw2",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1855,
+      "lhs": "at2",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1857,
+      "lhs": "aut",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1859,
+      "lhs": "avt",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1861,
+      "lhs": "awt",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1863,
+      "lhs": "anu",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1865,
+      "lhs": "aeu",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1867,
+      "lhs": "aet",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 1875,
+      "lhs": "aux.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(aux.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + (ux.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * ht))"
+    },
+    {
+      "line": 1877,
+      "lhs": "avy.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(avy.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + (vy.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * ht))"
+    },
+    {
+      "line": 1879,
+      "lhs": "awz.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(awz.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + (wz.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * ht))"
+    },
+    {
+      "line": 1881,
+      "lhs": "atp.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(atp.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + (tp.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * ht))"
+    },
+    {
+      "line": 1883,
+      "lhs": "au2.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(au2.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + ((ux.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * ux.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)) * ht))"
+    },
+    {
+      "line": 1885,
+      "lhs": "av2.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(av2.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + ((vy.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * vy.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)) * ht))"
+    },
+    {
+      "line": 1887,
+      "lhs": "aw2.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(aw2.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + ((wz.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * wz.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)) * ht))"
+    },
+    {
+      "line": 1889,
+      "lhs": "at2.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(at2.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + ((tp.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tp.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)) * ht))"
+    },
+    {
+      "line": 1965,
+      "lhs": "aeu.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(aeu.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + (ex.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * ht))"
+    },
+    {
+      "line": 1969,
+      "lhs": "aet.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(aet.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + (ex.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * ht))"
+    }
+  ],
+  "left_with_snapshot_buffer": []
+}

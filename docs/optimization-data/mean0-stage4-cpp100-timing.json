@@ -1,0 +1,14 @@
+{
+  "label": "mean0-stage4-cpp100",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": 21.536186251,
+  "process_seconds": 21.88944971500314,
+  "binary_sha256": "dfc56233536d462e558a02e782b0ec35ebb59bc388dffdb5fb80ab3530f70f67",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

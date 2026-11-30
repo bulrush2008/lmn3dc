@@ -1,0 +1,3892 @@
+{
+  "sample_total": 164305,
+  "sample_groups": [
+    {
+      "group": "shared_ptr_reference_counting",
+      "samples": 65159,
+      "percent": 39.65734457259365
+    },
+    {
+      "group": "MPI_runtime",
+      "samples": 49709,
+      "percent": 30.254100605581083
+    },
+    {
+      "group": "FArray_flat_indexing",
+      "samples": 21089,
+      "percent": 12.835275858920909
+    },
+    {
+      "group": "solver_other",
+      "samples": 14875,
+      "percent": 9.053285049146405
+    },
+    {
+      "group": "section_other_work",
+      "samples": 6211,
+      "percent": 3.780164937159551
+    },
+    {
+      "group": "f_assign_other_work",
+      "samples": 4493,
+      "percent": 2.734548552995953
+    },
+    {
+      "group": "libc",
+      "samples": 2120,
+      "percent": 1.2902833145674204
+    },
+    {
+      "group": "other_libraries",
+      "samples": 648,
+      "percent": 0.3943884848300417
+    },
+    {
+      "group": "allocator_inlines",
+      "samples": 1,
+      "percent": 0.0006086242049846322
+    }
+  ],
+  "solver_files": [
+    [
+      "modf_sl.cpp",
+      63672
+    ],
+    [
+      "modf_mg.cpp",
+      6153
+    ],
+    [
+      "advvh.cpp",
+      5247
+    ],
+    [
+      "rk3.cpp",
+      5232
+    ],
+    [
+      "advwh.cpp",
+      5165
+    ],
+    [
+      "advuh.cpp",
+      4998
+    ],
+    [
+      "advtp.cpp",
+      4988
+    ],
+    [
+      "advgp.cpp",
+      4444
+    ],
+    [
+      "fortran_compat.hpp",
+      3754
+    ],
+    [
+      "atomicity.h",
+      3383
+    ],
+    [
+      "shared_ptr_base.h",
+      1350
+    ],
+    [
+      "divergv.cpp",
+      446
+    ],
+    [
+      "explmmty.cpp",
+      384
+    ],
+    [
+      "explmmtz.cpp",
+      285
+    ],
+    [
+      "explmmtx.cpp",
+      237
+    ],
+    [
+      "upduxb.cpp",
+      228
+    ],
+    [
+      "updvyb.cpp",
+      227
+    ],
+    [
+      "updwzb.cpp",
+      214
+    ],
+    [
+      "nlrener.cpp",
+      207
+    ],
+    [
+      "advvl.cpp",
+      203
+    ],
+    [
+      "modf_io.cpp",
+      155
+    ],
+    [
+      "implmmty.cpp",
+      137
+    ],
+    [
+      "implmmtx.cpp",
+      136
+    ],
+    [
+      "implmmtz.cpp",
+      125
+    ],
+    [
+      "updtpb.cpp",
+      119
+    ],
+    [
+      "??",
+      97
+    ],
+    [
+      "lnrener.cpp",
+      96
+    ],
+    [
+      "modf_mx.cpp",
+      94
+    ],
+    [
+      "stl_vector.h",
+      25
+    ],
+    [
+      "initfq.cpp",
+      8
+    ],
+    [
+      "vector.tcc",
+      6
+    ],
+    [
+      "main.cpp",
+      2
+    ],
+    [
+      "new_allocator.h",
+      2
+    ],
+    [
+      "stl_algobase.h",
+      2
+    ],
+    [
+      "regex_scanner.tcc",
+      2
+    ],
+    [
+      "stl_uninitialized.h",
+      2
+    ],
+    [
+      "regex_compiler.tcc",
+      1
+    ],
+    [
+      "stl_construct.h",
+      1
+    ],
+    [
+      "grid.cpp",
+      1
+    ]
+  ],
+  "solver_functions": [
+    [
+      "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+      42707
+    ],
+    [
+      "modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+      20965
+    ],
+    [
+      "advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+      5247
+    ],
+    [
+      "rk3()",
+      5232
+    ],
+    [
+      "advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+      5165
+    ],
+    [
+      "advuh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+      4998
+    ],
+    [
+      "advtp(int, int, int, int, int, int, int, double, double, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+      4988
+    ],
+    [
+      "modf_mg::pgs_mg(int, int)",
+      4914
+    ],
+    [
+      "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      4711
+    ],
+    [
+      "advgp()",
+      4444
+    ],
+    [
+      "auto FArray<double, 3>::section<Range, Range, Range>(Range, Range, Range) const",
+      1915
+    ],
+    [
+      "modf_mg::mgs(FArray<double, 3>)",
+      665
+    ],
+    [
+      "auto FArray<double, 2>::section<int, Range>(int, Range) const",
+      605
+    ],
+    [
+      "divergv(FArray<double, 3>)",
+      446
+    ],
+    [
+      "auto FArray<double, 1>::section<Range>(Range) const",
+      406
+    ],
+    [
+      "modf_mg::ghost_bc(int, int, int, int)",
+      385
+    ],
+    [
+      "explmmty(FArray<double, 3>)",
+      384
+    ],
+    [
+      "explmmtz(FArray<double, 3>)",
+      285
+    ],
+    [
+      "auto FArray<double, 3>::section<Range, int, Range>(Range, int, Range) const",
+      241
+    ],
+    [
+      "auto FArray<double, 3>::section<Range, Range, int>(Range, Range, int) const",
+      239
+    ],
+    [
+      "explmmtx(FArray<double, 3>)",
+      237
+    ],
+    [
+      "upduxb()",
+      228
+    ],
+    [
+      "updvyb()",
+      227
+    ],
+    [
+      "updwzb()",
+      214
+    ],
+    [
+      "nlrener(FArray<double, 3>)",
+      207
+    ],
+    [
+      "advvl(int)",
+      203
+    ],
+    [
+      "modf_mg::itpl_mg(int)",
+      163
+    ],
+    [
+      "auto FArray<double, 3>::section<int, Range, Range>(int, Range, Range) const",
+      159
+    ],
+    [
+      "implmmty(FArray<double, 3>)",
+      137
+    ],
+    [
+      "implmmtx(FArray<double, 3>)",
+      136
+    ],
+    [
+      "implmmtz(FArray<double, 3>)",
+      125
+    ],
+    [
+      "auto FArray<double, 2>::section<Range, Range>(Range, Range) const",
+      115
+    ],
+    [
+      "??",
+      97
+    ],
+    [
+      "lnrener(FArray<double, 3>)",
+      96
+    ],
+    [
+      "modf_mx::fstderv(double, double, double, double&)",
+      93
+    ],
+    [
+      "updtpb()",
+      82
+    ],
+    [
+      "modf_io::re_ans()",
+      71
+    ],
+    [
+      "modf_io::dt_cfl()",
+      45
+    ],
+    [
+      "operator()",
+      37
+    ],
+    [
+      "modf_io::gamx()",
+      31
+    ],
+    [
+      "std::vector<double, std::allocator<double> >::vector(unsigned long, std::allocator<double> const&)",
+      29
+    ],
+    [
+      "modf_mg::rstr_mg(int)",
+      25
+    ],
+    [
+      "FArray<double, 2>::FArray(std::array<std::array<int, 2ul>, 2ul>)",
+      19
+    ],
+    [
+      "auto FArray<double, 3>::section<Range, int, int>(Range, int, int) const",
+      18
+    ],
+    [
+      "auto FArray<double, 3>::section<int, Range, int>(int, Range, int) const",
+      14
+    ],
+    [
+      "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+      14
+    ],
+    [
+      "initfq()",
+      8
+    ],
+    [
+      "std::_Sp_counted_deleter<double*, std::default_delete<double []>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()",
+      7
+    ],
+    [
+      "auto FArray<double, 3>::section<int, int, Range>(int, int, Range) const",
+      6
+    ],
+    [
+      "int f_mpi_recv<double, 4>(FArray<double, 4>, int, ompi_datatype_t*, int, int, ompi_communicator_t*, ompi_status_public_t&)",
+      6
+    ],
+    [
+      "FArray<double, 1>::FArray(std::array<std::array<int, 2ul>, 1ul>)",
+      6
+    ],
+    [
+      "void std::vector<char, std::allocator<char> >::_M_range_insert<char const*>(__gnu_cxx::__normal_iterator<char*, std::vector<char, std::allocator<char> > >, char const*, char const*, std::forward_iterator_tag)",
+      5
+    ],
+    [
+      "double* f_ptr<double, 2>(FArray<double, 2>)",
+      4
+    ],
+    [
+      "modf_io::nusselt()",
+      4
+    ],
+    [
+      "modf_io::full_pltflow()",
+      4
+    ],
+    [
+      "main",
+      2
+    ],
+    [
+      "std::__detail::_Scanner<char>::_M_scan_normal()",
+      2
+    ],
+    [
+      "std::_Sp_counted_deleter<double*, std::default_delete<double []>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()",
+      1
+    ],
+    [
+      "char& std::vector<char, std::allocator<char> >::emplace_back<char>(char&&)",
+      1
+    ],
+    [
+      "void std::vector<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > >::_M_realloc_append<std::__detail::_State<char> >(std::__detail::_State<char>&&)",
+      1
+    ],
+    [
+      "void std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_insert_character_class_matcher<false, false>()",
+      1
+    ],
+    [
+      "grid()",
+      1
+    ],
+    [
+      "std::variant<int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >& std::vector<std::variant<int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::variant<int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+      1
+    ],
+    [
+      "auto FArray<double, 4>::section<Range, Range, Range, Range>(Range, Range, Range, Range) const",
+      1
+    ],
+    [
+      "modf_mg::coef_ob_mg(int, int, int)",
+      1
+    ],
+    [
+      "std::_Sp_counted_deleter<ompi_request_t**, std::default_delete<ompi_request_t* []>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()",
+      1
+    ],
+    [
+      "modf_mx::diff_quot_3rd(double, double, double, double, double, double, double, double, double&)",
+      1
+    ]
+  ],
+  "top_addresses": [
+    {
+      "samples": 3378,
+      "dso": "lmn3d",
+      "address": "0x000000000003bcad",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__exchange_and_add_dispatch(int*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:103",
+      "solver_location": "/usr/include/c++/15/ext/atomicity.h:103",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__exchange_and_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:103"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349"
+        ]
+      ]
+    },
+    {
+      "samples": 3316,
+      "dso": "lmn3d",
+      "address": "0x000000000019057e",
+      "group": "section_other_work",
+      "leaf_function": "std::array<long, 2ul>::operator[](unsigned long) const",
+      "leaf_location": "/usr/include/c++/15/array:219",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50",
+      "inline_frames": [
+        [
+          "std::array<long, 2ul>::operator[](unsigned long) const",
+          "/usr/include/c++/15/array:219"
+        ],
+        [
+          "auto FArray<double, 2>::section<int, Range>(int, Range) const::{lambda(auto:1)#1}::operator()<int>(int) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:161"
+        ],
+        [
+          "auto FArray<double, 2>::section<int, Range>(int, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:165"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50"
+        ]
+      ]
+    },
+    {
+      "samples": 3302,
+      "dso": "lmn3d",
+      "address": "0x0000000000194626",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 2>::section<int, Range>(int, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113"
+        ]
+      ]
+    },
+    {
+      "samples": 3301,
+      "dso": "lmn3d",
+      "address": "0x000000000018ffd6",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 2>::section<int, Range>(int, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48"
+        ]
+      ]
+    },
+    {
+      "samples": 3281,
+      "dso": "lmn3d",
+      "address": "0x00000000001909d7",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 2>::section<int, Range>(int, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52"
+        ]
+      ]
+    },
+    {
+      "samples": 2106,
+      "dso": "lmn3d",
+      "address": "0x0000000000194635",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 2>::section<int, Range>(int, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113"
+        ]
+      ]
+    },
+    {
+      "samples": 2040,
+      "dso": "lmn3d",
+      "address": "0x0000000000190bba",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 1994,
+      "dso": "lmn3d",
+      "address": "0x00000000001946e9",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 1983,
+      "dso": "lmn3d",
+      "address": "0x0000000000190049",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 1979,
+      "dso": "lmn3d",
+      "address": "0x0000000000190519",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 2>::section<int, Range>(int, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50"
+        ]
+      ]
+    },
+    {
+      "samples": 1964,
+      "dso": "lmn3d",
+      "address": "0x0000000000194669",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 1946,
+      "dso": "lmn3d",
+      "address": "0x0000000000190b49",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 1940,
+      "dso": "lmn3d",
+      "address": "0x00000000001947d9",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 1938,
+      "dso": "lmn3d",
+      "address": "0x00000000001909ea",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 1917,
+      "dso": "lmn3d",
+      "address": "0x0000000000190a39",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 1857,
+      "dso": "lmn3d",
+      "address": "0x0000000000194655",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 2>::section<int, Range>(int, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113"
+        ]
+      ]
+    },
+    {
+      "samples": 1780,
+      "dso": "lmn3d",
+      "address": "0x0000000000190950",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 2>::section<int, Range>(int, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52"
+        ]
+      ]
+    },
+    {
+      "samples": 1743,
+      "dso": "lmn3d",
+      "address": "0x0000000000190907",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 1>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52",
+      "inline_frames": [
+        [
+          "FArray<double, 1>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52"
+        ]
+      ]
+    },
+    {
+      "samples": 1739,
+      "dso": "lmn3d",
+      "address": "0x00000000001904cf",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 1>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50",
+      "inline_frames": [
+        [
+          "FArray<double, 1>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50"
+        ]
+      ]
+    },
+    {
+      "samples": 1726,
+      "dso": "lmn3d",
+      "address": "0x0000000000194761",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 1721,
+      "dso": "lmn3d",
+      "address": "0x0000000000194645",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 2>::section<int, Range>(int, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113"
+        ]
+      ]
+    },
+    {
+      "samples": 1707,
+      "dso": "lmn3d",
+      "address": "0x000000000018ffc5",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 2>::section<int, Range>(int, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48"
+        ]
+      ]
+    },
+    {
+      "samples": 1678,
+      "dso": "lmn3d",
+      "address": "0x0000000000190ad9",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 1661,
+      "dso": "lmn3d",
+      "address": "0x000000000018ffe9",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 1643,
+      "dso": "lmn3d",
+      "address": "0x00000000001943e3",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:333",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:333"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113"
+        ]
+      ]
+    },
+    {
+      "samples": 1632,
+      "dso": "lmn3d",
+      "address": "0x0000000000190a89",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 1571,
+      "dso": "lmn3d",
+      "address": "0x000000000018feaa",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:333",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:333"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48"
+        ]
+      ]
+    },
+    {
+      "samples": 1516,
+      "dso": "lmn3d",
+      "address": "0x000000000019039f",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:336 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:336 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 1471,
+      "dso": "lmn3d",
+      "address": "0x00000000001907a4",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:333",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:333"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52"
+        ]
+      ]
+    },
+    {
+      "samples": 1415,
+      "dso": "lmn3d",
+      "address": "0x000000000003bf8d",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:1087",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145",
+      "inline_frames": [
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1087"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 3>::section<Range, Range, Range>(Range, Range, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ]
+      ]
+    },
+    {
+      "samples": 936,
+      "dso": "lmn3d",
+      "address": "0x000000000003bc82",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:336 (discriminator 1)",
+      "solver_location": "/usr/include/c++/15/bits/shared_ptr_base.h:336 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:336 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 413,
+      "dso": "lmn3d",
+      "address": "0x000000000016914f",
+      "group": "solver_other",
+      "leaf_function": "modf_mg::pgs_mg(int, int)",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2408 (discriminator 2)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2408 (discriminator 2)",
+      "inline_frames": [
+        [
+          "modf_mg::pgs_mg(int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2408 (discriminator 2)"
+        ]
+      ]
+    },
+    {
+      "samples": 364,
+      "dso": "lmn3d",
+      "address": "0x000000000016965d",
+      "group": "solver_other",
+      "leaf_function": "modf_mg::pgs_mg(int, int)",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2442 (discriminator 2)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2442 (discriminator 2)",
+      "inline_frames": [
+        [
+          "modf_mg::pgs_mg(int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2442 (discriminator 2)"
+        ]
+      ]
+    },
+    {
+      "samples": 295,
+      "dso": "lmn3d",
+      "address": "0x000000000003ac7d",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 3>::section<Range, int, Range>(Range, int, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28"
+        ]
+      ]
+    },
+    {
+      "samples": 295,
+      "dso": "lmn3d",
+      "address": "0x000000000003b42d",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 3>::section<Range, Range, int>(Range, Range, int) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36"
+        ]
+      ]
+    },
+    {
+      "samples": 293,
+      "dso": "lmn3d",
+      "address": "0x000000000018f915",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:1087",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145",
+      "inline_frames": [
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1087"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 2>::section<int, Range>(int, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ]
+      ]
+    },
+    {
+      "samples": 283,
+      "dso": "lmn3d",
+      "address": "0x000000000003a4b5",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 3>::section<int, Range, Range>(int, Range, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20"
+        ]
+      ]
+    },
+    {
+      "samples": 281,
+      "dso": "lmn3d",
+      "address": "0x000000000018f785",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:1087",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145",
+      "inline_frames": [
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1087"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 1>::section<Range>(Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ]
+      ]
+    },
+    {
+      "samples": 241,
+      "dso": "lmn3d",
+      "address": "0x00000000000857bc",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advvh.cpp:1351",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 3>::section<Range, Range, Range>(Range, Range, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advvh.cpp:1351"
+        ],
+        [
+          "f_assign<double, 3, advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advvh.cpp:1351"
+        ]
+      ]
+    },
+    {
+      "samples": 238,
+      "dso": "lmn3d",
+      "address": "0x000000000003a4c6",
+      "group": "section_other_work",
+      "leaf_function": "auto FArray<double, 3>::section<int, Range, Range>(int, Range, Range) const::{lambda(auto:1)#1}::operator()<Range>(Range) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:155 (discriminator 2)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20 (discriminator 2)",
+      "inline_frames": [
+        [
+          "auto FArray<double, 3>::section<int, Range, Range>(int, Range, Range) const::{lambda(auto:1)#1}::operator()<Range>(Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:155 (discriminator 2)"
+        ],
+        [
+          "auto FArray<double, 3>::section<int, Range, Range>(int, Range, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:165 (discriminator 2)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20 (discriminator 2)"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 2)"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20 (discriminator 2)"
+        ]
+      ]
+    },
+    {
+      "samples": 235,
+      "dso": "lmn3d",
+      "address": "0x000000000006823c",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advuh.cpp:1351",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 3>::section<Range, Range, Range>(Range, Range, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advuh.cpp:1351"
+        ],
+        [
+          "f_assign<double, 3, advuh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "advuh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advuh.cpp:1351"
+        ]
+      ]
+    },
+    {
+      "samples": 228,
+      "dso": "lmn3d",
+      "address": "0x00000000000a5f7c",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advwh.cpp:1351",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 3>::section<Range, Range, Range>(Range, Range, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advwh.cpp:1351"
+        ],
+        [
+          "f_assign<double, 3, advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advwh.cpp:1351"
+        ]
+      ]
+    },
+    {
+      "samples": 224,
+      "dso": "lmn3d",
+      "address": "0x00000000000480d2",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advtp.cpp:1353",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 3>::section<Range, Range, Range>(Range, Range, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advtp.cpp:1353"
+        ],
+        [
+          "f_assign<double, 3, advtp(int, int, int, int, int, int, int, double, double, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "advtp(int, int, int, int, int, int, int, double, double, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advtp.cpp:1353"
+        ]
+      ]
+    },
+    {
+      "samples": 199,
+      "dso": "lmn3d",
+      "address": "0x0000000000191a91",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 1>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52",
+      "inline_frames": [
+        [
+          "FArray<double, 1>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52"
+        ]
+      ]
+    },
+    {
+      "samples": 195,
+      "dso": "lmn3d",
+      "address": "0x00000000001a3da2",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/rk3.cpp:203",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "f_assign<double, 3, rk3()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173"
+        ],
+        [
+          "rk3()",
+          "/tmp/lmn3d-profile/cpp/src/rk3.cpp:203"
+        ]
+      ]
+    },
+    {
+      "samples": 194,
+      "dso": "lmn3d",
+      "address": "0x00000000001a54c0",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/rk3.cpp:97",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "f_assign<double, 3, rk3()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173"
+        ],
+        [
+          "rk3()",
+          "/tmp/lmn3d-profile/cpp/src/rk3.cpp:97"
+        ]
+      ]
+    },
+    {
+      "samples": 191,
+      "dso": "lmn3d",
+      "address": "0x000000000003bc70",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:317",
+      "solver_location": "/usr/include/c++/15/bits/shared_ptr_base.h:317",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:317"
+        ]
+      ]
+    },
+    {
+      "samples": 187,
+      "dso": "lmn3d",
+      "address": "0x000000000003bc99",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 175,
+      "dso": "lmn3d",
+      "address": "0x0000000000169661",
+      "group": "solver_other",
+      "leaf_function": "modf_mg::pgs_mg(int, int)",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2442 (discriminator 2)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2442 (discriminator 2)",
+      "inline_frames": [
+        [
+          "modf_mg::pgs_mg(int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2442 (discriminator 2)"
+        ]
+      ]
+    },
+    {
+      "samples": 172,
+      "dso": "lmn3d",
+      "address": "0x00000000000a5f71",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advwh.cpp:1351",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 3>::section<Range, Range, Range>(Range, Range, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advwh.cpp:1351"
+        ],
+        [
+          "f_assign<double, 3, advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advwh.cpp:1351"
+        ]
+      ]
+    },
+    {
+      "samples": 167,
+      "dso": "lmn3d",
+      "address": "0x00000000001a573b",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/rk3.cpp:99",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "f_assign<double, 3, rk3()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173"
+        ],
+        [
+          "rk3()",
+          "/tmp/lmn3d-profile/cpp/src/rk3.cpp:99"
+        ]
+      ]
+    },
+    {
+      "samples": 167,
+      "dso": "lmn3d",
+      "address": "0x00000000001a59c1",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/rk3.cpp:101",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "f_assign<double, 3, rk3()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173"
+        ],
+        [
+          "rk3()",
+          "/tmp/lmn3d-profile/cpp/src/rk3.cpp:101"
+        ]
+      ]
+    },
+    {
+      "samples": 163,
+      "dso": "lmn3d",
+      "address": "0x0000000000169153",
+      "group": "solver_other",
+      "leaf_function": "modf_mg::pgs_mg(int, int)",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2408 (discriminator 2)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2408 (discriminator 2)",
+      "inline_frames": [
+        [
+          "modf_mg::pgs_mg(int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2408 (discriminator 2)"
+        ]
+      ]
+    },
+    {
+      "samples": 162,
+      "dso": "lmn3d",
+      "address": "0x00000000000857b1",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advvh.cpp:1351",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 3>::section<Range, Range, Range>(Range, Range, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advvh.cpp:1351"
+        ],
+        [
+          "f_assign<double, 3, advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advvh.cpp:1351"
+        ]
+      ]
+    },
+    {
+      "samples": 160,
+      "dso": "lmn3d",
+      "address": "0x00000000000428ba",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advtp.cpp:1353",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 3>::section<Range, Range, Range>(Range, Range, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advtp.cpp:1353"
+        ],
+        [
+          "f_assign<double, 3, advtp(int, int, int, int, int, int, int, double, double, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "advtp(int, int, int, int, int, int, int, double, double, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advtp.cpp:1353"
+        ]
+      ]
+    },
+    {
+      "samples": 158,
+      "dso": "lmn3d",
+      "address": "0x000000000003a529",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 2>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 155,
+      "dso": "lmn3d",
+      "address": "0x000000000003ac96",
+      "group": "section_other_work",
+      "leaf_function": "auto FArray<double, 3>::section<Range, int, Range>(Range, int, Range) const::{lambda(auto:1)#1}::operator()<Range>(Range) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:155 (discriminator 2)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28 (discriminator 2)",
+      "inline_frames": [
+        [
+          "auto FArray<double, 3>::section<Range, int, Range>(Range, int, Range) const::{lambda(auto:1)#1}::operator()<Range>(Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:155 (discriminator 2)"
+        ],
+        [
+          "auto FArray<double, 3>::section<Range, int, Range>(Range, int, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:165 (discriminator 2)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28 (discriminator 2)"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 2)"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28 (discriminator 2)"
+        ]
+      ]
+    },
+    {
+      "samples": 152,
+      "dso": "lmn3d",
+      "address": "0x000000000003b34a",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:333",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:333"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175"
+        ],
+        [
+          "FArray<double, 2>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36"
+        ]
+      ]
+    },
+    {
+      "samples": 152,
+      "dso": "lmn3d",
+      "address": "0x000000000003b3fe",
+      "group": "section_other_work",
+      "leaf_function": "auto FArray<double, 3>::section<Range, Range, int>(Range, Range, int) const::{lambda(auto:1)#1}::operator()<Range>(Range) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:155 (discriminator 2)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36 (discriminator 2)",
+      "inline_frames": [
+        [
+          "auto FArray<double, 3>::section<Range, Range, int>(Range, Range, int) const::{lambda(auto:1)#1}::operator()<Range>(Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:155 (discriminator 2)"
+        ],
+        [
+          "auto FArray<double, 3>::section<Range, Range, int>(Range, Range, int) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:165 (discriminator 2)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36 (discriminator 2)"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 2)"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36 (discriminator 2)"
+        ]
+      ]
+    },
+    {
+      "samples": 151,
+      "dso": "lmn3d",
+      "address": "0x000000000003b317",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:336 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:336 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 2>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 147,
+      "dso": "lmn3d",
+      "address": "0x000000000003ab51",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:333",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:333"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175"
+        ],
+        [
+          "FArray<double, 2>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28"
+        ]
+      ]
+    },
+    {
+      "samples": 145,
+      "dso": "lmn3d",
+      "address": "0x000000000003b479",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 2>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:36 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 145,
+      "dso": "lmn3d",
+      "address": "0x0000000000068231",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "__gnu_cxx::__atomic_add(int volatile*, int)",
+      "leaf_location": "/usr/include/c++/15/ext/atomicity.h:73",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advuh.cpp:1351",
+      "inline_frames": [
+        [
+          "__gnu_cxx::__atomic_add(int volatile*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:73"
+        ],
+        [
+          "__gnu_cxx::__atomic_add_dispatch(int*, int)",
+          "/usr/include/c++/15/ext/atomicity.h:113"
+        ],
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:151"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1086"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 3>::section<Range, Range, Range>(Range, Range, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advuh.cpp:1351"
+        ],
+        [
+          "f_assign<double, 3, advuh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "advuh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advuh.cpp:1351"
+        ]
+      ]
+    },
+    {
+      "samples": 142,
+      "dso": "lmn3d",
+      "address": "0x000000000003a37d",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:333",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:333"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175"
+        ],
+        [
+          "FArray<double, 2>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20"
+        ]
+      ]
+    },
+    {
+      "samples": 142,
+      "dso": "lmn3d",
+      "address": "0x0000000000169665",
+      "group": "solver_other",
+      "leaf_function": "modf_mg::pgs_mg(int, int)",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2442 (discriminator 3)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2442 (discriminator 3)",
+      "inline_frames": [
+        [
+          "modf_mg::pgs_mg(int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2442 (discriminator 3)"
+        ]
+      ]
+    },
+    {
+      "samples": 140,
+      "dso": "lmn3d",
+      "address": "0x000000000003ab1e",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:336 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:336 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 2>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 140,
+      "dso": "lmn3d",
+      "address": "0x00000000001a41da",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/rk3.cpp:233",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "f_assign<double, 3, rk3()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173"
+        ],
+        [
+          "rk3()",
+          "/tmp/lmn3d-profile/cpp/src/rk3.cpp:233"
+        ]
+      ]
+    },
+    {
+      "samples": 137,
+      "dso": "lmn3d",
+      "address": "0x000000000003a4f9",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 2>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 137,
+      "dso": "lmn3d",
+      "address": "0x000000000006259d",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advuh.cpp:1351",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "f_assign<double, 3, advuh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173"
+        ],
+        [
+          "advuh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advuh.cpp:1351"
+        ]
+      ]
+    },
+    {
+      "samples": 136,
+      "dso": "lmn3d",
+      "address": "0x00000000000482d6",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advtp.cpp:1353 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 3, advtp(int, int, int, int, int, int, int, double, double, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 1)"
+        ],
+        [
+          "advtp(int, int, int, int, int, int, int, double, double, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advtp.cpp:1353 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 136,
+      "dso": "lmn3d",
+      "address": "0x00000000000a1d99",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 2>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advwh.cpp:299 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 2>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 1)"
+        ],
+        [
+          "advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advwh.cpp:299 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 135,
+      "dso": "lmn3d",
+      "address": "0x000000000003acc9",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 2>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 132,
+      "dso": "lmn3d",
+      "address": "0x0000000000194588",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:1530",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113",
+      "inline_frames": [
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2> const&)",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1530"
+        ],
+        [
+          "std::shared_ptr<double []>::operator=(std::shared_ptr<double []> const&)",
+          "/usr/include/c++/15/bits/shared_ptr.h:413"
+        ],
+        [
+          "auto FArray<double, 2>::section<int, Range>(int, Range) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:145"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113"
+        ]
+      ]
+    },
+    {
+      "samples": 132,
+      "dso": "lmn3d",
+      "address": "0x0000000000195412",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 1>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113",
+      "inline_frames": [
+        [
+          "FArray<double, 1>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173"
+        ],
+        [
+          "modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:113"
+        ]
+      ]
+    },
+    {
+      "samples": 132,
+      "dso": "lmn3d",
+      "address": "0x00000000001a472b",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/rk3.cpp:237",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "f_assign<double, 3, rk3()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173"
+        ],
+        [
+          "rk3()",
+          "/tmp/lmn3d-profile/cpp/src/rk3.cpp:237"
+        ]
+      ]
+    },
+    {
+      "samples": 129,
+      "dso": "lmn3d",
+      "address": "0x00000000001901d1",
+      "group": "solver_other",
+      "leaf_function": "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 7)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48 (discriminator 7)",
+      "inline_frames": [
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 7)"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:48 (discriminator 7)"
+        ]
+      ]
+    },
+    {
+      "samples": 129,
+      "dso": "lmn3d",
+      "address": "0x00000000001a49f8",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/rk3.cpp:239",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "f_assign<double, 3, rk3()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173"
+        ],
+        [
+          "rk3()",
+          "/tmp/lmn3d-profile/cpp/src/rk3.cpp:239"
+        ]
+      ]
+    },
+    {
+      "samples": 128,
+      "dso": "lmn3d",
+      "address": "0x000000000003a34a",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:336 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:336 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 2>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:20 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 128,
+      "dso": "lmn3d",
+      "address": "0x000000000003a9a6",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:24 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 3, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 1)"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:24 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 128,
+      "dso": "lmn3d",
+      "address": "0x000000000003b126",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:32 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 3, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 1)"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:32 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 127,
+      "dso": "lmn3d",
+      "address": "0x000000000003acf9",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:349 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 2>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:28 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 127,
+      "dso": "lmn3d",
+      "address": "0x000000000003b8e7",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advgp.cpp:40 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 3, advgp()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 1)"
+        ],
+        [
+          "advgp()",
+          "/tmp/lmn3d-profile/cpp/src/advgp.cpp:40 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 127,
+      "dso": "lmn3d",
+      "address": "0x00000000001a390d",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/rk3.cpp:181",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "f_assign<double, 3, rk3()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173"
+        ],
+        [
+          "rk3()",
+          "/tmp/lmn3d-profile/cpp/src/rk3.cpp:181"
+        ]
+      ]
+    },
+    {
+      "samples": 126,
+      "dso": "lmn3d",
+      "address": "0x000000000019038d",
+      "group": "shared_ptr_reference_counting",
+      "leaf_function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "leaf_location": "/usr/include/c++/15/bits/shared_ptr_base.h:336 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)",
+      "inline_frames": [
+        [
+          "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:336 (discriminator 1)"
+        ],
+        [
+          "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1069 (discriminator 1)"
+        ],
+        [
+          "std::__shared_ptr<double [], (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr_base.h:1531 (discriminator 1)"
+        ],
+        [
+          "std::shared_ptr<double []>::~shared_ptr()",
+          "/usr/include/c++/15/bits/shared_ptr.h:175 (discriminator 1)"
+        ],
+        [
+          "FArray<double, 1>::~FArray()",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:48 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 1, modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:50 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 126,
+      "dso": "lmn3d",
+      "address": "0x0000000000190856",
+      "group": "solver_other",
+      "leaf_function": "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 4)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52 (discriminator 4)",
+      "inline_frames": [
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 4)"
+        ],
+        [
+          "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_sl.cpp:52 (discriminator 4)"
+        ]
+      ]
+    },
+    {
+      "samples": 125,
+      "dso": "lmn3d",
+      "address": "0x00000000000825d9",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 2>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advvh.cpp:497 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 2>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 1)"
+        ],
+        [
+          "advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advvh.cpp:497 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 125,
+      "dso": "lmn3d",
+      "address": "0x00000000001a50e6",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/rk3.cpp:171",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "f_assign<double, 3, rk3()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173"
+        ],
+        [
+          "rk3()",
+          "/tmp/lmn3d-profile/cpp/src/rk3.cpp:171"
+        ]
+      ]
+    },
+    {
+      "samples": 124,
+      "dso": "lmn3d",
+      "address": "0x00000000000a0218",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advwh.cpp:1351",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "f_assign<double, 3, advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173"
+        ],
+        [
+          "advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advwh.cpp:1351"
+        ]
+      ]
+    },
+    {
+      "samples": 122,
+      "dso": "lmn3d",
+      "address": "0x000000000007eb59",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 2>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advvh.cpp:79 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 2>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 1)"
+        ],
+        [
+          "advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advvh.cpp:79 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 122,
+      "dso": "lmn3d",
+      "address": "0x000000000016966a",
+      "group": "solver_other",
+      "leaf_function": "modf_mg::pgs_mg(int, int)",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2428 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2428 (discriminator 1)",
+      "inline_frames": [
+        [
+          "modf_mg::pgs_mg(int, int)",
+          "/tmp/lmn3d-profile/cpp/src/modf_mg.cpp:2428 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 122,
+      "dso": "lmn3d",
+      "address": "0x00000000001a3873",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/rk3.cpp:181",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/rk3.cpp:181"
+        ],
+        [
+          "f_assign<double, 3, rk3()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172"
+        ],
+        [
+          "rk3()",
+          "/tmp/lmn3d-profile/cpp/src/rk3.cpp:181"
+        ]
+      ]
+    },
+    {
+      "samples": 122,
+      "dso": "lmn3d",
+      "address": "0x00000000001a4962",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/rk3.cpp:239 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "operator()",
+          "/tmp/lmn3d-profile/cpp/src/rk3.cpp:239 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 3, rk3()::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:172 (discriminator 1)"
+        ],
+        [
+          "rk3()",
+          "/tmp/lmn3d-profile/cpp/src/rk3.cpp:239 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 121,
+      "dso": "lmn3d",
+      "address": "0x00000000000a2e59",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 2>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advwh.cpp:499 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 2>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 1)"
+        ],
+        [
+          "advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advwh.cpp:499 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 121,
+      "dso": "lmn3d",
+      "address": "0x00000000000a30d9",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 2>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advwh.cpp:503 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 2>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 1)"
+        ],
+        [
+          "advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advwh.cpp:503 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 120,
+      "dso": "lmn3d",
+      "address": "0x000000000007fab7",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 3>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advvh.cpp:1351",
+      "inline_frames": [
+        [
+          "FArray<double, 3>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:129"
+        ],
+        [
+          "f_assign<double, 3, advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173"
+        ],
+        [
+          "advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advvh.cpp:1351"
+        ]
+      ]
+    },
+    {
+      "samples": 120,
+      "dso": "lmn3d",
+      "address": "0x0000000000081019",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 2>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advvh.cpp:289 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 2>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 1)"
+        ],
+        [
+          "advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advvh.cpp:289 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 120,
+      "dso": "lmn3d",
+      "address": "0x00000000000a2f99",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 2>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advwh.cpp:501 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 2>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 1)"
+        ],
+        [
+          "advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advwh.cpp:501 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 119,
+      "dso": "lmn3d",
+      "address": "0x0000000000041c99",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 2>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advtp.cpp:81 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 2>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advtp(int, int, int, int, int, int, int, double, double, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 1)"
+        ],
+        [
+          "advtp(int, int, int, int, int, int, int, double, double, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advtp.cpp:81 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 118,
+      "dso": "lmn3d",
+      "address": "0x0000000000063d99",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 2>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advuh.cpp:293 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 2>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advuh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 1)"
+        ],
+        [
+          "advuh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advuh.cpp:293 (discriminator 1)"
+        ]
+      ]
+    },
+    {
+      "samples": 118,
+      "dso": "lmn3d",
+      "address": "0x0000000000081759",
+      "group": "FArray_flat_indexing",
+      "leaf_function": "FArray<double, 2>::flat(unsigned long) const",
+      "leaf_location": "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)",
+      "solver_location": "/tmp/lmn3d-profile/cpp/src/advvh.cpp:301 (discriminator 1)",
+      "inline_frames": [
+        [
+          "FArray<double, 2>::flat(unsigned long) const",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:126 (discriminator 1)"
+        ],
+        [
+          "f_assign<double, 2, advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)::<lambda(std::size_t)> >",
+          "/tmp/lmn3d-profile/cpp/src/fortran_compat.hpp:173 (discriminator 1)"
+        ],
+        [
+          "advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+          "/tmp/lmn3d-profile/cpp/src/advvh.cpp:301 (discriminator 1)"
+        ]
+      ]
+    }
+  ]
+}

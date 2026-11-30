@@ -1,0 +1,14 @@
+{
+  "label": "nob-baseline-cpp100",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": 91.008135817,
+  "process_seconds": 91.31658111399156,
+  "binary_sha256": "ede55889202ab754e218991e86b0220c859857f1aa01f5b4baefc15a9737da45",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

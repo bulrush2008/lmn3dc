@@ -1,0 +1,70 @@
+> main.F90, lmn 3d v7.13
+  nx/y/z =     64    64    64
+  nprocs =      4
+  npx/y/z =    1   2   2
+  non-periodic in z-
+  periodic in x-
+  periodic in y-
+  run restarts
+  start time =     30.00
+  end   time =     30.50
+  upper limit is     0.05
+  cfl =      0.80
+  time intervals to print flow field     10.00
+  time intervals to print time-averaged and restarted files     10.00
+  print flow fileds with full grid
+  print time-averaged flow from time 
+  lx/y/z =      1.000     1.000     1.000
+  strech in x-      0.10 include   10 pts
+  strech in y-      0.10 include   10 pts
+  strech in z-      0.10 include   10 pts
+  OB approx
+  Rayleigh number =  0.100E+06
+  Prandtl  number =      0.710
+  RBc: no rotating
+  tilting angle =     90.000
+  print re
+  print angular momentum
+  print nu
+  print residual
+  print monit files
+  pgs in mg
+  in mg, nlev/nud/nuu =    3   3   3
+         maxv =   25
+         rerp =  0.10E-01
+  ibc for tp:       0      0      0      0      1      1
+  xbc for tp:   0.000  0.000  0.000  0.000  1.005  0.995
+  ibc for ux:       0      0      0      0      1      1
+  xbc for ux:   0.000  0.000  0.000  0.000  0.000  0.000
+  ibc for vy:       0      0      0      0      1      1
+  xbc for vy:   0.000  0.000  0.000  0.000  0.000  0.000
+  ibc for wz:       0      0      0      0      1      1
+  xbc for wz:   0.000  0.000  0.000  0.000  0.000  0.000
+> grid.F90
+  az & dz in stret      1.12664     0.00552
+  max dz and ratio      0.01818     3.29484
+> jacob.F90
+> restart.F90
+> flow by plot3d with full grid
+> outstart.F90
+> time-averaged flow by plot3d with full grid
+>   step     ctime        dt   wtime/s      vlps
+       1    30.047 0.471E-01      0.19   3  3  3
+       2    30.095 0.484E-01      0.09   3  3  3
+       3    30.144 0.485E-01      0.09   3  3  3
+       4    30.193 0.486E-01      0.10   3  3  3
+       5    30.241 0.486E-01      0.10   3  3  3
+       6    30.290 0.486E-01      0.10   3  3  3
+       7    30.338 0.486E-01      0.10   3  3  3
+       8    30.387 0.486E-01      0.09   3  3  3
+       9    30.435 0.486E-01      0.10   3  3  3
+      10    30.484 0.485E-01      0.10   3  3  3
+      11    30.532 0.484E-01      0.10   3  3  3
+> outstart.F90
+> flow by plot3d with full grid
+> time-averaged flow by plot3d with full grid
+  ************************************************
+                    0 hours  
+                    0 minutes
+                    1 seconds
+  ************************************************

@@ -1,0 +1,17 @@
+{
+    "modified_cpp_files": 13,
+    "expanded_array_assignments": 1027,
+    "cpp_median_seconds": 11.504441217,
+    "fortran_median_seconds": 8.028853329,
+    "cpp_to_fortran_ratio": 1.4328872063768148,
+    "old_cpp_seconds": 82.701370181,
+    "speedup_vs_prior_cpp": 7.188647290299767,
+    "original_case_full_steps": 607,
+    "original_case_full_files": 28,
+    "original_case_max_absolute_error": 0,
+    "restart_steps": 10,
+    "restart_files": 26,
+    "restart_max_absolute_error": 0,
+    "production_executable_sha256": "660c9b864201dd2156e42de5000df1d8e0e4904ee04a1bb4da3e17a25c98bc75",
+    "extended_tests_have_preexisting_fortran_differences": true
+}

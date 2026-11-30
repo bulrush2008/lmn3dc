@@ -1,0 +1,14 @@
+{
+  "label": "full-cpp",
+  "language": "cpp",
+  "steps": 607,
+  "loop_seconds": 65.433960232,
+  "process_seconds": 65.79558481599088,
+  "binary_sha256": "89a6fc8ba4970235a1d5132383a5ce475fb8079e53b09b4d8710ad6172d90bae",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

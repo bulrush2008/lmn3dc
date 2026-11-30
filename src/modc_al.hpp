@@ -1,0 +1,52 @@
+#pragma once
+#include "fortran_compat.hpp"
+namespace cglobal {
+    inline constexpr int nx = 64;
+    inline constexpr int ny = 64;
+    inline constexpr int nz = 64;
+    inline constexpr int nc = ((nx * ny) * nz);
+    inline constexpr int npx = 1;
+    inline constexpr int npy = 2;
+    inline constexpr int npz = 2;
+    inline constexpr int nxl = (nx / npx);
+    inline constexpr int nyl = (ny / npy);
+    inline constexpr int nzl = (nz / npz);
+    inline constexpr int nlev = 3;
+    inline constexpr int nmp = 9;
+    inline constexpr int n_sec_z = 3;
+    inline constexpr int n_sec_x = 1;
+    inline constexpr int n_sec_y = 3;
+    inline const FArray<int, 1> ipd({{{1, 3}}}, {0, 0, 0});
+    inline const FArray<int, 1> ihomo({{{5, 6}}}, {0, 0});
+    inline constexpr int nkdr = 8;
+    inline constexpr double gamm = 1.4e0;
+    inline constexpr double skc = 0.648e0;
+    inline constexpr double smu = 0.368e0;
+    inline const FArray<double, 1> alph_rk({{{1, 3}}}, {(4.e0 / 15.e0), (1.e0 / 15.e0), (1.e0 / 6.e0)});
+    inline const FArray<double, 1> beta_rk({{{1, 3}}}, {(4.e0 / 15.e0), (1.e0 / 15.e0), (1.e0 / 6.e0)});
+    inline const FArray<double, 1> gamm_rk({{{1, 3}}}, {(8.e0 / 15.e0), (5.e0 / 12.e0), (3.e0 / 4.e0)});
+    inline const FArray<double, 1> sigm_rk({{{1, 3}}}, {0.e0, ((-17.e0) / 60.e0), ((-5.e0) / 12.e0)});
+    inline constexpr int uinf = 11;
+    inline constexpr int uinp = 21;
+    inline constexpr int umnt = 22;
+    inline constexpr int urst = 31;
+    inline constexpr int ursd = 41;
+    inline constexpr int uare = 51;
+    inline constexpr int uamx = 52;
+    inline constexpr int unu5 = 63;
+    inline constexpr int unu6 = 64;
+    inline constexpr int uavg = 71;
+    inline constexpr int usec = 81;
+    inline constexpr int upth = 82;
+    inline const std::string finf = f_fixed(std::string("info"), 40);
+    inline const std::string finp = f_fixed(std::string("./xinp/vinp.nml"), 40);
+    inline const std::string fmnt = f_fixed(std::string("./xinp/vmnt.nml"), 40);
+    inline const std::string fsec = f_fixed(std::string("./xinp/vsec.nml"), 40);
+    inline const std::string frst = f_fixed(std::string("rstt.bin"), 40);
+    inline const std::string frsd = f_fixed(std::string("rsd.csv"), 40);
+    inline const std::string fare = f_fixed(std::string("rey.csv"), 40);
+    inline const std::string famx = f_fixed(std::string("amx.csv"), 40);
+    inline const std::string fnu5 = f_fixed(std::string("nu5.csv"), 40);
+    inline const std::string fnu6 = f_fixed(std::string("nu6.csv"), 40);
+    inline const std::string fpth = f_fixed(std::string("pth.csv"), 40);
+}

@@ -1,0 +1,114 @@
+lmn3d C++17 数组表达式执行开销改进结果（2026-10-19）
+
+实施结果
+已更新 lmn3dc/src 的 13 个 C++ 源文件，并更新 lmn3dc/exe/lmn3d。
+将 1027 条热过程中的数组赋值展开为直接下标循环，消除每元素切片创建、通用 flat() 解码
+以及已确认不需要的临时缓冲。每条原赋值仍分别完成，保持递推和浮点表达式次序。
+保留 C++17、4 空格缩进、列优先布局、原 makefile 编译规则、MPI 调用和文件格式。
+原 Fortran 源码、输入、可执行文件及参考结果未修改。
+
+正式效率比较
+同一 64^3 网格、1×2×2 分区、4 个 MPI 进程，分别固定在 CPU 0、1、2、3。
+仅将结束时间统一设为 etime=4.95，两版均恰好 100 步。
+执行 3 组；每组均在 Fortran 完全退出后启动 C++，不同组也不重叠。
+主指标为 MPI_Wtime 计时的四进程最大循环墙钟，包含通常输出及最终流场/重启写出。
+构建不计入，未加入细粒度计时探针或 perf 采样。计时代码仅位于临时 main 副本。
+
+组别       Fortran/秒          C++/秒
+1          7.882354111          11.504441217
+2          8.028853329          11.213562417
+3          8.358903730          11.782857254
+
+中位数     8.028853329          11.504441217
+每步平均   0.080288533          0.115044412
+当前 C++ / Fortran 耗时比：1.432887。
+优化前 C++ 的既有同设置基准为 82.701370181 s，当前中位数约加快 7.189 倍，
+C++ 耗时约减少 86.09%。旧 C++ 数据来自此前单次测量，未将其冒充本次三组中位数。
+三组每组的 21 个结果文件均逐字节一致，时间步和迭代历史一致（排除 CPU 计时字段）。
+
+逐步修改和验证
+1. 保存原始源码与 SHA-256，建立隔离编译、计算和结果比较流程。
+2. 仅在普通块三对角前消/回代中预建切片视图：100 步 43.619573908 s，结果误差 0。
+3. 普通前消/回代改为直接下标循环：29.007371109 s，结果误差 0。
+4. 逐个处理周期变体及 advtp、advuh、advvh、advwh：最终 18.791744262 s。
+   每个过程改完均单独运行 100 步，21 个结果文件与 Fortran 逐字节一致。
+5. 依新采样处理 advgp、rk3、updtpb、upduxb、updvyb、updwzb：最终 11.344788330 s。
+   同样逐过程校验；该阶段测量值与最后三组基准分开保留。
+6. 增加 savg=0 的平均场检查，确认 favg_ic 和 dssp_rate_u/t 存在同样包装开销。
+   对它们的数组表达式做同类展开。平均场 100 步从约 21.5 s 降到 12.317408224 s，
+   26 个结果文件与 Fortran 逐字节一致。前一测量带软件采样，仅用于诊断，不当作正式速度比。
+7. 完成完整算例、双向重启、交付程序实际运行以及三组正式基准。
+
+源码范围
+src/advgp.cpp：展开 6 条数组赋值。
+src/advtp.cpp：展开 175 条数组赋值。
+src/advuh.cpp：展开 151 条数组赋值。
+src/advvh.cpp：展开 151 条数组赋值。
+src/advwh.cpp：展开 151 条数组赋值。
+src/modf_io.cpp：展开 52 条数组赋值。
+src/modf_mx.cpp：展开 19 条数组赋值。
+src/modf_sl.cpp：展开 43 条数组赋值。
+src/rk3.cpp：展开 15 条数组赋值。
+src/updtpb.cpp：展开 78 条数组赋值。
+src/upduxb.cpp：展开 62 条数组赋值。
+src/updvyb.cpp：展开 62 条数组赋值。
+src/updwzb.cpp：展开 62 条数组赋值。
+
+source-audit.json 记录全部修改文件的前后 SHA-256。
+核对确认所有原 Fortran 行号标记和 MPI 调用行保留。
+通用 FArray、section、flat 和 f_assign 本身保持原实现，继续提供一般切片和重叠赋值语义。
+此次从热过程直接访问数组，避免整体改变所有权模型、视图生存期及非阻塞 MPI 缓冲规则。
+最终完整算例采样中，pgs_mg 已成为首要本地计算热点，约占用户态样本 25.77%；
+因此没有进一步替换通用数组层，也没有修改多重网格算法。
+modf_sl-vectorization.txt 确认多个直接循环可使用 16 字节向量。
+
+原算例零误差验收
+完整 607 步：28 个结果文件与原 lmn3d/exe 参考结果逐字节一致，包含平均场。
+独立重编译运行的 Fortran 也与该原始参考逐字节一致。
+双向重启：Fortran 从 C++ 重启文件续算、C++ 从 Fortran 重启文件续算，均续算 10 步；
+两者的 26 个结果文件逐字节一致，包含读入、继续累计和写出的平均场。
+交付的 exe/lmn3d 已另行实际运行 100 步，21 个结果文件与 Fortran 逐字节一致。
+正式三组 100 步比较均通过同样的零误差检验。
+完整校准诊断运行的 Fortran/C++ 时间为 55.280506457 / 65.433960232 s；
+其中 C++ 带 CPU 软件采样，所以这两个值只作为校准记录，不作为正式三组性能结论。
+
+额外分支检查及现有边界
+下述额外设置不属于原 lmn3d/exe 的校准算例，单独记录，不将它们宣称为 Fortran 全输出零误差。
+1. inob=1 的 100 步：优化前后 C++ 的 22 个结果文件逐字节一致。
+   对比 Fortran，重启主场最大绝对差约 1.94e-15；该差异在本次优化前就存在。
+2. ipd=(1,1,0)、ipd=(0,0,1) 的独立周期测试：使用原完整 Fortran 场作为重启初场，
+   正确设置周期方向的 ibc=0；分别续算 11 步，覆盖单进程自身周期和跨进程周期路径。
+   优化前后 C++ 的全部结果文件分别为 27、24 个，均逐字节一致。
+   与 Fortran 的重启主场、平均场、监测结果和迭代历史一致，但部分 flow/*.q 绘图输出有差异。
+   该绘图差异也在优化前存在；未在此次性能工作中改变其原有行为。
+   具体差异文件及验证摘要见 extended-branch-results.json 和 periodic-*-fortran-comparison.json。
+本次严格零误差结论的范围是原算例、其平均场累计和对应重启续算。
+
+记录与复现（相对于 lmn3dc/docs）
+optimization-data/source-baseline.tar.gz：修改前 Fortran/C++ 源码快照。
+optimization-data/source-baseline.json、source-final.json、source-audit.json：源码和交付程序校验。
+optimization-data/final-benchmark/summary.json：三组正式计时的汇总。
+optimization-data/final-benchmark/：每组原始计时、结果文件 SHA-256、输入和运行日志。
+optimization-data/*-validation.json：各阶段、完整算例、重启及分支检查摘要。
+optimization-data/*-samples.json：已解析到本地函数的 CPU 采样分布。
+optimization-data/*-perf-report.txt、full-cpp-symbols.txt：原始地址采样文本和符号表。
+optimization-data/*-audit.json：被展开的原数组表达式记录。
+verify_performance.py：在临时目录编译和运行的 4 核、100 步顺序比较工具。
+采样和编译器报告中的 /tmp 路径保留为测量时来源，不要求该路径继续存在。
+
+正常 MPI 环境，在 lmn3dc 目录执行：
+    python3 docs/verify_performance.py --repeat 3 --cores 0,1,2,3
+当前受限环境可显式指定启动辅助工具：
+    python3 docs/verify_performance.py --repeat 3 --cores 0,1,2,3 --broker /tmp/lmn_broker.py
+辅助工具不参与求解器构建，正常环境不需要它。
+求解器使用方式仍为：
+    cd src
+    make
+    cp lmn3d ../exe/
+    cd ../exe
+    ./job.sh
+
+清理
+阶段计算、流场、临时二进制采样及构建产物均从隔离工作目录清除。
+交付目录保留 src 源码、exe/lmn3d、原算例设置和 docs 验证记录。
+没有恢复已删除的 exe/calibration.json，也没有添加运行时校准依赖。

@@ -1,0 +1,14 @@
+{
+  "label": "stage4-1-rk3",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": 13.246443248,
+  "process_seconds": 13.510744933009846,
+  "binary_sha256": "c26c324fc0e6a7d833b040d1f9a94c6e944762bcfb0312785496b35d535c7bf5",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "samples": 36262,
+  "native_function_samples": [
+    {
+      "function": "rk3()",
+      "samples": 5621,
+      "percent": 15.50107550603938
+    },
+    {
+      "function": "modf_mg::pgs_mg(int, int)",
+      "samples": 5249,
+      "percent": 14.475208206938392
+    },
+    {
+      "function": "advgp()",
+      "samples": 4788,
+      "percent": 13.203904914235288
+    },
+    {
+      "function": "libmpi.so.40.40.7",
+      "samples": 3193,
+      "percent": 8.805360983950141
+    },
+    {
+      "function": "std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()",
+      "samples": 2264,
+      "percent": 6.243450443990954
+    },
+    {
+      "function": "libc.so.6",
+      "samples": 2001,
+      "percent": 5.51817329435773
+    },
+    {
+      "function": "auto FArray<double, 3>::section<Range, Range, Range>(Range, Range, Range) const",
+      "samples": 1956,
+      "percent": 5.39407644366003
+    },
+    {
+      "function": "libopen-pal.so.80.0.5",
+      "samples": 1496,
+      "percent": 4.125530858750206
+    },
+    {
+      "function": "modf_sl::btdma_fw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+      "samples": 699,
+      "percent": 1.9276377475042745
+    },
+    {
+      "function": "modf_mg::mgs(FArray<double, 3>)",
+      "samples": 693,
+      "percent": 1.911091500744581
+    },
+    {
+      "function": "advvh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+      "samples": 599,
+      "percent": 1.651866968176052
+    },
+    {
+      "function": "advwh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+      "samples": 594,
+      "percent": 1.6380784292096409
+    },
+    {
+      "function": "advtp(int, int, int, int, int, int, int, double, double, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+      "samples": 589,
+      "percent": 1.62428989024323
+    },
+    {
+      "function": "advuh(int, int, int, int, int, int, int, FArray<double, 3>, FArray<double, 3>, FArray<double, 3>)",
+      "samples": 571,
+      "percent": 1.5746511499641498
+    },
+    {
+      "function": "divergv(FArray<double, 3>)",
+      "samples": 455,
+      "percent": 1.2547570459434119
+    },
+    {
+      "function": "modf_mg::ghost_bc(int, int, int, int)",
+      "samples": 425,
+      "percent": 1.1720258121449452
+    },
+    {
+      "function": "modf_sl::btdma_bw(int, int, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, FArray<double, 2>, int, int)",
+      "samples": 422,
+      "percent": 1.1637526887650984
+    },
+    {
+      "function": "explmmty(FArray<double, 3>)",
+      "samples": 361,
+      "percent": 0.9955325133748828
+    },
+    {
+      "function": "libm.so.6",
+      "samples": 314,
+      "percent": 0.8659202470906183
+    },
+    {
+      "function": "auto FArray<double, 3>::section<Range, int, Range>(Range, int, Range) const",
+      "samples": 295,
+      "percent": 0.813523799018256
+    },
+    {
+      "function": "explmmtz(FArray<double, 3>)",
+      "samples": 289,
+      "percent": 0.7969775522585627
+    },
+    {
+      "function": "auto FArray<double, 3>::section<Range, Range, int>(Range, Range, int) const",
+      "samples": 284,
+      "percent": 0.7831890132921515
+    },
+    {
+      "function": "explmmtx(FArray<double, 3>)",
+      "samples": 262,
+      "percent": 0.7225194418399427
+    },
+    {
+      "function": "upduxb()",
+      "samples": 256,
+      "percent": 0.7059731950802492
+    },
+    {
+      "function": "updvyb()",
+      "samples": 240,
+      "percent": 0.6618498703877337
+    },
+    {
+      "function": "advvl(int)",
+      "samples": 226,
+      "percent": 0.6232419612817826
+    },
+    {
+      "function": "updwzb()",
+      "samples": 222,
+      "percent": 0.6122111301086537
+    },
+    {
+      "function": "modf_mg::itpl_mg(int)",
+      "samples": 207,
+      "percent": 0.5708455132094203
+    },
+    {
+      "function": "nlrener(FArray<double, 3>)",
+      "samples": 198,
+      "percent": 0.5460261430698803
+    },
+    {
+      "function": "auto FArray<double, 3>::section<int, Range, Range>(int, Range, Range) const",
+      "samples": 158,
+      "percent": 0.4357178313385914
+    },
+    {
+      "function": "auto FArray<double, 2>::section<Range, Range>(Range, Range) const",
+      "samples": 148,
+      "percent": 0.4081407534057691
+    },
+    {
+      "function": "implmmtz(FArray<double, 3>)",
+      "samples": 142,
+      "percent": 0.39159450664607576
+    },
+    {
+      "function": "implmmty(FArray<double, 3>)",
+      "samples": 142,
+      "percent": 0.39159450664607576
+    },
+    {
+      "function": "implmmtx(FArray<double, 3>)",
+      "samples": 132,
+      "percent": 0.36401742871325354
+    },
+    {
+      "function": "lnrener(FArray<double, 3>)",
+      "samples": 118,
+      "percent": 0.3254095196073024
+    },
+    {
+      "function": "updtpb()",
+      "samples": 93,
+      "percent": 0.2564668247752468
+    },
+    {
+      "function": "modf_io::re_ans()",
+      "samples": 70,
+      "percent": 0.19303954552975566
+    },
+    {
+      "function": "_init",
+      "samples": 61,
+      "percent": 0.16822017539021566
+    },
+    {
+      "function": "modf_mx::fstderv(double, double, double, double&)",
+      "samples": 60,
+      "percent": 0.16546246759693342
+    },
+    {
+      "function": "modf_io::dt_cfl()",
+      "samples": 56,
+      "percent": 0.15443163642380453
+    },
+    {
+      "function": "auto FArray<double, 3>::section<Range, int, int>(Range, int, int) const",
+      "samples": 37,
+      "percent": 0.10203518835144228
+    },
+    {
+      "function": "libstdc++.so.6.0.35",
+      "samples": 32,
+      "percent": 0.08824664938503116
+    },
+    {
+      "function": "modf_mg::rstr_mg(int)",
+      "samples": 30,
+      "percent": 0.08273123379846671
+    },
+    {
+      "function": "modf_io::gamx()",
+      "samples": 28,
+      "percent": 0.07721581821190227
+    },
+    {
+      "function": "updtpb()::{lambda(unsigned long)#1}::operator()(unsigned long) const",
+      "samples": 13,
+      "percent": 0.03585020131266891
+    },
+    {
+      "function": "updtpb()::{lambda(unsigned long)#2}::operator()(unsigned long) const",
+      "samples": 12,
+      "percent": 0.03309249351938669
+    },
+    {
+      "function": "auto FArray<double, 3>::section<int, int, Range>(int, int, Range) const",
+      "samples": 11,
+      "percent": 0.03033478572610446
+    },
+    {
+      "function": "FArray<double, 2>::FArray(std::array<std::array<int, 2ul>, 2ul>)",
+      "samples": 11,
+      "percent": 0.03033478572610446
+    },
+    {
+      "function": "auto FArray<double, 3>::section<int, Range, int>(int, Range, int) const",
+      "samples": 10,
+      "percent": 0.027577077932822238
+    },
+    {
+      "function": "updtpb()::{lambda(unsigned long)#12}::operator()(unsigned long) const",
+      "samples": 10,
+      "percent": 0.027577077932822238
+    },
+    {
+      "function": "updtpb()::{lambda(unsigned long)#11}::operator()(unsigned long) const",
+      "samples": 9,
+      "percent": 0.024819370139540015
+    },
+    {
+      "function": "libucm.so.0.0.0",
+      "samples": 9,
+      "percent": 0.024819370139540015
+    },
+    {
+      "function": "initfq()",
+      "samples": 9,
+      "percent": 0.024819370139540015
+    },
+    {
+      "function": "void std::vector<char, std::allocator<char> >::_M_range_insert<char const*>(__gnu_cxx::__normal_iterator<char*, std::vector<char, std::allocator<char> > >, char const*, char const*, std::forward_iterator_tag)",
+      "samples": 9,
+      "percent": 0.024819370139540015
+    },
+    {
+      "function": "[vdso]",
+      "samples": 8,
+      "percent": 0.02206166234625779
+    },
+    {
+      "function": "double* f_ptr<double, 2>(FArray<double, 2>)",
+      "samples": 7,
+      "percent": 0.019303954552975566
+    },
+    {
+      "function": "modf_io::full_pltflow()",
+      "samples": 6,
+      "percent": 0.016546246759693344
+    },
+    {
+      "function": "int f_mpi_recv<double, 4>(FArray<double, 4>, int, ompi_datatype_t*, int, int, ompi_communicator_t*, ompi_status_public_t&)",
+      "samples": 6,
+      "percent": 0.016546246759693344
+    },
+    {
+      "function": "auto FArray<double, 1>::section<Range>(Range) const",
+      "samples": 4,
+      "percent": 0.011030831173128895
+    },
+    {
+      "function": "libevent_core-2.1.so.7.0.1",
+      "samples": 4,
+      "percent": 0.011030831173128895
+    },
+    {
+      "function": "std::_Sp_counted_deleter<double*, std::default_delete<double []>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()",
+      "samples": 4,
+      "percent": 0.011030831173128895
+    },
+    {
+      "function": "modf_io::nusselt()",
+      "samples": 4,
+      "percent": 0.011030831173128895
+    },
+    {
+      "function": "ld-linux-x86-64.so.2",
+      "samples": 3,
+      "percent": 0.008273123379846672
+    },
+    {
+      "function": "main",
+      "samples": 3,
+      "percent": 0.008273123379846672
+    },
+    {
+      "function": "libevent_pthreads-2.1.so.7.0.1",
+      "samples": 2,
+      "percent": 0.005515415586564447
+    },
+    {
+      "function": "std::_Sp_counted_deleter<double*, std::default_delete<double []>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()",
+      "samples": 2,
+      "percent": 0.005515415586564447
+    },
+    {
+      "function": "std::_Sp_counted_deleter<ompi_status_public_t*, std::default_delete<ompi_status_public_t []>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()",
+      "samples": 2,
+      "percent": 0.005515415586564447
+    },
+    {
+      "function": "std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)",
+      "samples": 2,
+      "percent": 0.005515415586564447
+    },
+    {
+      "function": "void std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_insert_bracket_matcher<false, false>(bool)",
+      "samples": 2,
+      "percent": 0.005515415586564447
+    },
+    {
+      "function": "modf_mg::coef_ob_mg(int, int, int)",
+      "samples": 2,
+      "percent": 0.005515415586564447
+    },
+    {
+      "function": "modf_mt::wmnt(int)",
+      "samples": 2,
+      "percent": 0.005515415586564447
+    },
+    {
+      "function": "modf_mx::diff_quot_3rd(double, double, double, double, double, double, double, double, double&)",
+      "samples": 2,
+      "percent": 0.005515415586564447
+    },
+    {
+      "function": "std::vector<double, std::allocator<double> >::vector(unsigned long, std::allocator<double> const&)",
+      "samples": 2,
+      "percent": 0.005515415586564447
+    },
+    {
+      "function": "libhwloc.so.15.10.2",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "void std::__insertion_sort<__gnu_cxx::__normal_iterator<char*, std::vector<char, std::allocator<char> > >, __gnu_cxx::__ops::_Iter_less_iter>(__gnu_cxx::__normal_iterator<char*, std::vector<char, std::allocator<char> > >, __gnu_cxx::__normal_iterator<char*, std::vector<char, std::allocator<char> > >, __gnu_cxx::__ops::_Iter_less_iter)",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "std::__cxx11::regex_traits<char>::isctype(char, std::__cxx11::regex_traits<char>::_RegexMask) const",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "f_format(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<std::variant<int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::variant<int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "void std::vector<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > >::_M_realloc_append<std::__detail::_State<char> >(std::__detail::_State<char>&&)",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "std::__detail::_NFA<std::__cxx11::regex_traits<char> >::_M_insert_subexpr_end()",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "std::__detail::_NFA<std::__cxx11::regex_traits<char> >::_M_insert_matcher(std::function<bool (char)>)",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "std::deque<std::__detail::_StateSeq<std::__cxx11::regex_traits<char> >, std::allocator<std::__detail::_StateSeq<std::__cxx11::regex_traits<char> > > >::push_back(std::__detail::_StateSeq<std::__cxx11::regex_traits<char> > const&)",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, true>::_M_dfs(std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, true>::_Match_mode, long)",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative()",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "grid()",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "auto FArray<double, 4>::section<Range, Range, Range, Range>(Range, Range, Range, Range) const",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "std::_Sp_counted_deleter<ompi_status_public_t*, std::default_delete<ompi_status_public_t []>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "auto FArray<ompi_status_public_t, 1>::section<Range>(Range) const",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    },
+    {
+      "function": "auto FArray<ompi_request_t*, 1>::section<Range>(Range) const",
+      "samples": 1,
+      "percent": 0.0027577077932822236
+    }
+  ]
+}

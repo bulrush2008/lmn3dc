@@ -1,0 +1,101 @@
+{
+  "file": "modf_mx.cpp",
+  "changed": [
+    {
+      "line": 194,
+      "lhs": "s11.section(i, Range(1, nj), Range(1, nk))",
+      "rhs": "(((ux.section((i + 1), Range(1, nj), Range(1, nk)).flat(_i) - ux.section(i, Range(1, nj), Range(1, nk)).flat(_i))) / hxil((2 * i)))"
+    },
+    {
+      "line": 200,
+      "lhs": "s22.section(Range(1, ni), j, Range(1, nk))",
+      "rhs": "(((vy.section(Range(1, ni), (j + 1), Range(1, nk)).flat(_i) - vy.section(Range(1, ni), j, Range(1, nk)).flat(_i))) / hetl((2 * j)))"
+    },
+    {
+      "line": 206,
+      "lhs": "s33.section(Range(1, ni), Range(1, nj), k)",
+      "rhs": "(((wz.section(Range(1, ni), Range(1, nj), (k + 1)).flat(_i) - wz.section(Range(1, ni), Range(1, nj), k).flat(_i))) / hzel((2 * k)))"
+    },
+    {
+      "line": 214,
+      "lhs": "mar12.section(i, j, Range(1, nk))",
+      "rhs": "((((((vy.section(i, j, Range(1, nk)).flat(_i) - vy.section((i - 1), j, Range(1, nk)).flat(_i))) / hxil(((2 * i) - 1))) + (((ux.section(i, j, Range(1, nk)).flat(_i) - ux.section(i, (j - 1), Range(1, nk)).flat(_i))) / hetl(((2 * j) - 1))))) * 0.5e0)"
+    },
+    {
+      "line": 224,
+      "lhs": "s12.section(i, j, Range(1, nk))",
+      "rhs": "(((((mar12.section(i, j, Range(1, nk)).flat(_i) + mar12.section((i + 1), j, Range(1, nk)).flat(_i)) + mar12.section(i, (j + 1), Range(1, nk)).flat(_i)) + mar12.section((i + 1), (j + 1), Range(1, nk)).flat(_i))) * 0.25e0)"
+    },
+    {
+      "line": 234,
+      "lhs": "mar13.section(i, Range(1, nj), k)",
+      "rhs": "((((((wz.section(i, Range(1, nj), k).flat(_i) - wz.section((i - 1), Range(1, nj), k).flat(_i))) / hxil(((2 * i) - 1))) + (((ux.section(i, Range(1, nj), k).flat(_i) - ux.section(i, Range(1, nj), (k - 1)).flat(_i))) / hzel(((2 * k) - 1))))) * 0.5e0)"
+    },
+    {
+      "line": 244,
+      "lhs": "s13.section(i, Range(1, nj), k)",
+      "rhs": "(((((mar13.section(i, Range(1, nj), k).flat(_i) + mar13.section((i + 1), Range(1, nj), k).flat(_i)) + mar13.section(i, Range(1, nj), (k + 1)).flat(_i)) + mar13.section((i + 1), Range(1, nj), (k + 1)).flat(_i))) * 0.25e0)"
+    },
+    {
+      "line": 254,
+      "lhs": "mar23.section(Range(1, ni), j, k)",
+      "rhs": "((((((wz.section(Range(1, ni), j, k).flat(_i) - wz.section(Range(1, ni), (j - 1), k).flat(_i))) / hetl(((2 * j) - 1))) + (((vy.section(Range(1, ni), j, k).flat(_i) - vy.section(Range(1, ni), j, (k - 1)).flat(_i))) / hzel(((2 * k) - 1))))) * 0.5e0)"
+    },
+    {
+      "line": 264,
+      "lhs": "s23.section(Range(1, ni), j, k)",
+      "rhs": "(((((mar23.section(Range(1, ni), j, k).flat(_i) + mar23.section(Range(1, ni), (j + 1), k).flat(_i)) + mar23.section(Range(1, ni), j, (k + 1)).flat(_i)) + mar23.section(Range(1, ni), (j + 1), (k + 1)).flat(_i))) * 0.25e0)"
+    },
+    {
+      "line": 270,
+      "lhs": "eu.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(((((((((s11.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * s11.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)) + (s22.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * s22.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i))) + (s33.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * s33.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i))) + ((s12.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * s12.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)) * 2.e0)) + ((s13.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * s13.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)) * 2.e0)) + ((s23.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * s23.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)) * 2.e0))) * 2.e0) - (((((s11.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + s22.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)) + s33.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i))) * (((s11.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + s22.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)) + s33.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)))) * ((2.e0 / 3.e0))))"
+    },
+    {
+      "line": 272,
+      "lhs": "eu.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "((mu.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * eu.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)) * std::pow(((pr / ra)), 0.5e0))"
+    },
+    {
+      "line": 299,
+      "lhs": "xmar.section(i, Range(1, nj), Range(1, nk))",
+      "rhs": "(((tp.section(i, Range(1, nj), Range(1, nk)).flat(_i) - tp.section((i - 1), Range(1, nj), Range(1, nk)).flat(_i))) / hxil(((2 * i) - 1)))"
+    },
+    {
+      "line": 305,
+      "lhs": "tx.section(i, Range(1, nj), Range(1, nk))",
+      "rhs": "(((xmar.section(i, Range(1, nj), Range(1, nk)).flat(_i) + xmar.section((i + 1), Range(1, nj), Range(1, nk)).flat(_i))) * 0.5e0)"
+    },
+    {
+      "line": 311,
+      "lhs": "ymar.section(Range(1, ni), j, Range(1, nk))",
+      "rhs": "(((tp.section(Range(1, ni), j, Range(1, nk)).flat(_i) - tp.section(Range(1, ni), (j - 1), Range(1, nk)).flat(_i))) / hetl(((2 * j) - 1)))"
+    },
+    {
+      "line": 317,
+      "lhs": "ty.section(Range(1, ni), j, Range(1, nk))",
+      "rhs": "(((ymar.section(Range(1, ni), j, Range(1, nk)).flat(_i) + ymar.section(Range(1, ni), (j + 1), Range(1, nk)).flat(_i))) * 0.5e0)"
+    },
+    {
+      "line": 323,
+      "lhs": "zmar.section(Range(1, ni), Range(1, nj), k)",
+      "rhs": "(((tp.section(Range(1, ni), Range(1, nj), k).flat(_i) - tp.section(Range(1, ni), Range(1, nj), (k - 1)).flat(_i))) / hzel(((2 * k) - 1)))"
+    },
+    {
+      "line": 329,
+      "lhs": "tz.section(Range(1, ni), Range(1, nj), k)",
+      "rhs": "(((zmar.section(Range(1, ni), Range(1, nj), k).flat(_i) + zmar.section(Range(1, ni), Range(1, nj), (k + 1)).flat(_i))) * 0.5e0)"
+    },
+    {
+      "line": 333,
+      "lhs": "et.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(((tx.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tx.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)) + (ty.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * ty.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i))) + (tz.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * tz.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)))"
+    },
+    {
+      "line": 335,
+      "lhs": "et.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "((kc.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) * et.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i)) * std::pow(((pr * ra)), ((-0.5e0))))"
+    }
+  ],
+  "left_with_snapshot_buffer": []
+}

@@ -1,0 +1,14 @@
+{
+  "label": "stage2-direct-tdma",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": 29.007371109,
+  "process_seconds": 29.30927417500061,
+  "binary_sha256": "7500da43e6a5deecb6aa3942908ad9f982278eff81decd5d7dbb1e60ea8796e0",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

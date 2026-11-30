@@ -1,0 +1,22 @@
+CXX = mpicxx
+CXXFLAGS = -O3 -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX
+CPPFLAGS =
+LDFLAGS =
+SOURCES = $(wildcard *.cpp)
+OBJECTS = $(SOURCES:%.cpp=build/%.o)
+DEPS = $(OBJECTS:.o=.d)
+
+.PHONY: all clean
+all: lmn3d
+
+lmn3d: $(OBJECTS)
+	$(CXX) $(CXXFLAGS) $(LDFLAGS) $^ -o $@
+
+build/%.o: %.cpp
+	@mkdir -p build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -MMD -MP -c $< -o $@
+
+clean:
+	rm -rf build lmn3d
+
+-include $(DEPS)

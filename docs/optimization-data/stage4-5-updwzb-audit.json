@@ -1,0 +1,316 @@
+{
+  "file": "updwzb.cpp",
+  "changed": [
+    {
+      "line": 49,
+      "lhs": "zsmsgm.section(Range(1, nxl), Range(1, nyl))",
+      "rhs": "wz.section(Range(1, nxl), Range(1, nyl), 1).flat(_i)"
+    },
+    {
+      "line": 63,
+      "lhs": "zsmsgp.section(Range(1, nxl), Range(1, nyl))",
+      "rhs": "wz.section(Range(1, nxl), Range(1, nyl), nzl).flat(_i)"
+    },
+    {
+      "line": 75,
+      "lhs": "wz.section(Range(1, nxl), Range(1, nyl), 1)",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 77,
+      "lhs": "wz.section(Range(1, nxl), Range(1, nyl), 0)",
+      "rhs": "(-wz.section(Range(1, nxl), Range(1, nyl), 2).flat(_i))"
+    },
+    {
+      "line": 81,
+      "lhs": "wz.section(Range(1, nxl), Range(1, nyl), 0)",
+      "rhs": "zrmsgm.section(Range(1, nxl), Range(1, nyl)).flat(_i)"
+    },
+    {
+      "line": 85,
+      "lhs": "wz.section(Range(1, nxl), Range(1, nyl), (-1))",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 89,
+      "lhs": "wz.section(Range(1, nxl), Range(1, nyl), (nzl + 1))",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 93,
+      "lhs": "wz.section(Range(1, nxl), Range(1, nyl), (nzl + 1))",
+      "rhs": "zrmsgp.section(Range(1, nxl), Range(1, nyl)).flat(_i)"
+    },
+    {
+      "line": 97,
+      "lhs": "wz.section(Range(1, nxl), Range(1, nyl), (nzl + 2))",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 99,
+      "lhs": "wz.section(Range(1, nxl), Range(1, nyl), (nzl + 3))",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 111,
+      "lhs": "xsmsgm.section(Range(1, nyl), Range(1, nzl))",
+      "rhs": "wz.section(1, Range(1, nyl), Range(1, nzl)).flat(_i)"
+    },
+    {
+      "line": 125,
+      "lhs": "xsmsgp.section(Range(1, nyl), Range(1, nzl))",
+      "rhs": "wz.section(nxl, Range(1, nyl), Range(1, nzl)).flat(_i)"
+    },
+    {
+      "line": 137,
+      "lhs": "wz.section(0, Range(1, nyl), Range(1, nzl))",
+      "rhs": "((c1 * wz.section(1, Range(1, nyl), Range(1, nzl)).flat(_i)) + (c2 * wz.section(2, Range(1, nyl), Range(1, nzl)).flat(_i)))"
+    },
+    {
+      "line": 141,
+      "lhs": "wz.section(0, Range(1, nyl), Range(1, nzl))",
+      "rhs": "xrmsgm.section(Range(1, nyl), Range(1, nzl)).flat(_i)"
+    },
+    {
+      "line": 145,
+      "lhs": "wz.section((-1), Range(1, nyl), Range(1, nzl))",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 149,
+      "lhs": "wz.section((nxl + 1), Range(1, nyl), Range(1, nzl))",
+      "rhs": "((c1 * wz.section(nxl, Range(1, nyl), Range(1, nzl)).flat(_i)) + (c2 * wz.section((nxl - 1), Range(1, nyl), Range(1, nzl)).flat(_i)))"
+    },
+    {
+      "line": 153,
+      "lhs": "wz.section((nxl + 1), Range(1, nyl), Range(1, nzl))",
+      "rhs": "xrmsgp.section(Range(1, nyl), Range(1, nzl)).flat(_i)"
+    },
+    {
+      "line": 157,
+      "lhs": "wz.section((nxl + 2), Range(1, nyl), Range(1, nzl))",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 169,
+      "lhs": "ysmsgm.section(Range(1, nxl), Range(1, nzl))",
+      "rhs": "wz.section(Range(1, nxl), 1, Range(1, nzl)).flat(_i)"
+    },
+    {
+      "line": 183,
+      "lhs": "ysmsgp.section(Range(1, nxl), Range(1, nzl))",
+      "rhs": "wz.section(Range(1, nxl), nyl, Range(1, nzl)).flat(_i)"
+    },
+    {
+      "line": 195,
+      "lhs": "wz.section(Range(1, nxl), 0, Range(1, nzl))",
+      "rhs": "((c1 * wz.section(Range(1, nxl), 1, Range(1, nzl)).flat(_i)) + (c2 * wz.section(Range(1, nxl), 2, Range(1, nzl)).flat(_i)))"
+    },
+    {
+      "line": 199,
+      "lhs": "wz.section(Range(1, nxl), 0, Range(1, nzl))",
+      "rhs": "yrmsgm.section(Range(1, nxl), Range(1, nzl)).flat(_i)"
+    },
+    {
+      "line": 203,
+      "lhs": "wz.section(Range(1, nxl), (-1), Range(1, nzl))",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 207,
+      "lhs": "wz.section(Range(1, nxl), (nyl + 1), Range(1, nzl))",
+      "rhs": "((c1 * wz.section(Range(1, nxl), nyl, Range(1, nzl)).flat(_i)) + (c2 * wz.section(Range(1, nxl), (nyl - 1), Range(1, nzl)).flat(_i)))"
+    },
+    {
+      "line": 211,
+      "lhs": "wz.section(Range(1, nxl), (nyl + 1), Range(1, nzl))",
+      "rhs": "yrmsgp.section(Range(1, nxl), Range(1, nzl)).flat(_i)"
+    },
+    {
+      "line": 215,
+      "lhs": "wz.section(Range(1, nxl), (nyl + 2), Range(1, nzl))",
+      "rhs": "0.e0"
+    },
+    {
+      "line": 225,
+      "lhs": "smj.section(Range(1, nj))",
+      "rhs": "wz.section(ni, Range(1, nj), (nk + 1)).flat(_i)"
+    },
+    {
+      "line": 233,
+      "lhs": "wz.section(0, Range(1, nj), (nk + 1))",
+      "rhs": "((c1 * wz.section(1, Range(1, nj), (nk + 1)).flat(_i)) + (c2 * wz.section(2, Range(1, nj), (nk + 1)).flat(_i)))"
+    },
+    {
+      "line": 237,
+      "lhs": "wz.section(0, Range(1, nj), (nk + 1))",
+      "rhs": "rmj.section(Range(1, nj)).flat(_i)"
+    },
+    {
+      "line": 243,
+      "lhs": "smj.section(Range(1, nj))",
+      "rhs": "wz.section(ni, Range(1, nj), 0).flat(_i)"
+    },
+    {
+      "line": 251,
+      "lhs": "wz.section(0, Range(1, nj), 0)",
+      "rhs": "((c1 * wz.section(1, Range(1, nj), 0).flat(_i)) + (c2 * wz.section(2, Range(1, nj), 0).flat(_i)))"
+    },
+    {
+      "line": 255,
+      "lhs": "wz.section(0, Range(1, nj), 0)",
+      "rhs": "rmj.section(Range(1, nj)).flat(_i)"
+    },
+    {
+      "line": 261,
+      "lhs": "smj.section(Range(1, nj))",
+      "rhs": "wz.section(1, Range(1, nj), 0).flat(_i)"
+    },
+    {
+      "line": 269,
+      "lhs": "wz.section((ni + 1), Range(1, nj), 0)",
+      "rhs": "((c1 * wz.section(ni, Range(1, nj), 0).flat(_i)) + (c2 * wz.section((ni - 1), Range(1, nj), 0).flat(_i)))"
+    },
+    {
+      "line": 273,
+      "lhs": "wz.section((ni + 1), Range(1, nj), 0)",
+      "rhs": "rmj.section(Range(1, nj)).flat(_i)"
+    },
+    {
+      "line": 279,
+      "lhs": "smk.section(Range(1, nk))",
+      "rhs": "wz.section(ni, (nj + 1), Range(1, nk)).flat(_i)"
+    },
+    {
+      "line": 287,
+      "lhs": "wz.section(0, (nj + 1), Range(1, nk))",
+      "rhs": "((c1 * wz.section(1, (nj + 1), Range(1, nk)).flat(_i)) + (c2 * wz.section(2, (nj + 1), Range(1, nk)).flat(_i)))"
+    },
+    {
+      "line": 291,
+      "lhs": "wz.section(0, (nj + 1), Range(1, nk))",
+      "rhs": "rmk.section(Range(1, nk)).flat(_i)"
+    },
+    {
+      "line": 297,
+      "lhs": "smk.section(Range(1, nk))",
+      "rhs": "wz.section(ni, 0, Range(1, nk)).flat(_i)"
+    },
+    {
+      "line": 305,
+      "lhs": "wz.section(0, 0, Range(1, nk))",
+      "rhs": "((c1 * wz.section(1, 0, Range(1, nk)).flat(_i)) + (c2 * wz.section(2, 0, Range(1, nk)).flat(_i)))"
+    },
+    {
+      "line": 309,
+      "lhs": "wz.section(0, 0, Range(1, nk))",
+      "rhs": "rmk.section(Range(1, nk)).flat(_i)"
+    },
+    {
+      "line": 315,
+      "lhs": "smk.section(Range(1, nk))",
+      "rhs": "wz.section(1, 0, Range(1, nk)).flat(_i)"
+    },
+    {
+      "line": 323,
+      "lhs": "wz.section((ni + 1), 0, Range(1, nk))",
+      "rhs": "((c1 * wz.section(ni, 0, Range(1, nk)).flat(_i)) + (c2 * wz.section((ni - 1), 0, Range(1, nk)).flat(_i)))"
+    },
+    {
+      "line": 327,
+      "lhs": "wz.section((ni + 1), 0, Range(1, nk))",
+      "rhs": "rmk.section(Range(1, nk)).flat(_i)"
+    },
+    {
+      "line": 333,
+      "lhs": "smi.section(Range(1, ni))",
+      "rhs": "wz.section(Range(1, ni), nj, (nk + 1)).flat(_i)"
+    },
+    {
+      "line": 341,
+      "lhs": "wz.section(Range(1, ni), 0, (nk + 1))",
+      "rhs": "((c1 * wz.section(Range(1, ni), 1, (nk + 1)).flat(_i)) + (c2 * wz.section(Range(1, ni), 2, (nk + 1)).flat(_i)))"
+    },
+    {
+      "line": 345,
+      "lhs": "wz.section(Range(1, ni), 0, (nk + 1))",
+      "rhs": "rmi.section(Range(1, ni)).flat(_i)"
+    },
+    {
+      "line": 351,
+      "lhs": "smi.section(Range(1, ni))",
+      "rhs": "wz.section(Range(1, ni), nj, 0).flat(_i)"
+    },
+    {
+      "line": 359,
+      "lhs": "wz.section(Range(1, ni), 0, 0)",
+      "rhs": "((c1 * wz.section(Range(1, ni), 1, 0).flat(_i)) + (c2 * wz.section(Range(1, ni), 2, 0).flat(_i)))"
+    },
+    {
+      "line": 363,
+      "lhs": "wz.section(Range(1, ni), 0, 0)",
+      "rhs": "rmi.section(Range(1, ni)).flat(_i)"
+    },
+    {
+      "line": 369,
+      "lhs": "smi.section(Range(1, ni))",
+      "rhs": "wz.section(Range(1, ni), 1, 0).flat(_i)"
+    },
+    {
+      "line": 377,
+      "lhs": "wz.section(Range(1, ni), (nj + 1), 0)",
+      "rhs": "((c1 * wz.section(Range(1, ni), nj, 0).flat(_i)) + (c2 * wz.section(Range(1, ni), (nj - 1), 0).flat(_i)))"
+    },
+    {
+      "line": 381,
+      "lhs": "wz.section(Range(1, ni), (nj + 1), 0)",
+      "rhs": "rmi.section(Range(1, ni)).flat(_i)"
+    },
+    {
+      "line": 387,
+      "lhs": "smi.section(Range(1, ni))",
+      "rhs": "wz.section(Range(1, ni), 1, (nk + 1)).flat(_i)"
+    },
+    {
+      "line": 395,
+      "lhs": "wz.section(Range(1, ni), (nj + 1), (nk + 1))",
+      "rhs": "((c1 * wz.section(Range(1, ni), nj, (nk + 1)).flat(_i)) + (c2 * wz.section(Range(1, ni), (nj - 1), (nk + 1)).flat(_i)))"
+    },
+    {
+      "line": 399,
+      "lhs": "wz.section(Range(1, ni), (nj + 1), (nk + 1))",
+      "rhs": "rmi.section(Range(1, ni)).flat(_i)"
+    },
+    {
+      "line": 405,
+      "lhs": "smj.section(Range(1, nj))",
+      "rhs": "wz.section(1, Range(1, nj), (nk + 1)).flat(_i)"
+    },
+    {
+      "line": 413,
+      "lhs": "wz.section((ni + 1), Range(1, nj), (nk + 1))",
+      "rhs": "((c1 * wz.section(ni, Range(1, nj), (nk + 1)).flat(_i)) + (c2 * wz.section((ni - 1), Range(1, nj), (nk + 1)).flat(_i)))"
+    },
+    {
+      "line": 417,
+      "lhs": "wz.section((ni + 1), Range(1, nj), (nk + 1))",
+      "rhs": "rmj.section(Range(1, nj)).flat(_i)"
+    },
+    {
+      "line": 423,
+      "lhs": "smk.section(Range(1, nk))",
+      "rhs": "wz.section(1, (nj + 1), Range(1, nk)).flat(_i)"
+    },
+    {
+      "line": 431,
+      "lhs": "wz.section((ni + 1), (nj + 1), Range(1, nk))",
+      "rhs": "((c1 * wz.section(ni, (nj + 1), Range(1, nk)).flat(_i)) + (c2 * wz.section((ni - 1), (nj + 1), Range(1, nk)).flat(_i)))"
+    },
+    {
+      "line": 435,
+      "lhs": "wz.section((ni + 1), (nj + 1), Range(1, nk))",
+      "rhs": "rmk.section(Range(1, nk)).flat(_i)"
+    }
+  ],
+  "left_with_snapshot_buffer": []
+}

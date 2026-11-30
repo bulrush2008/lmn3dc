@@ -1,0 +1,60 @@
+&vinp
+						!<<< some control params
+irun    = 0,			!   < rerun or not >
+stime   = 20.,			!   < start-time >
+etime   = 30.,			!   < end-time >
+ht0     = 0.05,			!   < for rkcn, ht0 is upper limit of dt >
+cfl     = 0.8,			!   < cfl no if rk used, useless for abcn >
+eot1    = 10.,			!   < time interval to print flow field >
+eot2    = 10.,			!   < time interval to print rerun files rstt.x.bin >
+igrid   = 1,			!   < =0: print flow field with half grid, otherwise = 1 for full grid >
+						!<<< time-averaged flow
+savg    = 5.,			!   < time to begin computing time-averged flow >
+                        !<<< geomery control
+lx = 1.					!   < length in x- >
+ly = 1.					!   < length in y- >
+lz = 1.					!   < length in z- >
+x_stret = 0.1			!   < thickness of stret region in x-, lx/5 by default >
+y_stret = 0.1			!   < thickness of stret region in x-, ly/5 by default >
+z_stret = 0.1			!   < thickness of stret region in x-, lz/5 by default >
+nx_stret = 10			!   < no of grid pts in stret region in x- >
+ny_stret = 10			!   < no of grid pts in stret region in y- >
+nz_stret = 10			!   < no of grid pts in stret region in z- >
+                        !<<< dimless params
+inob  = 0,				!   < ob / nob >
+ep    = 0.005,			!   < temperat differential, denoted by \epsilon >
+ra    = 1.e5,			!   < rayleigh no >
+pr    = 0.71,			!   < prandtl no >
+rn    = -1.,			!   < Rossby number |U/(2\Omega L) != 0|: negative->no rotating >
+tangl = 90.,			!   < tilting angle >
+						!<<< time series control, if < 0 no print
+re_dt = 0.01,			!   < reynolds number >
+am_dt = 0.01,			!   < global angular momentum in x- >
+rd_dt = 0.01,			!   < residuals >
+nu_dt = 0.01,			!   < nussult nuber >
+mt_dt = 0.01,			!   < monit files >
+pt_dt = 0.01,			!   < thermo-pressure >
+						!<<< multigrid control
+smth    = 2,			!   < smoother. 1-lgs; 2-pgs; 3-srj2; 4-srj3 >
+nud     = 3,			!   < iter no when downward V-loop >
+nuu     = 3,			!   < iter no when upward   V-loop >
+maxv    = 25,			!   < allowed maximum no of V-loops >
+rerp    = 1.e-2			!   < Relative ERror for Poisson, requiring: rsf/rsi < rerp >
+    					!<<< sections control
+isec        = 0,		!   < write sections or not >
+xsta_sec    = 40.,		!   < starting time of time-step >
+xend_sec    = 50.,		!   < ending time of time-step >
+xsep_sec    = 1.,		!   < time interval to write sections >
+						!<<< bc of temperature
+ibc(1:6,1) = 2, 2, 2, 2, 1, 1,
+xbc(1:6,1) = 0., 0., 0., 0., 1.005, 0.995,
+						!   < bc of ux >
+ibc(1:6,2) = 1, 1, 1, 1, 1, 1,
+xbc(1:6,2) = 0., 0., 0., 0., 0., 0.,
+						!   < bc of vy >
+ibc(1:6,3) = 1, 1, 1, 1, 1, 1,
+xbc(1:6,3) = 0., 0., 0., 0., 0., 0.,
+						!   < bc of wz >
+ibc(1:6,4) = 1, 1, 1, 1, 1, 1,
+xbc(1:6,4) = 0., 0., 0., 0., 0., 0.,
+/

@@ -1,0 +1,3 @@
+BENCH_STEPS=607 LOOP_WALL_SECONDS=65.433960232000004
+[ perf record: Woken up 19 times to write data ]
+[ perf record: Captured and wrote 4.800 MB /tmp/lmn3d-opt/full-cpp.perf.data (124067 samples) ]

@@ -1,0 +1,106 @@
+[
+    {
+        "file": "advgp.cpp",
+        "before_sha256": "017499c3dc207d05ef9eac5de1bf0bfd68f70a8bfe1d714dd15229a1dccdba0d",
+        "after_sha256": "76d6a1067a860043cfa74b9076f335e38bc4918477bdfb7f49708e4f3e841036",
+        "removed_f_assign": 6,
+        "original_line_markers_preserved": true,
+        "mpi_call_lines_unchanged": true
+    },
+    {
+        "file": "advtp.cpp",
+        "before_sha256": "412a990ed514f1060dc8db3bb233d3b4e35a3840b43ee037cb754d8b6419785c",
+        "after_sha256": "c7c5db8b2428f304b8ac735502d656edbc56d46db604f4a64fe65c530f7f0f07",
+        "removed_f_assign": 175,
+        "original_line_markers_preserved": true,
+        "mpi_call_lines_unchanged": true
+    },
+    {
+        "file": "advuh.cpp",
+        "before_sha256": "202c8f929e0103df1f7a511b07d367e657992c5d01962ed3de044ff0b3048558",
+        "after_sha256": "555ee78e7d30afb74b59f6aef87fca7305b6430159c17b379b98a8ba54b0cf21",
+        "removed_f_assign": 151,
+        "original_line_markers_preserved": true,
+        "mpi_call_lines_unchanged": true
+    },
+    {
+        "file": "advvh.cpp",
+        "before_sha256": "5de7c02358c121b8c67243c25805996d7a058363c9555e6fdc4a9ca0f2d71ab1",
+        "after_sha256": "5d47141cda91229c53c4bc72483201aed7fbbf1871c213eeda847a14e1096b2c",
+        "removed_f_assign": 151,
+        "original_line_markers_preserved": true,
+        "mpi_call_lines_unchanged": true
+    },
+    {
+        "file": "advwh.cpp",
+        "before_sha256": "0ab507927b5cbd46dfa48ca4c8146d478060295478607ac79595ef5dbfa03b0a",
+        "after_sha256": "592c998d1266aec7ad7c02e35d34b651c8175687250ecaaa456a597fc466199a",
+        "removed_f_assign": 151,
+        "original_line_markers_preserved": true,
+        "mpi_call_lines_unchanged": true
+    },
+    {
+        "file": "modf_io.cpp",
+        "before_sha256": "4df5a6e9471def5eacc29e78c0f6b6ff6aaa7dc8692a203435b78b39b1b42098",
+        "after_sha256": "d7e1e8e83e96b4c35088d839ee0da0818fac99b065edfa3223a42b970fdb94db",
+        "removed_f_assign": 52,
+        "original_line_markers_preserved": true,
+        "mpi_call_lines_unchanged": true
+    },
+    {
+        "file": "modf_mx.cpp",
+        "before_sha256": "1eb6808bfe68ef31f89dd2eb7a4432acbcebd980607a2ebfc4d40dcf31f9c42b",
+        "after_sha256": "dbad4e310ba26b081927c37f66bb9ff08506d2b8f3363fc2c14f1af6f266b529",
+        "removed_f_assign": 19,
+        "original_line_markers_preserved": true,
+        "mpi_call_lines_unchanged": true
+    },
+    {
+        "file": "modf_sl.cpp",
+        "before_sha256": "4ec7355fde269f80411f51e08c86b5ae5e3683bb03aeed9c172f6e98f1c248e7",
+        "after_sha256": "445f501c4aa394f1f0a337ff883eddeb735dcf0771818cf06dd59364d7360b05",
+        "removed_f_assign": 43,
+        "original_line_markers_preserved": true,
+        "mpi_call_lines_unchanged": true
+    },
+    {
+        "file": "rk3.cpp",
+        "before_sha256": "c35902b33d99ef427640f580f3411dca5945c440bb0828c68ba5c754403ae232",
+        "after_sha256": "c451060636c4235cc42c117dafdbded4faf556c742964fe55ed557f3462bfded",
+        "removed_f_assign": 15,
+        "original_line_markers_preserved": true,
+        "mpi_call_lines_unchanged": true
+    },
+    {
+        "file": "updtpb.cpp",
+        "before_sha256": "b6b2ee61fc8e73180253f104196497e75f6777b5dd9566dc9090c13a450c6f52",
+        "after_sha256": "83ffa87a546e766c466ea7191f498f1d36d192023105806a93e790f144803513",
+        "removed_f_assign": 78,
+        "original_line_markers_preserved": true,
+        "mpi_call_lines_unchanged": true
+    },
+    {
+        "file": "upduxb.cpp",
+        "before_sha256": "6c7281d84605b5b6c38884d1905b4f18b014225e09ee2d1642c0b7c1925c1ba7",
+        "after_sha256": "f3b6d7458ac2b5bae2e197999a3ae7f9d21cf966317ea2b5f9fa0276723b2517",
+        "removed_f_assign": 62,
+        "original_line_markers_preserved": true,
+        "mpi_call_lines_unchanged": true
+    },
+    {
+        "file": "updvyb.cpp",
+        "before_sha256": "e26205494857b32c8622efd25b7e3b56f3b468fc9782aa2c5dde1cfb4dc4b09d",
+        "after_sha256": "9260c2dd67d5515f943779190d7141e30e243c17320e54f8306fe33b179853e8",
+        "removed_f_assign": 62,
+        "original_line_markers_preserved": true,
+        "mpi_call_lines_unchanged": true
+    },
+    {
+        "file": "updwzb.cpp",
+        "before_sha256": "207d5bcf3ef4962810c9f7cde2646adf7b24c4f2578399ac681f6157a3e0a0f5",
+        "after_sha256": "bb43acadcc34f45de0bc391feabe1e15fa1ab7f9fb21e7b1d2e3e424d82919eb",
+        "removed_f_assign": 62,
+        "original_line_markers_preserved": true,
+        "mpi_call_lines_unchanged": true
+    }
+]

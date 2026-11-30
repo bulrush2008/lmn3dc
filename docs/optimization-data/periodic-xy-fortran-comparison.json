@@ -1,0 +1,9 @@
+{
+    "steps": 11,
+    "different_files": [
+        "flow/fl00300.q",
+        "flow/fl00305.q"
+    ],
+    "restart_and_averaged_fields_byte_identical": true,
+    "history_equal_except_cpu": true
+}

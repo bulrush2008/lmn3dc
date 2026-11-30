@@ -1,0 +1,14 @@
+{
+  "label": "periodic-xy-cpp",
+  "language": "cpp",
+  "steps": 11,
+  "loop_seconds": 1.2578982429999999,
+  "process_seconds": 1.5203175290080253,
+  "binary_sha256": "48894156e031c6849f5c6f510bd20c20cc1e3ed0ac7982b573133129f329e508",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

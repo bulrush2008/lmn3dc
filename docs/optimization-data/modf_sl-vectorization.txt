@@ -1,0 +1,172 @@
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:191:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:191:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:178:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:178:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:178:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:178:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:169:35: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:169:35: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:169:35: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:169:35: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:160:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:160:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:117:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:117:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:110:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:110:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:103:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:103:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:90:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:90:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:83:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:83:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:76:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:76:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:76:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:76:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:65:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:65:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:65:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:65:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:58:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:58:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:58:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:58:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:51:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:51:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:51:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:51:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:458:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:458:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:451:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:451:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:438:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:438:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:438:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:438:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:431:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:431:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:431:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:431:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:422:35: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:422:35: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:422:35: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:422:35: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:415:35: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:415:35: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:415:35: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:415:35: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:406:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:406:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:399:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:399:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:347:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:347:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:340:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:340:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:333:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:333:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:326:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:326:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:313:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:313:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:306:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:306:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:299:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:299:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:292:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:292:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:292:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:292:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:281:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:281:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:281:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:281:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:274:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:274:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:274:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:274:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:267:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:267:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:267:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:267:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:260:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:260:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:260:39: optimized: loop vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/modf_sl.cpp:260:39: optimized:  loop versioned for vectorization because of possible aliasing
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:136:19: optimized: basic block part vectorized using 16 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:342:37: optimized: basic block part vectorized using 8 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:72:19: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:1470:9: optimized: basic block part vectorized using 16 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/tmp/lmn3d-opt/cpp/src/fortran_compat.hpp:72:19: optimized: basic block part vectorized using 8 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:1470:9: optimized: basic block part vectorized using 16 byte vectors
+/usr/include/c++/15/bits/shared_ptr_base.h:129:9: optimized: basic block part vectorized using 8 byte vectors
+/tmp/lmn3d-opt/cpp/src/modc_al.hpp:19:58: optimized: basic block part vectorized using 8 byte vectors
+/tmp/lmn3d-opt/cpp/src/modc_al.hpp:20:57: optimized: basic block part vectorized using 8 byte vectors

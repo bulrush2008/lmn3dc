@@ -1,0 +1,14 @@
+{
+  "label": "stage3-2-advuh",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": 23.762129134000002,
+  "process_seconds": 24.041453224985162,
+  "binary_sha256": "ff147d57f2b650e8a4f96e9df0f6c0436b7804ffc23d66ec9deb462553a94bc0",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

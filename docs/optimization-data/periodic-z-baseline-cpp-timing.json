@@ -1,0 +1,14 @@
+{
+  "label": "periodic-z-baseline-cpp",
+  "language": "cpp",
+  "steps": 11,
+  "loop_seconds": 13.308825944999999,
+  "process_seconds": 13.612340391002363,
+  "binary_sha256": "62c410c356f5563d98ac8d224e8475e4acd3953182a8743f8dc11af47af4e607",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

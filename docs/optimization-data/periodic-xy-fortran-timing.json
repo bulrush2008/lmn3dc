@@ -1,0 +1,14 @@
+{
+  "label": "periodic-xy-fortran",
+  "language": "fortran",
+  "steps": 11,
+  "loop_seconds": 1.042953038,
+  "process_seconds": 1.320924820000073,
+  "binary_sha256": "2bb1d7ec8fec7a2fba7f1408249a20d3c7ad71804de51ff988984cd5c94f14a2",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

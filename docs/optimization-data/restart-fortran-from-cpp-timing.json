@@ -1,0 +1,14 @@
+{
+  "label": "restart-fortran-from-cpp",
+  "language": "fortran",
+  "steps": 10,
+  "loop_seconds": 0.911678434,
+  "process_seconds": 1.1707313430088107,
+  "binary_sha256": "c8fec6cef3fbe922414c9def4f8cfeb5e386e9e160e000c7f8f99120e350eb2f",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

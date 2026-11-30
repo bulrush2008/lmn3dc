@@ -1,0 +1,36 @@
+{
+  "file": "advgp.cpp",
+  "changed": [
+    {
+      "line": 20,
+      "lhs": "fg.section(i, Range(1, nj), Range(1, nk))",
+      "rhs": "(fi.section(i, Range(1, nj), Range(1, nk)).flat(_i) - fi.section((i - 1), Range(1, nj), Range(1, nk)).flat(_i))"
+    },
+    {
+      "line": 24,
+      "lhs": "px.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(px.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + fg.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i))"
+    },
+    {
+      "line": 28,
+      "lhs": "fg.section(Range(1, ni), j, Range(1, nk))",
+      "rhs": "(fi.section(Range(1, ni), j, Range(1, nk)).flat(_i) - fi.section(Range(1, ni), (j - 1), Range(1, nk)).flat(_i))"
+    },
+    {
+      "line": 32,
+      "lhs": "py.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(py.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + fg.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i))"
+    },
+    {
+      "line": 36,
+      "lhs": "fg.section(Range(1, ni), Range(1, nj), k)",
+      "rhs": "(fi.section(Range(1, ni), Range(1, nj), k).flat(_i) - fi.section(Range(1, ni), Range(1, nj), (k - 1)).flat(_i))"
+    },
+    {
+      "line": 40,
+      "lhs": "pz.section(Range(1, ni), Range(1, nj), Range(1, nk))",
+      "rhs": "(pz.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i) + fg.section(Range(1, ni), Range(1, nj), Range(1, nk)).flat(_i))"
+    }
+  ],
+  "left_with_snapshot_buffer": []
+}

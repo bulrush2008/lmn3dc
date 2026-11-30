@@ -1,0 +1,14 @@
+{
+  "label": "stage3-0-modf_sl",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": 29.568831626999998,
+  "process_seconds": 29.8616595120111,
+  "binary_sha256": "aabbb4dedf9b82710bc69fae4ba0c4db03ed4b07330158812c00ce7b8752d37b",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "label": "stage4-2-updtpb",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": 12.232398536,
+  "process_seconds": 12.507333776011365,
+  "binary_sha256": "61fdaea2d01d9b5db1cdfc18ce73298b2cb5f3996b0813a87a40b7defbbfc9b8",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

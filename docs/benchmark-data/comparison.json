@@ -1,0 +1,137 @@
+{
+  "steps": 100,
+  "result_files": 21,
+  "values": 4824165,
+  "max_absolute_error": 0.0,
+  "all_files_byte_identical": true,
+  "integration_history_equal": true,
+  "original_sources_unchanged": true,
+  "details": [
+    {
+      "file": "amx.csv",
+      "values": 200,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "favg/afl.xyz",
+      "values": 786435,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "flow/fl.xyz",
+      "values": 823878,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "flow/fl00050.q",
+      "values": 1373132,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "mntr/mnt.01.csv",
+      "values": 500,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "mntr/mnt.02.csv",
+      "values": 500,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "mntr/mnt.03.csv",
+      "values": 500,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "mntr/mnt.04.csv",
+      "values": 500,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "mntr/mnt.05.csv",
+      "values": 500,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "mntr/mnt.06.csv",
+      "values": 500,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "mntr/mnt.07.csv",
+      "values": 500,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "mntr/mnt.08.csv",
+      "values": 500,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "mntr/mnt.09.csv",
+      "values": 500,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "nu5.csv",
+      "values": 200,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "nu6.csv",
+      "values": 200,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "rey.csv",
+      "values": 200,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "rsd.csv",
+      "values": 400,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "rstt/rstt.0000.bin",
+      "values": 458755,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "rstt/rstt.0001.bin",
+      "values": 458755,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "rstt/rstt.0002.bin",
+      "values": 458755,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    },
+    {
+      "file": "rstt/rstt.0003.bin",
+      "values": 458755,
+      "max_absolute_error": 0.0,
+      "byte_identical": true
+    }
+  ]
+}

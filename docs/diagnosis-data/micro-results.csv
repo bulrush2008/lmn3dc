@@ -1,0 +1,4 @@
+variant,seconds,allocations,elements,max_absolute_error
+current_expression,0.304420104,315000,10080000,0
+views_once_per_assignment,0.082863712,315000,10080000,0
+direct_same_layout,0.003020134,0,10080000,0

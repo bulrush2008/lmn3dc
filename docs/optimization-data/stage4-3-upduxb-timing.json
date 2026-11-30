@@ -1,0 +1,14 @@
+{
+  "label": "stage4-3-upduxb",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": 12.307236179,
+  "process_seconds": 12.6077642889868,
+  "binary_sha256": "0c0656c1d6dba8a15da9d54a1818e76cb69e0399b80dc4cf855da1390b4c8126",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

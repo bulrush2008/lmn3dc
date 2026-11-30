@@ -1,0 +1,31 @@
+{
+  "label": "stage3-4-advwh",
+  "steps": 100,
+  "files": 21,
+  "all_files_byte_identical": true,
+  "max_absolute_error": 0,
+  "history_equal_except_cpu_timing": true,
+  "sha256": {
+    "amx.csv": "b6a2f642d3cd546b9a4a053530316c95e0d5147ff56db8eb0018188741b737c2",
+    "rey.csv": "6b714e8c5fe0bd9f7d73603f0b1dbe7fbcf24a14cb7ef392375b21276d5e38ba",
+    "nu6.csv": "b16c5fd3dcb572abeca5ee1b7abb03b22b8200f91b315e4d7f93d672b445597c",
+    "nu5.csv": "b16c5fd3dcb572abeca5ee1b7abb03b22b8200f91b315e4d7f93d672b445597c",
+    "rsd.csv": "db4da229eefc699c99e4575fda3eb4218e6c739802037031ac9f6ae3836fb556",
+    "favg/afl.xyz": "c7ab730a4cdefa66734c93a0f07752ea04e738c8345f8f1d02718138530939cd",
+    "mntr/mnt.09.csv": "132a6a95197276b4266f05e5f1ac0467a2bfd8f02a6bbbb965aa9d06fafe3de5",
+    "mntr/mnt.08.csv": "6f58d5351b45d3aeb975c26f0f3a5b96c2fa93f10cc918c546ba64627649d784",
+    "mntr/mnt.03.csv": "c824fdb4986299440d5e54d18abc59df713c74d2f6cfa9a88fefef9c8842d65c",
+    "mntr/mnt.07.csv": "152b68dbbc905bc398057ff44ffe8324d3493f000485b311b3433e97be0489b2",
+    "mntr/mnt.06.csv": "40305279bb67ea3279aa66be3a19ebaef0df63edd7cdee80030377daa6d5af4b",
+    "mntr/mnt.02.csv": "5e27acf26877c09c5e94f92e02a88b37f9a748e18107e106d548d7b24df8dae4",
+    "mntr/mnt.04.csv": "725d8672501de1cb1cdbba4a2061b688991c9ce9018d0a420a89bbd772394b63",
+    "mntr/mnt.05.csv": "dd54edb5fd121920f798dd42e4d9174e45393fd69231450cc12597f1130b73f2",
+    "mntr/mnt.01.csv": "a1194e8e6cbe164a444e1463dc1dd5f3fabb93e83049bd7f25139696bda94fe9",
+    "rstt/rstt.0000.bin": "46dc47a3c16869d70eb48431e0b2a9483fa9102d221ee26ccbd201c0a37395b7",
+    "rstt/rstt.0003.bin": "43bcd614a9fe04352e94337c29bfe281731cd7fe4692ab0b2fe65f053c0477a7",
+    "rstt/rstt.0001.bin": "3f521ad50814090c0e25cb4473b759d0bf49a99b480439e7ccdbda5a3a24eae3",
+    "rstt/rstt.0002.bin": "da6d64d59e9a802627338c023b33322fb4c61e09586a0d4a1fc41e0d15b3031a",
+    "flow/fl00050.q": "5b8154a1a2d07c4a986d476108df93e2ca751ab474db91bdb82a8124f440d53b",
+    "flow/fl.xyz": "5dc61077f400b394ba579fc130f7189843c6624fe20255557a9a1992aa36b925"
+  }
+}

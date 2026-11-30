@@ -1,0 +1,3 @@
+BENCH_STEPS=100 LOOP_WALL_SECONDS=8.310021126
+[ perf record: Woken up 1 times to write data ]
+[ perf record: Captured and wrote 0.702 MB /tmp/lmn3d-profile/fortran.perf.data (16605 samples) ]

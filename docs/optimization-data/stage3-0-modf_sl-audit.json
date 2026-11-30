@@ -1,0 +1,136 @@
+{
+  "file": "modf_sl.cpp",
+  "changed": [
+    {
+      "line": 230,
+      "lhs": "al.section(Range(1, n2))",
+      "rhs": "rmsgf.section(Range(1, n2)).flat(_i)"
+    },
+    {
+      "line": 232,
+      "lhs": "cl.section(Range(1, n2))",
+      "rhs": "rmsgf.section(Range((n2 + 1), (n2 * 2))).flat(_i)"
+    },
+    {
+      "line": 234,
+      "lhs": "f1l.section(Range(1, n2))",
+      "rhs": "rmsgf.section(Range(((n2 * 2) + 1), (n2 * 3))).flat(_i)"
+    },
+    {
+      "line": 236,
+      "lhs": "f2l.section(Range(1, n2))",
+      "rhs": "rmsgf.section(Range(((n2 * 3) + 1), (n2 * 4))).flat(_i)"
+    },
+    {
+      "line": 238,
+      "lhs": "m.section(Range(1, n2))",
+      "rhs": "(b.section(1, Range(1, n2)).flat(_i) / al.section(Range(1, n2)).flat(_i))"
+    },
+    {
+      "line": 240,
+      "lhs": "a.section(1, Range(1, n2))",
+      "rhs": "(a.section(1, Range(1, n2)).flat(_i) - (m.section(Range(1, n2)).flat(_i) * cl.section(Range(1, n2)).flat(_i)))"
+    },
+    {
+      "line": 242,
+      "lhs": "f1.section(1, Range(1, n2))",
+      "rhs": "(f1.section(1, Range(1, n2)).flat(_i) - (m.section(Range(1, n2)).flat(_i) * f1l.section(Range(1, n2)).flat(_i)))"
+    },
+    {
+      "line": 244,
+      "lhs": "f2.section(1, Range(1, n2))",
+      "rhs": "(f2.section(1, Range(1, n2)).flat(_i) - (m.section(Range(1, n2)).flat(_i) * f2l.section(Range(1, n2)).flat(_i)))"
+    },
+    {
+      "line": 250,
+      "lhs": "m.section(Range(1, n2))",
+      "rhs": "(b.section(l, Range(1, n2)).flat(_i) / a.section((l - 1), Range(1, n2)).flat(_i))"
+    },
+    {
+      "line": 252,
+      "lhs": "a.section(l, Range(1, n2))",
+      "rhs": "(a.section(l, Range(1, n2)).flat(_i) - (m.section(Range(1, n2)).flat(_i) * c.section((l - 1), Range(1, n2)).flat(_i)))"
+    },
+    {
+      "line": 254,
+      "lhs": "f1.section(l, Range(1, n2))",
+      "rhs": "(f1.section(l, Range(1, n2)).flat(_i) - (m.section(Range(1, n2)).flat(_i) * f1.section((l - 1), Range(1, n2)).flat(_i)))"
+    },
+    {
+      "line": 256,
+      "lhs": "f2.section(l, Range(1, n2))",
+      "rhs": "(f2.section(l, Range(1, n2)).flat(_i) - (m.section(Range(1, n2)).flat(_i) * f2.section((l - 1), Range(1, n2)).flat(_i)))"
+    },
+    {
+      "line": 264,
+      "lhs": "smsgf.section(Range(1, n2))",
+      "rhs": "a.section(n1, Range(1, n2)).flat(_i)"
+    },
+    {
+      "line": 266,
+      "lhs": "smsgf.section(Range((n2 + 1), (n2 * 2)))",
+      "rhs": "c.section(n1, Range(1, n2)).flat(_i)"
+    },
+    {
+      "line": 268,
+      "lhs": "smsgf.section(Range(((n2 * 2) + 1), (n2 * 3)))",
+      "rhs": "f1.section(n1, Range(1, n2)).flat(_i)"
+    },
+    {
+      "line": 270,
+      "lhs": "smsgf.section(Range(((n2 * 3) + 1), (n2 * 4)))",
+      "rhs": "f2.section(n1, Range(1, n2)).flat(_i)"
+    },
+    {
+      "line": 303,
+      "lhs": "qr.section(Range(1, n2))",
+      "rhs": "rmsgb.section(Range(1, n2)).flat(_i)"
+    },
+    {
+      "line": 305,
+      "lhs": "qr.section(Range((n2 + 1), (n2 * 2)))",
+      "rhs": "rmsgb.section(Range((n2 + 1), (n2 * 2))).flat(_i)"
+    },
+    {
+      "line": 307,
+      "lhs": "f1.section(n1, Range(1, n2))",
+      "rhs": "(f1.section(n1, Range(1, n2)).flat(_i) - (c.section(n1, Range(1, n2)).flat(_i) * qr.section(Range(1, n2)).flat(_i)))"
+    },
+    {
+      "line": 309,
+      "lhs": "f2.section(n1, Range(1, n2))",
+      "rhs": "(f2.section(n1, Range(1, n2)).flat(_i) - (c.section(n1, Range(1, n2)).flat(_i) * qr.section(Range((n2 + 1), (n2 * 2))).flat(_i)))"
+    },
+    {
+      "line": 313,
+      "lhs": "q1.section(n1, Range(1, n2))",
+      "rhs": "(f1.section(n1, Range(1, n2)).flat(_i) / a.section(n1, Range(1, n2)).flat(_i))"
+    },
+    {
+      "line": 315,
+      "lhs": "q2.section(n1, Range(1, n2))",
+      "rhs": "(f2.section(n1, Range(1, n2)).flat(_i) / a.section(n1, Range(1, n2)).flat(_i))"
+    },
+    {
+      "line": 319,
+      "lhs": "q1.section(l, Range(1, n2))",
+      "rhs": "(((f1.section(l, Range(1, n2)).flat(_i) - (c.section(l, Range(1, n2)).flat(_i) * q1.section((l + 1), Range(1, n2)).flat(_i)))) / a.section(l, Range(1, n2)).flat(_i))"
+    },
+    {
+      "line": 321,
+      "lhs": "q2.section(l, Range(1, n2))",
+      "rhs": "(((f2.section(l, Range(1, n2)).flat(_i) - (c.section(l, Range(1, n2)).flat(_i) * q2.section((l + 1), Range(1, n2)).flat(_i)))) / a.section(l, Range(1, n2)).flat(_i))"
+    },
+    {
+      "line": 329,
+      "lhs": "smsgb.section(Range(1, n2))",
+      "rhs": "q1.section(1, Range(1, n2)).flat(_i)"
+    },
+    {
+      "line": 331,
+      "lhs": "smsgb.section(Range((n2 + 1), (n2 * 2)))",
+      "rhs": "q2.section(1, Range(1, n2)).flat(_i)"
+    }
+  ],
+  "left_with_snapshot_buffer": []
+}

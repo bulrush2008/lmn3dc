@@ -1,0 +1,14 @@
+{
+  "label": "meanopt-modf_io",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": 18.585849864,
+  "process_seconds": 18.879434914008016,
+  "binary_sha256": "1ac82f9d4761f28ebfede4064d70a528e50b4781c037d025c66b53562f43f227",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

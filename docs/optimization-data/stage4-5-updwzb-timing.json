@@ -1,0 +1,14 @@
+{
+  "label": "stage4-5-updwzb",
+  "language": "cpp",
+  "steps": 100,
+  "loop_seconds": 11.34478833,
+  "process_seconds": 11.603548185987165,
+  "binary_sha256": "dfc56233536d462e558a02e782b0ec35ebb59bc388dffdb5fb80ab3530f70f67",
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

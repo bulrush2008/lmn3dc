@@ -1,0 +1,58 @@
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c advgp.cpp -o build/advgp.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c advtp.cpp -o build/advtp.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c advuh.cpp -o build/advuh.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c advvh.cpp -o build/advvh.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c advvl.cpp -o build/advvl.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c advwh.cpp -o build/advwh.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c dervthmp.cpp -o build/dervthmp.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c divergt.cpp -o build/divergt.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c divergv.cpp -o build/divergv.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c explmmtx.cpp -o build/explmmtx.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c explmmty.cpp -o build/explmmty.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c explmmtz.cpp -o build/explmmtz.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c fortran_compat.cpp -o build/fortran_compat.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c grid.cpp -o build/grid.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c implmmtx.cpp -o build/implmmtx.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c implmmty.cpp -o build/implmmty.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c implmmtz.cpp -o build/implmmtz.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c initfl.cpp -o build/initfl.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c initfq.cpp -o build/initfq.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c jacob.cpp -o build/jacob.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c kcf.cpp -o build/kcf.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c lnrener.cpp -o build/lnrener.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c main.cpp -o build/main.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c modc_al.cpp -o build/modc_al.o
+main.cpp: In function ‘int main()’:
+main.cpp:119:20: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  119 |         std::system((f_trim(shell_script)).c_str());
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.cpp:123:20: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  123 |         std::system((f_trim(shell_script)).c_str());
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.cpp:127:20: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  127 |         std::system((f_trim(shell_script)).c_str());
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.cpp:131:20: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  131 |         std::system((f_trim(shell_script)).c_str());
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.cpp:135:20: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  135 |         std::system((f_trim(shell_script)).c_str());
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c modf_gd.cpp -o build/modf_gd.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c modf_io.cpp -o build/modf_io.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c modf_mg.cpp -o build/modf_mg.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c modf_mt.cpp -o build/modf_mt.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c modf_mx.cpp -o build/modf_mx.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c modf_pv.cpp -o build/modf_pv.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c modf_sl.cpp -o build/modf_sl.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c modv_al.cpp -o build/modv_al.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c muf.cpp -o build/muf.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c nlrener.cpp -o build/nlrener.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c pinit.cpp -o build/pinit.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c rk3.cpp -o build/rk3.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c thmp.cpp -o build/thmp.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c updtpb.cpp -o build/updtpb.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c upduxb.cpp -o build/upduxb.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c updvyb.cpp -o build/updvyb.o
+mpicxx  -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX -MMD -MP -c updwzb.cpp -o build/updwzb.o
+mpicxx -O3 -g -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX build/advgp.o build/advtp.o build/advuh.o build/advvh.o build/advvl.o build/advwh.o build/dervthmp.o build/divergt.o build/divergv.o build/explmmtx.o build/explmmty.o build/explmmtz.o build/fortran_compat.o build/grid.o build/implmmtx.o build/implmmty.o build/implmmtz.o build/initfl.o build/initfq.o build/jacob.o build/kcf.o build/lnrener.o build/main.o build/modc_al.o build/modf_gd.o build/modf_io.o build/modf_mg.o build/modf_mt.o build/modf_mx.o build/modf_pv.o build/modf_sl.o build/modv_al.o build/muf.o build/nlrener.o build/pinit.o build/rk3.o build/thmp.o build/updtpb.o build/upduxb.o build/updvyb.o build/updwzb.o -L/tmp/lmn3d-profile -Wl,-rpath,/tmp/lmn3d-profile -lbench_profile -o lmn3d
