@@ -44,7 +44,7 @@ void lnrener(FArray<double, 3> ltv);
 void muf();
 void nlrener(FArray<double, 3> nov);
 void pinit();
-void rk3();
+void rk3(bool continuing = false);
 void thmp();
 void updtpb();
 void upduxb();

@@ -2,6 +2,7 @@
 #include "grid_metrics.hpp"
 #include "lmn3d.hpp"
 #include "stage_faces.hpp"
+#include "transport_flux.hpp"
 #include "variable_sweep.hpp"
 
 namespace {
@@ -311,250 +312,10 @@ namespace {
             }
         }
     }
-    // A face is shared by adjoining control volumes. Keep two z planes and two y
-    // rows of face fluxes so their material evaluations can be used on both sides.
-    struct FaceFlux {
-        std::array<double, nxl + 1> diffusion, shear, conductance;
-    };
-
-    constexpr int scalar_stride[] = {1, nxl + 4, (nxl + 4) * (nyl + 4)};
-    constexpr int velocity_stride[3][3] = {{1, nxl + 5, (nxl + 5) * (nyl + 4)},
-        {1, nxl + 4, (nxl + 4) * (nyl + 5)}, {1, nxl + 4, (nxl + 4) * (nyl + 4)}};
-
-    template <int field, int axis> class FaceGeometry {
-        static constexpr int rows_y = nyl + (axis == 1), rows_z = nzl + (axis == 2);
-        using Row = std::array<double, nxl + 1>;
-        std::vector<Row> face_area;
-        std::array<int, rows_y * rows_z> lookup{};
-
-        public:
-        Row dx, x_gap;
-        FaceGeometry() {
-            for (int i = 0; i <= nxl; ++i) {
-                int cx = 2 * (i + 1) - (field == 1);
-                dx[i] = hxil(cx);
-                x_gap[i] = hxil(cx - 1);
-            }
-            {
-                std::map<std::array<double, 3>, int> known;
-                for (int k = 1; k <= rows_z; ++k)
-                    for (int j = 1; j <= rows_y; ++j) {
-                        int cy = 2 * j - (field == 2), cz = 2 * k - (field == 3);
-                        double hy = hetl(cy), hz = hzel(cz);
-                        double gap = axis == 1 ? hetl(cy - 1) : axis == 2 ? hzel(cz - 1) : 1.;
-                        std::array<double, 3> key{axis == 1 ? 0. : hy, axis == 2 ? 0. : hz, gap};
-                        auto entry = known.emplace(key, int(face_area.size()));
-                        lookup[(k - 1) * rows_y + j - 1] = entry.first->second;
-                        if (!entry.second)
-                            continue;
-                        auto &g = face_area.emplace_back();
-                        for (int i = 0; i <= nxl; ++i) {
-                            if constexpr (axis == 0)
-                                g[i] = (hy * hz) / x_gap[i];
-                            if constexpr (axis == 1)
-                                g[i] = (hz * dx[i]) / gap;
-                            if constexpr (axis == 2)
-                                g[i] = (dx[i] * hy) / gap;
-                        }
-                    }
-            }
-        }
-        const double *area(int j, int k) const {
-            return face_area[lookup[(k - 1) * rows_y + j - 1]].data();
-        }
-    };
-
-    template <int field, int axis>
-    void face_flux(
-        const FArray<double, 3> &state, int j, int k, FaceFlux &flux, const StageFaces *faces) {
-        static const FaceGeometry<field, axis> geometry;
-        const double *area = geometry.area(j, k);
-        constexpr bool normal = field == axis + 1;
-        constexpr int step = scalar_stride[axis];
-        constexpr int dq = field == 0 ? step : velocity_stride[field - 1][axis];
-        constexpr int n = axis == 0 ? nxl + 1 : nxl;
-        const double *edge = nullptr;
-        if constexpr (field != 0 && !normal)
-            edge = faces->edge_viscosity[field - 1 + axis - 1].data() + StageFaces::row(j, k);
-        const double *q = &state(1, j, k), *material = field == 0 ? &kc(1, j, k) : &mu(1, j, k);
-        const double *u = &ux(1, j, k), *v = &vy(1, j, k), *w = &wz(1, j, k);
-        const int cy = 2 * j - (field == 2), cz = 2 * k - (field == 3);
-        const double hy = hetl(cy), hz = hzel(cz);
-#pragma omp simd
-        for (int i = 0; i < n; ++i) {
-            double hx = geometry.dx[i];
-            double m;
-            if constexpr (field == 0)
-                m = 0.5 * (material[i - step] + material[i]);
-            else if constexpr (normal)
-                m = material[i - step];
-            else
-                m = edge[i];
-            double conductance = m * area[i];
-            flux.diffusion[i] = conductance * (q[i] - q[i - dq]);
-            flux.conductance[i] = conductance;
-            if constexpr (field != 0) {
-                if constexpr (normal) {
-                    if constexpr (axis == 0)
-                        flux.shear[i] = (m * hz) * (v[i - 1 + velocity_stride[1][1]] - v[i - 1]) +
-                            (m * hy) * (w[i - 1 + velocity_stride[2][2]] - w[i - 1]);
-                    if constexpr (axis == 1)
-                        flux.shear[i] = (m * hz) *
-                                (u[i - velocity_stride[0][1] + 1] - u[i - velocity_stride[0][1]]) +
-                            (m * hx) *
-                                (w[i - velocity_stride[2][1] + velocity_stride[2][2]] -
-                                    w[i - velocity_stride[2][1]]);
-                    if constexpr (axis == 2)
-                        flux.shear[i] = (m * hy) *
-                                (u[i - velocity_stride[0][2] + 1] - u[i - velocity_stride[0][2]]) +
-                            (m * hx) *
-                                (v[i - velocity_stride[1][2] + velocity_stride[1][1]] -
-                                    v[i - velocity_stride[1][2]]);
-                } else {
-                    constexpr int across = velocity_stride[axis][field - 1];
-                    const double *other = axis == 0 ? u : axis == 1 ? v : w;
-                    constexpr int third = 3 - axis - (field - 1);
-                    double h = third == 0 ? hx : third == 1 ? hy : hz;
-                    flux.shear[i] = (m * h) * (other[i] - other[i - across]);
-                }
-            }
-        }
-    }
-
-    template <int field>
-    void assemble_variable(int stage, const FArray<double, 3> &state, double *__restrict__ current,
-        const double *__restrict__ previous, double *__restrict__ delta, double dpdt, double dpdt0,
-        double bdt, const StageFaces *faces, VariableSweep<0> &x, VariableSweep<1> &y,
-        VariableSweep<2> &z) {
-        x.prepare_variable();
-        y.prepare_variable();
-        z.prepare_variable();
-        const auto &metrics = grid_geometry::grid_metrics<field>();
-        static std::array<std::array<FaceFlux, nyl>, 2> zfaces;
-        const double ab = ht * (alph_rk(stage) + beta_rk(stage)), gamma = ht * gamm_rk(stage),
-                     sigma = ht * sigm_rk(stage);
-        const double inv_re = 1. / re, inv_re_pr = 1. / (re * pr), inv_fr = 1. / fr;
-        const double bgam = (gamm - 1.) / gamm;
-        const double angle = (tangl / 180.) * std::acos(-1.);
-        const double gravity = field == 2 ? std::sin(angle) : std::cos(angle);
-        constexpr int uy = velocity_stride[0][1], uz = velocity_stride[0][2],
-                      vy_stride = velocity_stride[1][1], vz = velocity_stride[1][2];
-        constexpr int wy = velocity_stride[2][1], wz_stride = velocity_stride[2][2],
-                      ty = scalar_stride[1], tz = scalar_stride[2];
-        constexpr int row = field == 1 ? uy : ty, plane = field == 1 ? uz : field == 2 ? vz : tz;
-        constexpr int shift = field == 0 ? 0 : scalar_stride[field - 1];
-        std::array<FaceFlux, 2> yfaces;
-        FaceFlux xface;
-        double *cell_scale = adi_workspace().data(myid, 1);
-        for (int j = 1; j <= nyl; ++j)
-            face_flux<field, 2>(state, j, 1, zfaces[1][j - 1], faces);
-        for (int k = 1; k <= nzl; ++k) {
-            face_flux<field, 1>(state, 1, k, yfaces[1], faces);
-            for (int j = 1; j <= nyl; ++j) {
-                auto &ymface = yfaces[j & 1];
-                auto &ypface = yfaces[(j + 1) & 1];
-                auto &zmface = zfaces[k & 1][j - 1];
-                auto &zpface = zfaces[(k + 1) & 1][j - 1];
-                face_flux<field, 0>(state, j, k, xface, faces);
-                face_flux<field, 1>(state, j + 1, k, ypface, faces);
-                face_flux<field, 2>(state, j, k + 1, zpface, faces);
-                const auto &m = metrics.row(j, k);
-                const double *u = &ux(1, j, k), *v = &vy(1, j, k), *w = &wz(1, j, k),
-                             *rho = &ro(1, j, k), *q = &state(1, j, k);
-                const double *p = field == 1 ? &px(1, j, k)
-                    : field == 2             ? &py(1, j, k)
-                                             : &pz(1, j, k);
-                const double *ri = nullptr;
-                if constexpr (field != 0)
-                    ri = faces->inverse_density[field - 1].data() + StageFaces::row(j, k);
-                int base = ((k - 1) * nyl + j - 1) * nxl;
-#pragma omp simd
-                for (int i = 0; i < nxl; ++i) {
-                    // Subtracting adjacent centered face values cancels the cell center.
-                    // Divide by each local staggered spacing before adding the three fluxes.
-                    double gx = (q[i + 1] - q[i - 1]) * (0.5 * m.inv_dx[i]);
-                    double gy = (q[i + row] - q[i - row]) * (0.5 * m.inv_dy);
-                    double gz = (q[i + plane] - q[i - plane]) * (0.5 * m.inv_dz);
-                    double dx = xface.diffusion[i + 1] - xface.diffusion[i];
-                    double dy = ypface.diffusion[i] - ymface.diffusion[i];
-                    double dz = zpface.diffusion[i] - zmface.diffusion[i];
-                    double expl, diff;
-                    double density = field == 0 ? rho[i] : 0.5 * (rho[i - shift] + rho[i]);
-                    double inv_density = field == 0 ? 1. / density : ri[i];
-                    const double scale = bdt * inv_density * m.inv_volume[i];
-                    cell_scale[base + i] = scale;
-                    if constexpr (field == 0) {
-                        double cx = (0.5 * (u[i] + u[i + 1])) * gx;
-                        double cy = (0.5 * (v[i] + v[i + vy_stride])) * gy;
-                        double cz = (0.5 * (w[i] + w[i + wz_stride])) * gz;
-                        expl = (cx + cy + cz) * rho[i];
-                        diff = ((dx + dy) + dz) * (m.inv_volume[i] * inv_re_pr);
-                        delta[base + i] = (ab * diff + gamma * (-expl + bgam * dpdt) +
-                                              sigma * (-previous[base + i] + bgam * dpdt0)) *
-                            inv_density;
-                    } else {
-                        double vu, vv, vw;
-                        if constexpr (field == 1) {
-                            vu = q[i];
-                            vv = 0.25 * (v[i + vy_stride] + v[i - 1 + vy_stride] + v[i] + v[i - 1]);
-                            vw = 0.25 * (w[i + wz_stride] + w[i - 1 + wz_stride] + w[i] + w[i - 1]);
-                        } else if constexpr (field == 2) {
-                            vu = 0.25 * (u[i + 1] + u[i] + u[i + 1 - uy] + u[i - uy]);
-                            vv = q[i];
-                            vw = 0.25 *
-                                (w[i + wz_stride] + w[i - wy + wz_stride] + w[i] + w[i - wy]);
-                        } else {
-                            vu = 0.25 * (u[i + 1] + u[i] + u[i + 1 - uz] + u[i - uz]);
-                            vv = 0.25 *
-                                (v[i + vy_stride] + v[i] + v[i + vy_stride - vz] + v[i - vz]);
-                            vw = q[i];
-                        }
-                        double cx = vu * gx, cy = vv * gy, cz = vw * gz;
-                        double sx = xface.shear[i + 1] - xface.shear[i];
-                        double sy = ypface.shear[i] - ymface.shear[i];
-                        double sz = zpface.shear[i] - zmface.shear[i];
-                        double advection, cross, laplacian, forcing;
-                        if constexpr (field == 1) {
-                            advection = (((0. + cx) + cy) + cz) * density;
-                            cross = (((0. + sx * (-2. / 3.)) + sy) + sz) * inv_re;
-                            laplacian = ((0. + (4. / 3.) * dx) + dy) + dz;
-                            forcing = p[i] * m.inv_dx[i];
-                        } else if constexpr (field == 2) {
-                            advection = (((0. + cy) + cz) + cx) * density;
-                            cross = (((0. + sy * (-2. / 3.)) + sz) + sx) * inv_re;
-                            laplacian = ((0. + (4. / 3.) * dy) + dz) + dx;
-                            forcing = p[i] * m.inv_dy;
-                        } else {
-                            advection = (((0. + cz) + cx) + cy) * density;
-                            cross = (((0. + sz * (-2. / 3.)) + sx) + sy) * inv_re;
-                            laplacian = ((0. + (4. / 3.) * dz) + dx) + dy;
-                            forcing = p[i] * m.inv_dz;
-                        }
-                        diff = (laplacian * m.inv_volume[i]) * inv_re - forcing;
-                        expl = cross * m.inv_volume[i] - advection;
-                        if constexpr (field != 1)
-                            expl += (-(gravity * (density - 1.))) * inv_fr;
-                        if constexpr (field == 1)
-                            expl += (rrn * vv) * density;
-                        if constexpr (field == 2)
-                            expl += (-(rrn * vu)) * density;
-                        delta[base + i] =
-                            (gamma * expl + sigma * previous[base + i] + ab * diff) * inv_density;
-                    }
-                    current[base + i] = expl;
-                }
-                x.faces(j, k, xface.conductance.data(), xface.conductance.data() + 1);
-                y.faces(j, k, ymface.conductance.data(), ypface.conductance.data());
-                z.faces(j, k, zmface.conductance.data(), zpface.conductance.data());
-                if constexpr (field <= 1 && npx == 1)
-                    x.finish_x_rows(j, k, field, delta);
-            }
-        }
-    }
     template <bool dynamic>
     void advance_field(AdiField field, int stage, FArray<double, 3> &state,
         FArray<double, 3> &current, const FArray<double, 3> &previous, double dpdt, double dpdt0,
-        const StageFaces *faces) {
+        const StageFaces *faces, const double *heat) {
         double *delta;
         if constexpr (dynamic) {
             auto &workspace = adi_workspace();
@@ -567,25 +328,23 @@ namespace {
         const int variable = static_cast<int>(field);
         double bdt = (ht * beta_rk(stage)) / (variable == 0 ? re * pr : re);
         if constexpr (dynamic) {
-            auto &x = variable_sweep<0>();
-            auto &y = variable_sweep<1>();
-            auto &z = variable_sweep<2>();
+            double *scale = adi_workspace().data(myid, 1);
             switch (field) {
             case AdiField::temperature:
-                assemble_variable<0>(stage, state, current.data(), previous.data(), delta, dpdt,
-                    dpdt0, bdt, faces, x, y, z);
+                transport_flux<0>(stage, state, current.data(), previous.data(), delta, scale, bdt,
+                    dpdt, dpdt0, faces, heat);
                 break;
             case AdiField::u:
-                assemble_variable<1>(stage, state, current.data(), previous.data(), delta, dpdt,
-                    dpdt0, bdt, faces, x, y, z);
+                transport_flux<1>(stage, state, current.data(), previous.data(), delta, scale, bdt,
+                    dpdt, dpdt0, faces, heat);
                 break;
             case AdiField::v:
-                assemble_variable<2>(stage, state, current.data(), previous.data(), delta, dpdt,
-                    dpdt0, bdt, faces, x, y, z);
+                transport_flux<2>(stage, state, current.data(), previous.data(), delta, scale, bdt,
+                    dpdt, dpdt0, faces, heat);
                 break;
             case AdiField::w:
-                assemble_variable<3>(stage, state, current.data(), previous.data(), delta, dpdt,
-                    dpdt0, bdt, faces, x, y, z);
+                transport_flux<3>(stage, state, current.data(), previous.data(), delta, scale, bdt,
+                    dpdt, dpdt0, faces, heat);
                 break;
             }
         } else {
@@ -605,16 +364,15 @@ namespace {
             }
         }
         const int first = variable == 0 ? 0 : variable - 1;
-        const int start_pass = dynamic && npx == 1 && variable <= 1 ? 1 : 0;
-        for (int pass = start_pass; pass < 3; ++pass) {
+        for (int pass = 0; pass < 3; ++pass) {
             int axis = (first + pass) % 3;
             if constexpr (dynamic) {
                 if (axis == 0)
-                    variable_sweep<0>().solve(variable, delta);
+                    variable_sweep<0>().solve(variable, delta, faces);
                 if (axis == 1)
-                    variable_sweep<1>().solve(variable, delta);
+                    variable_sweep<1>().solve(variable, delta, faces);
                 if (axis == 2)
-                    variable_sweep<2>().solve(variable, delta);
+                    variable_sweep<2>().solve(variable, delta, faces);
             } else {
                 static std::array<LineSweep<0>, 4> x;
                 static std::array<LineSweep<1>, 4> y;
@@ -635,16 +393,17 @@ namespace {
 } // namespace
 
 void advance_adi(AdiField field, int stage, FArray<double, 3> &state, FArray<double, 3> &current,
-    const FArray<double, 3> &previous, double dpdt, double dpdt0, const StageFaces *faces) {
+    const FArray<double, 3> &previous, double dpdt, double dpdt0, const StageFaces *faces,
+    const double *heat) {
     static StageFaces standalone;
     if (inob == 1 && field != AdiField::temperature && !faces) {
         standalone.refresh();
         faces = &standalone;
     }
     if (inob == 1)
-        advance_field<true>(field, stage, state, current, previous, dpdt, dpdt0, faces);
+        advance_field<true>(field, stage, state, current, previous, dpdt, dpdt0, faces, heat);
     else
-        advance_field<false>(field, stage, state, current, previous, dpdt, dpdt0, faces);
+        advance_field<false>(field, stage, state, current, previous, dpdt, dpdt0, faces, heat);
 }
 
 void release_adi() {

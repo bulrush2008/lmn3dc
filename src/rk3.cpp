@@ -1,9 +1,10 @@
 // Three-stage Runge-Kutta / Crank-Nicolson time integration.
 #include "adi.hpp"
 #include "lmn3d.hpp"
+#include "provisional_velocity.hpp"
 #include "stage_faces.hpp"
 
-void rk3() {
+void rk3(bool continuing) {
     using Field = FArray<double, 3>;
     const std::array<std::array<int, 2>, 3> bounds{{{1, nxl}, {1, nyl}, {1, nzl}}};
     static Field cur[4]{Field(bounds), Field(bounds), Field(bounds), Field(bounds)};
@@ -21,7 +22,10 @@ void rk3() {
         if (inob == 1)
             dervthmp(dpdt);
         if (nonperiodic) {
-            advance_adi(AdiField::temperature, ks, tp, cur[0], prev[0], dpdt, dpdt0);
+            // The preceding projection used this same temperature and conductivity.
+            const bool have_heat = inob == 1 && (ks > 1 || continuing);
+            advance_adi(AdiField::temperature, ks, tp, cur[0], prev[0], dpdt, dpdt0, nullptr,
+                have_heat ? div2.data() : nullptr);
         } else {
             nlrener(cur[0]);
             lnrener(diffusion);
@@ -40,7 +44,10 @@ void rk3() {
             implmmtz(diffusion);
             advwh(nxl, nyl, nzl, ndi, ndj, ndk, ks, cur[3], prev[3], diffusion);
         }
-        updwzb();
+        if (nonperiodic && inob == 1)
+            boundary::provisional_velocity<2>(wz);
+        else
+            updwzb();
         if (nonperiodic)
             advance_adi(AdiField::v, ks, vy, cur[2], prev[2], 0., 0., &faces);
         else {
@@ -48,7 +55,10 @@ void rk3() {
             implmmty(diffusion);
             advvh(nxl, nyl, nzl, ndi, ndj, ndk, ks, cur[2], prev[2], diffusion);
         }
-        updvyb();
+        if (nonperiodic && inob == 1)
+            boundary::provisional_velocity<1>(vy);
+        else
+            updvyb();
         if (nonperiodic)
             advance_adi(AdiField::u, ks, ux, cur[1], prev[1], 0., 0., &faces);
         else {
@@ -56,7 +66,10 @@ void rk3() {
             implmmtx(diffusion);
             advuh(nxl, nyl, nzl, ndi, ndj, ndk, ks, cur[1], prev[1], diffusion);
         }
-        upduxb();
+        if (nonperiodic && inob == 1)
+            boundary::provisional_velocity<0>(ux);
+        else
+            upduxb();
 
         const double stage_dt = (alph_rk(ks) + beta_rk(ks)) * ht;
         pressure_rhs(rhs, div2, stage_dt);

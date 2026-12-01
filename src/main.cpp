@@ -273,7 +273,7 @@ int main() {
             // main.F90:144
         }
         // main.F90:146
-        rk3();
+        rk3(ns > 1);
         // main.F90:148
         if ((tot_time > savg)) {
             favg_ic(1);

@@ -1410,83 +1410,27 @@ namespace modf_io {
         return ;
     }
     void dt_cfl() {
-        int i{};
-        int j{};
-        int k{};
-        int ni{};
-        int nj{};
-        int nk{};
-        double vel{};
-        double dt0{};
-        double tdt{};
-        // modf_io.F90:726
-        ni = nxl;
-        // modf_io.F90:727
-        nj = nyl;
-        // modf_io.F90:728
-        nk = nzl;
-        // modf_io.F90:730
-        dt0 = 1.e0;
-        // modf_io.F90:732
-        for (k = 1; k <= nk; k += 1) {
-            // modf_io.F90:733
-            for (j = 1; j <= nj; j += 1) {
-                // modf_io.F90:734
-                for (i = 1; i <= ni; i += 1) {
-                    // modf_io.F90:735
-                    vel = (((ux(i, j, k) + ux((i + 1), j, k))) * 0.5e0);
-                    // modf_io.F90:737
-                    if ((std::abs(vel) < 1.e-8)) {
-                        // modf_io.F90:738
-                        tdt = 100.e0;
-                        // modf_io.F90:739
-                    } else {
-                        // modf_io.F90:740
-                        tdt = (((xl((i + 1)) - xl(i))) / vel);
-                        // modf_io.F90:741
-                    }
-                    // modf_io.F90:743
-                    dt0 = f_min(dt0, std::abs(tdt));
-                    // modf_io.F90:745
-                    vel = (((vy(i, j, k) + vy(i, (j + 1), k))) * 0.5e0);
-                    // modf_io.F90:747
-                    if ((std::abs(vel) < 1.e-8)) {
-                        // modf_io.F90:748
-                        tdt = 100.e0;
-                        // modf_io.F90:749
-                    } else {
-                        // modf_io.F90:750
-                        tdt = (((yl((j + 1)) - yl(j))) / vel);
-                        // modf_io.F90:751
-                    }
-                    // modf_io.F90:753
-                    dt0 = f_min(dt0, std::abs(tdt));
-                    // modf_io.F90:755
-                    vel = (((wz(i, j, k) + wz(i, j, (k + 1)))) * 0.5e0);
-                    // modf_io.F90:757
-                    if ((std::abs(vel) < 1.e-8)) {
-                        // modf_io.F90:758
-                        tdt = 100.e0;
-                        // modf_io.F90:759
-                    } else {
-                        // modf_io.F90:760
-                        tdt = (((zl((k + 1)) - zl(k))) / vel);
-                        // modf_io.F90:761
-                    }
-                    // modf_io.F90:763
-                    dt0 = f_min(dt0, std::abs(tdt));
-                    // modf_io.F90:764
+        double local = 1.;
+        for (int k = 1; k <= nzl; ++k)
+            for (int j = 1; j <= nyl; ++j) {
+                const double *u = &ux(1, j, k), *v = &vy(1, j, k), *vn = &vy(1, j + 1, k);
+                const double *w = &wz(1, j, k), *wt = &wz(1, j, k + 1);
+                const double dy = yl(j + 1) - yl(j), dz = zl(k + 1) - zl(k);
+#pragma omp simd reduction(min : local)
+                for (int i = 0; i < nxl; ++i) {
+                    const double vx = std::abs((u[i] + u[i + 1]) * 0.5);
+                    const double vy_ = std::abs((v[i] + vn[i]) * 0.5);
+                    const double vz = std::abs((w[i] + wt[i]) * 0.5);
+                    if (vx >= 1.e-8)
+                        local = std::min(local, std::abs(xl(i + 2) - xl(i + 1)) / vx);
+                    if (vy_ >= 1.e-8)
+                        local = std::min(local, std::abs(dy) / vy_);
+                    if (vz >= 1.e-8)
+                        local = std::min(local, std::abs(dz) / vz);
                 }
-                // modf_io.F90:765
             }
-            // modf_io.F90:766
-        }
-        // modf_io.F90:768
-        dt0 = (dt0 * cfl);
-        // modf_io.F90:770
-        ierr = MPI_Allreduce(f_ptr(dt0), f_ptr(ht), 1, MPI_DOUBLE, MPI_MIN, comm3d);
-        // modf_io.F90:772
-        return ;
+        local *= cfl;
+        MPI_Allreduce(&local, &ht, 1, MPI_DOUBLE, MPI_MIN, comm3d);
     }
     void outstart() {
         int i{};
