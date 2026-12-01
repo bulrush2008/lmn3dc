@@ -1,4 +1,5 @@
 // Three-stage Runge-Kutta / Crank-Nicolson time integration.
+#include "spectral_pressure.hpp"
 #include "adi.hpp"
 #include "lmn3d.hpp"
 #include "provisional_velocity.hpp"
@@ -73,9 +74,7 @@ void rk3(bool continuing) {
 
         const double stage_dt = (alph_rk(ks) + beta_rk(ks)) * ht;
         pressure_rhs(rhs, div2, stage_dt);
-        if (inob == 1)
-            coef_nob_mg(ncmgif(1), ncmgif(2), ncmgif(3), &faces);
-        mgs(rhs, true);
+        solve_stage_pressure(rhs, faces, ks);
         vlps(ks) = vlp;
         advvl(ks, true, inob == 1 ? &faces : nullptr);
         upduxb();

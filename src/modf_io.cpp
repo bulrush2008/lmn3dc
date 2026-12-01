@@ -1,4 +1,5 @@
 // C++17 translation of lmn3d/src/modf_io.F90.
+#include "spectral_pressure.hpp"
 #include "lmn3d.hpp"
 namespace modf_io {
     void rinp() {
@@ -536,8 +537,19 @@ namespace modf_io {
             }
             // modf_io.F90:255
         }
-        // modf_io.F90:257
-        if ((myid == 0)) {
+        if (spectral_pressure(smth) && (ipd(1) || ipd(2) || ipd(3))) {
+            if (myid == 0)
+                f_write(uinf, "(a)", {std::string("  using PGS for periodic pressure operator")});
+            smth = 2;
+        }
+        if (myid == 0) {
+            if (spectral_pressure(smth)) {
+                f_write(uinf, "(a)", {std::string(inob == 1
+                    ? "  variable-density pressure CG with a plane-averaged preconditioner"
+                    : "  fast diagonalization pressure solve")});
+                if (inob == 1 && smth == 6)
+                    f_write(uinf, "(a)", {std::string("  minimum-residual initial guess from four stage histories")});
+            }
             // modf_io.F90:258
             if ((smth == 1)) {
                 {
@@ -573,7 +585,7 @@ namespace modf_io {
             // modf_io.F90:262
         }
         // modf_io.F90:264
-        if ((!(((((smth == 1) || (smth == 2)) || (smth == 3)) || (smth == 4))))) {
+        if (smth < 1 || smth > 6) {
             // modf_io.F90:265
             if ((myid == 0)) {
                 {
@@ -591,7 +603,7 @@ namespace modf_io {
         // modf_io.F90:270
         if ((myid == 0)) {
             // modf_io.F90:271
-            {
+            if (!spectral_pressure(smth)) {
                 std::vector<FValue> _vals;
                 f_values(_vals, std::string("  in mg, nlev/nud/nuu = "));
                 f_values(_vals, nlev);

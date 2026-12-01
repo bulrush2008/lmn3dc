@@ -1,4 +1,5 @@
 // C++17 translation of lmn3d/src/main.F90.
+#include "spectral_pressure.hpp"
 #include "lmn3d.hpp"
 #include "adi.hpp"
 int main() {
@@ -507,6 +508,7 @@ int main() {
         // main.F90:246
     }
     // main.F90:248
+    release_spectral_pressure();
     release_adi();
     mg_alloc(1);
     // main.F90:250

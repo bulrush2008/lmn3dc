@@ -35,7 +35,7 @@ nu_dt = 0.01,			!   < nussult nuber >
 mt_dt = 0.01,			!   < monit files >
 pt_dt = 0.01,			!   < thermo-pressure >
 						!<<< multigrid control
-smth    = 2,			!   < smoother. 1-lgs; 2-pgs; 3-srj2; 4-srj3 >
+smth    = 2,			!   < smoother. 1-lgs; 2-pgs; 3-srj2; 4-srj3; 5-spectral pressure; 6-four-history spectral pressure >
 nud     = 3,			!   < iter no when downward V-loop >
 nuu     = 3,			!   < iter no when upward   V-loop >
 maxv    = 25,			!   < allowed maximum no of V-loops >
