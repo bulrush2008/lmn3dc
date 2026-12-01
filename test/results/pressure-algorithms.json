@@ -1,0 +1,288 @@
+{
+  "reference": "8347085bd59658a70b2dc54341994f68b9d3b9c4",
+  "case": "inob=1, ep=0.2, walls 1.2/0.8, 4 MPI ranks, 80 steps",
+  "settings": {
+    "release": "Zero initial correction and original V-cycle stopping criterion",
+    "predict-pressure": "Initial correction from the same RK substage of the preceding time step, original stopping criterion relative to RHS",
+    "tighter-pressure": "Zero initial correction, convergence threshold 100 times tighter"
+  },
+  "results": {
+    "release": {
+      "steps": 80,
+      "wall_s": 8.948020295007154,
+      "vcycles": 698,
+      "pressure_assumptions": "full current variable-density matrix at every RK stage",
+      "output_sets_match": true,
+      "unmatched_files": [],
+      "comparison_failures": {},
+      "steps_and_times_match": true,
+      "max_absolute_error": 3.9968028886505635e-14,
+      "worst_file": "favg/afl.q",
+      "flow_field_error": 6.661338147750939e-16,
+      "passes_tolerance": true
+    },
+    "predict-pressure": {
+      "steps": 80,
+      "wall_s": 9.25567976012826,
+      "vcycles": 323,
+      "pressure_assumptions": "full current variable-density matrix at every RK stage",
+      "output_sets_match": true,
+      "unmatched_files": [],
+      "comparison_failures": {},
+      "steps_and_times_match": true,
+      "max_absolute_error": 0.0008900000000000574,
+      "worst_file": "rey.csv",
+      "flow_field_error": 1.1790736178518557e-06,
+      "passes_tolerance": false
+    },
+    "tighter-pressure": {
+      "steps": 80,
+      "wall_s": 11.602915039053187,
+      "vcycles": 1661,
+      "pressure_assumptions": "full current variable-density matrix at every RK stage",
+      "output_sets_match": true,
+      "unmatched_files": [],
+      "comparison_failures": {},
+      "steps_and_times_match": true,
+      "max_absolute_error": 0.003299600000000069,
+      "worst_file": "rey.csv",
+      "flow_field_error": 1.343373795494561e-06,
+      "passes_tolerance": false
+    }
+  },
+  "additional_solver_trials": {
+    "pcg": {
+      "settings": "Jacobi-preconditioned conjugate gradients on the current assembled 7-point operator with its physical Neumann conditions. Removal of the constant RHS component and zero-mean solution. Zero initial guess, true L-infinity residual tested against original RHS at rerp=0.01 every RK stage.",
+      "version": "pcg",
+      "full": false,
+      "wall_s": 39.75731210806407,
+      "return_code": 0,
+      "other_host_busy_cpu_equivalent": 2.917048559137295,
+      "core_probe_before": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3305.871,
+          "min": 3051.042,
+          "max": 3432.215
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3330.801,
+          "min": 3199.814,
+          "max": 3360.95
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3305.079,
+          "min": 3077.955,
+          "max": 3445.647
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3114.653,
+          "min": 2377.103,
+          "max": 3848.225
+        }
+      ],
+      "core_probe_after": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4516.843,
+          "min": 3901.983,
+          "max": 4563.967
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4485.791,
+          "min": 3687.663,
+          "max": 4551.269
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4416.117,
+          "min": 3823.222,
+          "max": 4473.39
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4500.268,
+          "min": 3970.736,
+          "max": 4540.823
+        }
+      ],
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 39.457218000000005,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.020495321,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 39.453714999999995,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.020671672000000002,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 39.453904,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.018310318000000003,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 39.451153,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.020379544000000003,
+          "steal_s": 0.0
+        }
+      ],
+      "steps": 80,
+      "same_times": true,
+      "same_iteration_history": false,
+      "validated_files": 27,
+      "max_absolute_error": 0.0032858000000004495,
+      "worst_file": "rey.csv",
+      "flow_max_error": 9.182898301038529e-07,
+      "pcg_substeps": 240,
+      "pcg_iteration_range": [
+        104,
+        191
+      ],
+      "pcg_max_true_relative_residual": 0.00999052,
+      "passes_tolerance": false
+    },
+    "srj2": {
+      "settings": "Existing scheduled-relaxation Jacobi smoother (smth=3), original V-cycle level count and stopping threshold, all other inputs from the same 80-step PGS reference.",
+      "version": "srj2",
+      "full": false,
+      "wall_s": 9.952310709981248,
+      "return_code": 0,
+      "other_host_busy_cpu_equivalent": 4.210085197398238,
+      "core_probe_before": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4647.016,
+          "min": 4551.743,
+          "max": 4655.145
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4654.566,
+          "min": 4022.125,
+          "max": 4786.991
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4768.487,
+          "min": 4322.064,
+          "max": 4825.454
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3043.806,
+          "min": 2757.756,
+          "max": 4758.554
+        }
+      ],
+      "core_probe_after": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3218.228,
+          "min": 3052.996,
+          "max": 3321.127
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3171.468,
+          "min": 3032.512,
+          "max": 3305.808
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3145.325,
+          "min": 2974.566,
+          "max": 3270.372
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 848.85,
+          "min": 527.119,
+          "max": 1734.382
+        }
+      ],
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 9.648069999999999,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.015698835,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 9.667677,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.019468691,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 9.638625,
+          "other_busy_on_cpu_s_estimate": 0.0013750000000012363,
+          "runqueue_wait_s": 0.035309009,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 9.645552,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.016623649,
+          "steal_s": 0.0
+        }
+      ],
+      "steps": 80,
+      "same_times": true,
+      "same_iteration_history": false,
+      "validated_files": 27,
+      "max_absolute_error": 0.0046058999999996075,
+      "worst_file": "rey.csv",
+      "flow_max_error": 3.1742488944075734e-06,
+      "final_component_errors": {
+        "temperature": 1.3996817485040225e-06,
+        "u": 1.036259427097258e-06,
+        "v": 2.009159729469967e-06,
+        "w": 3.1742488944075734e-06,
+        "density": 1.1909466858250894e-06
+      },
+      "passes_tolerance": false
+    }
+  }
+}

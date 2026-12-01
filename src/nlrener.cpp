@@ -113,7 +113,9 @@ void nlrener(FArray<double, 3> nov) {
     // nlrener.F90:82
     if ((inob == 1)) {
         // nlrener.F90:83
-        f_assign(nov.section(Range(1, nxl), Range(1, nyl), Range(1, nzl)), [&](std::size_t _i) { return (nov.section(Range(1, nxl), Range(1, nyl), Range(1, nzl)).flat(_i) * ro.section(Range(1, nxl), Range(1, nyl), Range(1, nzl)).flat(_i)); });
+        for (int k=1; k<=nzl; ++k)
+            for (int j=1; j<=nyl; ++j)
+                for (int i=1; i<=nxl; ++i) nov(i,j,k) *= ro(i,j,k);
         // nlrener.F90:84
     }
     // nlrener.F90:86

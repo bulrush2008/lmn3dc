@@ -1,5 +1,6 @@
 CXX = mpicxx
-CXXFLAGS = -O3 -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX
+ARCH_FLAGS ?= -march=native
+CXXFLAGS = -O3 $(ARCH_FLAGS) -fopenmp-simd -std=c++17 -pedantic-errors -ffp-contract=off -DOMPI_SKIP_MPICXX
 CPPFLAGS =
 LDFLAGS =
 SOURCES = $(wildcard *.cpp)

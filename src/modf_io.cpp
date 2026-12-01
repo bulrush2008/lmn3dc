@@ -1526,51 +1526,37 @@ namespace modf_io {
             BinaryRecord _record(urst, true);
             for (k = 1; k <= nzl; k += 1) {
                 for (j = 1; j <= nyl; j += 1) {
-                    for (i = 1; i <= nxl; i += 1) {
-                        _record.write(ux(i, j, k));
-                    }
+                    _record.write(&ux(1, j, k), nxl);
                 }
             }
             for (k = 1; k <= nzl; k += 1) {
                 for (j = 1; j <= nyl; j += 1) {
-                    for (i = 1; i <= nxl; i += 1) {
-                        _record.write(px(i, j, k));
-                    }
+                    _record.write(&px(1, j, k), nxl);
                 }
             }
             for (k = 1; k <= nzl; k += 1) {
                 for (j = 1; j <= nyl; j += 1) {
-                    for (i = 1; i <= nxl; i += 1) {
-                        _record.write(vy(i, j, k));
-                    }
+                    _record.write(&vy(1, j, k), nxl);
                 }
             }
             for (k = 1; k <= nzl; k += 1) {
                 for (j = 1; j <= nyl; j += 1) {
-                    for (i = 1; i <= nxl; i += 1) {
-                        _record.write(py(i, j, k));
-                    }
+                    _record.write(&py(1, j, k), nxl);
                 }
             }
             for (k = 1; k <= nzl; k += 1) {
                 for (j = 1; j <= nyl; j += 1) {
-                    for (i = 1; i <= nxl; i += 1) {
-                        _record.write(wz(i, j, k));
-                    }
+                    _record.write(&wz(1, j, k), nxl);
                 }
             }
             for (k = 1; k <= nzl; k += 1) {
                 for (j = 1; j <= nyl; j += 1) {
-                    for (i = 1; i <= nxl; i += 1) {
-                        _record.write(pz(i, j, k));
-                    }
+                    _record.write(&pz(1, j, k), nxl);
                 }
             }
             for (k = 1; k <= nzl; k += 1) {
                 for (j = 1; j <= nyl; j += 1) {
-                    for (i = 1; i <= nxl; i += 1) {
-                        _record.write(tp(i, j, k));
-                    }
+                    _record.write(&tp(1, j, k), nxl);
                 }
             }
         }
@@ -1590,15 +1576,8 @@ namespace modf_io {
         int alive{};
         std::string favg = std::string(40, ' ');
         std::string id_str = std::string(40, ' ');
-        double mtu{};
-        double mtv{};
-        double mtw{};
-        double mt{};
-        double mr{};
-        double mk{};
-        double mq{};
         double tlen_avg{};
-        FArray<double, 3> ex({{{1, nxl}, {1, nyl}, {1, nzl}}});
+        static FArray<double, 3> ex({{{1, nxl}, {1, nyl}, {1, nzl}}});
         // modf_io.F90:831
         ni = nxl;
         // modf_io.F90:832
@@ -2332,214 +2311,40 @@ namespace modf_io {
                 // modf_io.F90:911
             }
             // modf_io.F90:913
-        } else if ((ichc == 1)) {
-            // modf_io.F90:915
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nj) - (1) + 1;
-                const int _n2 = (nk) - (1) + 1;
-                for (int _a2 = 0; _a2 < _n2; ++_a2) {
-                    for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                        for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                            aux((1) + _a0, (1) + _a1, (1) + _a2) = (aux((1) + _a0, (1) + _a1, (1) + _a2) + (ux((1) + _a0, (1) + _a1, (1) + _a2) * ht));
-                        }
+        } else if (ichc == 1) {
+            const double heat_scale = std::pow(ra * pr, 0.5);
+            for (k = 1; k <= nzl; ++k)
+                for (j = 1; j <= nyl; ++j) {
+#pragma omp simd
+                    for (int i = 1; i <= nxl; ++i) {
+                        double u = ux(i, j, k), v = vy(i, j, k), w = wz(i, j, k), t = tp(i, j, k);
+                        double lower_t = tp(i, j, k - 1);
+                        double t_u = (t + tp(i - 1, j, k)) * 0.5, t_v = (t + tp(i, j - 1, k)) * 0.5,
+                               t_w = (t + lower_t) * 0.5;
+                        aux(i, j, k) += u * ht;
+                        avy(i, j, k) += v * ht;
+                        awz(i, j, k) += w * ht;
+                        atp(i, j, k) += t * ht;
+                        au2(i, j, k) += (u * u) * ht;
+                        av2(i, j, k) += (v * v) * ht;
+                        aw2(i, j, k) += (w * w) * ht;
+                        at2(i, j, k) += (t * t) * ht;
+                        aut(i, j, k) += (u * t_u) * ht;
+                        avt(i, j, k) += (v * t_v) * ht;
+                        awt(i, j, k) += (w * t_w) * ht;
+                        double rho_face = (ro(i, j, k) + ro(i, j, k - 1)) * 0.5;
+                        double k_face = (kc(i, j, k) + kc(i, j, k - 1)) * 0.5;
+                        double heat = ((heat_scale * rho_face) * w) * (t_w - 1.) -
+                            k_face * (t - lower_t) / hzel(2 * k - 1);
+                        anu(i, j, k) += (heat / (2. * ep)) * ht;
                     }
                 }
-            }
-            // modf_io.F90:916
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nj) - (1) + 1;
-                const int _n2 = (nk) - (1) + 1;
-                for (int _a2 = 0; _a2 < _n2; ++_a2) {
-                    for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                        for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                            avy((1) + _a0, (1) + _a1, (1) + _a2) = (avy((1) + _a0, (1) + _a1, (1) + _a2) + (vy((1) + _a0, (1) + _a1, (1) + _a2) * ht));
-                        }
-                    }
-                }
-            }
-            // modf_io.F90:917
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nj) - (1) + 1;
-                const int _n2 = (nk) - (1) + 1;
-                for (int _a2 = 0; _a2 < _n2; ++_a2) {
-                    for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                        for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                            awz((1) + _a0, (1) + _a1, (1) + _a2) = (awz((1) + _a0, (1) + _a1, (1) + _a2) + (wz((1) + _a0, (1) + _a1, (1) + _a2) * ht));
-                        }
-                    }
-                }
-            }
-            // modf_io.F90:918
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nj) - (1) + 1;
-                const int _n2 = (nk) - (1) + 1;
-                for (int _a2 = 0; _a2 < _n2; ++_a2) {
-                    for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                        for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                            atp((1) + _a0, (1) + _a1, (1) + _a2) = (atp((1) + _a0, (1) + _a1, (1) + _a2) + (tp((1) + _a0, (1) + _a1, (1) + _a2) * ht));
-                        }
-                    }
-                }
-            }
-            // modf_io.F90:920
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nj) - (1) + 1;
-                const int _n2 = (nk) - (1) + 1;
-                for (int _a2 = 0; _a2 < _n2; ++_a2) {
-                    for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                        for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                            au2((1) + _a0, (1) + _a1, (1) + _a2) = (au2((1) + _a0, (1) + _a1, (1) + _a2) + ((ux((1) + _a0, (1) + _a1, (1) + _a2) * ux((1) + _a0, (1) + _a1, (1) + _a2)) * ht));
-                        }
-                    }
-                }
-            }
-            // modf_io.F90:922
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nj) - (1) + 1;
-                const int _n2 = (nk) - (1) + 1;
-                for (int _a2 = 0; _a2 < _n2; ++_a2) {
-                    for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                        for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                            av2((1) + _a0, (1) + _a1, (1) + _a2) = (av2((1) + _a0, (1) + _a1, (1) + _a2) + ((vy((1) + _a0, (1) + _a1, (1) + _a2) * vy((1) + _a0, (1) + _a1, (1) + _a2)) * ht));
-                        }
-                    }
-                }
-            }
-            // modf_io.F90:924
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nj) - (1) + 1;
-                const int _n2 = (nk) - (1) + 1;
-                for (int _a2 = 0; _a2 < _n2; ++_a2) {
-                    for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                        for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                            aw2((1) + _a0, (1) + _a1, (1) + _a2) = (aw2((1) + _a0, (1) + _a1, (1) + _a2) + ((wz((1) + _a0, (1) + _a1, (1) + _a2) * wz((1) + _a0, (1) + _a1, (1) + _a2)) * ht));
-                        }
-                    }
-                }
-            }
-            // modf_io.F90:926
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nj) - (1) + 1;
-                const int _n2 = (nk) - (1) + 1;
-                for (int _a2 = 0; _a2 < _n2; ++_a2) {
-                    for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                        for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                            at2((1) + _a0, (1) + _a1, (1) + _a2) = (at2((1) + _a0, (1) + _a1, (1) + _a2) + ((tp((1) + _a0, (1) + _a1, (1) + _a2) * tp((1) + _a0, (1) + _a1, (1) + _a2)) * ht));
-                        }
-                    }
-                }
-            }
-            // modf_io.F90:929
-            for (k = 1; k <= nk; k += 1) {
-                // modf_io.F90:930
-                for (j = 1; j <= nj; j += 1) {
-                    // modf_io.F90:931
-                    for (i = 1; i <= ni; i += 1) {
-                        // modf_io.F90:932
-                        mtu = (((tp(i, j, k) + tp((i - 1), j, k))) * 0.5e0);
-                        // modf_io.F90:933
-                        aut(i, j, k) = (aut(i, j, k) + ((ux(i, j, k) * mtu) * ht));
-                        // modf_io.F90:934
-                    }
-                    // modf_io.F90:935
-                }
-                // modf_io.F90:936
-            }
-            // modf_io.F90:938
-            for (k = 1; k <= nk; k += 1) {
-                // modf_io.F90:939
-                for (j = 1; j <= nj; j += 1) {
-                    // modf_io.F90:940
-                    for (i = 1; i <= ni; i += 1) {
-                        // modf_io.F90:941
-                        mtv = (((tp(i, j, k) + tp(i, (j - 1), k))) * 0.5e0);
-                        // modf_io.F90:942
-                        avt(i, j, k) = (avt(i, j, k) + ((vy(i, j, k) * mtv) * ht));
-                        // modf_io.F90:943
-                    }
-                    // modf_io.F90:944
-                }
-                // modf_io.F90:945
-            }
-            // modf_io.F90:947
-            for (k = 1; k <= nk; k += 1) {
-                // modf_io.F90:948
-                for (j = 1; j <= nj; j += 1) {
-                    // modf_io.F90:949
-                    for (i = 1; i <= ni; i += 1) {
-                        // modf_io.F90:950
-                        mtw = (((tp(i, j, k) + tp(i, j, (k - 1)))) * 0.5e0);
-                        // modf_io.F90:951
-                        awt(i, j, k) = (awt(i, j, k) + ((wz(i, j, k) * mtw) * ht));
-                        // modf_io.F90:952
-                    }
-                    // modf_io.F90:953
-                }
-                // modf_io.F90:954
-            }
-            // modf_io.F90:956
-            for (k = 1; k <= nk; k += 1) {
-                // modf_io.F90:957
-                for (j = 1; j <= nj; j += 1) {
-                    // modf_io.F90:958
-                    for (i = 1; i <= ni; i += 1) {
-                        // modf_io.F90:959
-                        mt = (((tp(i, j, k) + tp(i, j, (k - 1)))) * 0.5e0);
-                        // modf_io.F90:960
-                        mr = (((ro(i, j, k) + ro(i, j, (k - 1)))) * 0.5e0);
-                        // modf_io.F90:961
-                        mk = (((kc(i, j, k) + kc(i, j, (k - 1)))) * 0.5e0);
-                        // modf_io.F90:963
-                        mq = ((((std::pow(((ra * pr)), 0.5e0) * mr) * wz(i, j, k)) * ((mt - 1.e0))) - ((mk * ((tp(i, j, k) - tp(i, j, (k - 1))))) / hzel(((2 * k) - 1))));
-                        // modf_io.F90:966
-                        mq = (mq / ((2.e0 * ep)));
-                        // modf_io.F90:968
-                        anu(i, j, k) = (anu(i, j, k) + (mq * ht));
-                        // modf_io.F90:969
-                    }
-                    // modf_io.F90:970
-                }
-                // modf_io.F90:971
-            }
-            // modf_io.F90:973
             dssp_rate_u(ex);
-            // modf_io.F90:975
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nj) - (1) + 1;
-                const int _n2 = (nk) - (1) + 1;
-                for (int _a2 = 0; _a2 < _n2; ++_a2) {
-                    for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                        for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                            aeu((1) + _a0, (1) + _a1, (1) + _a2) = (aeu((1) + _a0, (1) + _a1, (1) + _a2) + (ex((1) + _a0, (1) + _a1, (1) + _a2) * ht));
-                        }
-                    }
-                }
-            }
-            // modf_io.F90:977
+            for (std::size_t i = 0; i < ex.size(); ++i)
+                aeu.data()[i] += ex.data()[i] * ht;
             dssp_rate_t(ex);
-            // modf_io.F90:979
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nj) - (1) + 1;
-                const int _n2 = (nk) - (1) + 1;
-                for (int _a2 = 0; _a2 < _n2; ++_a2) {
-                    for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                        for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                            aet((1) + _a0, (1) + _a1, (1) + _a2) = (aet((1) + _a0, (1) + _a1, (1) + _a2) + (ex((1) + _a0, (1) + _a1, (1) + _a2) * ht));
-                        }
-                    }
-                }
-            }
-            // modf_io.F90:980
+            for (std::size_t i = 0; i < ex.size(); ++i)
+                aet.data()[i] += ex.data()[i] * ht;
         } else {
             // modf_io.F90:981
             if ((myid == 0)) {
@@ -2975,6 +2780,13 @@ namespace modf_io {
         // modf_io.F90:1207
         return ;
     }
+    static void copy_plot_block(
+        FArray<double, 4> &global, const FArray<double, 4> &local, int ni, int nj, int nk) {
+        for (int n = local.lower(3); n <= local.upper(3); ++n)
+            for (int k = 1; k <= nk; ++k)
+                for (int j = 1; j <= nj; ++j)
+                    std::copy_n(&local(1, j, k, n), ni, &global(1, j, k, n));
+    }
     void half_pltflow() {
         constexpr int nvars = 5;
         int ni{};
@@ -3018,7 +2830,8 @@ namespace modf_io {
         double preyn{};
         double ptime{};
         FArray<double, 4> ql({{{1, ((nxl / 2) + 1)}, {1, ((nyl / 2) + 1)}, {1, ((nzl / 2) + 1)}, {1, nvars}}});
-        FArray<double, 4> qg({{{1, ((nx / 2) + 1)}, {1, ((ny / 2) + 1)}, {1, ((nz / 2) + 1)}, {1, nvars}}});
+        FArray<double,4> qg;
+        if (myid==0) qg.allocate({{{1, ((nx / 2) + 1)}, {1, ((ny / 2) + 1)}, {1, ((nz / 2) + 1)}, {1, nvars}}});
         // modf_io.F90:1238
         if ((myid == 0)) {
             // modf_io.F90:1239
@@ -3094,7 +2907,7 @@ namespace modf_io {
         // modf_io.F90:1274
         if ((myid == 0)) {
             // modf_io.F90:1276
-            f_assign(qg.section(Range(1, (nilh + 1)), Range(1, (njlh + 1)), Range(1, (nklh + 1)), Range(default_bound, default_bound)), [&](std::size_t _i) { return ql.section(Range(1, (nilh + 1)), Range(1, (njlh + 1)), Range(1, (nklh + 1)), Range(default_bound, default_bound)).flat(_i); });
+            copy_plot_block(qg,ql,(nilh + 1),(njlh + 1),(nklh + 1));
             // modf_io.F90:1278
             lmsg = (((((nilh + 1)) * ((njlh + 1))) * ((nklh + 1))) * nvars);
             // modf_io.F90:1279
@@ -3174,9 +2987,7 @@ namespace modf_io {
                 for (n = 1; n <= nvars; n += 1) {
                     for (k = 1; k <= (nkh + 1); k += 1) {
                         for (j = 1; j <= (njh + 1); j += 1) {
-                            for (i = 1; i <= (nih + 1); i += 1) {
-                                _record.write(qg(i, j, k, n));
-                            }
+                            _record.write(&qg(1, j, k, n), (nih + 1));
                         }
                     }
                 }
@@ -3222,7 +3033,8 @@ namespace modf_io {
         double preyn{};
         double ptime{};
         FArray<double, 4> ql({{{1, (nxl + 1)}, {1, (nyl + 1)}, {1, (nzl + 1)}, {1, nvars}}});
-        FArray<double, 4> qg({{{1, (nx + 1)}, {1, (ny + 1)}, {1, (nz + 1)}, {1, nvars}}});
+        FArray<double,4> qg;
+        if (myid==0) qg.allocate({{{1, (nx + 1)}, {1, (ny + 1)}, {1, (nz + 1)}, {1, nvars}}});
         // modf_io.F90:1343
         if ((myid == 0)) {
             // modf_io.F90:1344
@@ -3280,7 +3092,7 @@ namespace modf_io {
         // modf_io.F90:1373
         if ((myid == 0)) {
             // modf_io.F90:1375
-            f_assign(qg.section(Range(1, (nil + 1)), Range(1, (njl + 1)), Range(1, (nkl + 1)), Range(default_bound, default_bound)), [&](std::size_t _i) { return ql.section(Range(1, (nil + 1)), Range(1, (njl + 1)), Range(1, (nkl + 1)), Range(default_bound, default_bound)).flat(_i); });
+            copy_plot_block(qg,ql,(nil + 1),(njl + 1),(nkl + 1));
             // modf_io.F90:1377
             lmsg = (((((nil + 1)) * ((njl + 1))) * ((nkl + 1))) * nvars);
             // modf_io.F90:1378
@@ -3360,9 +3172,7 @@ namespace modf_io {
                 for (n = 1; n <= nvars; n += 1) {
                     for (k = 1; k <= (nk + 1); k += 1) {
                         for (j = 1; j <= (nj + 1); j += 1) {
-                            for (i = 1; i <= (ni + 1); i += 1) {
-                                _record.write(qg(i, j, k, n));
-                            }
+                            _record.write(&qg(1, j, k, n), (ni + 1));
                         }
                     }
                 }
@@ -3418,7 +3228,8 @@ namespace modf_io {
         double preyn{};
         double ptime{};
         FArray<double, 4> aql({{{1, (nxl / 2)}, {1, (nyl / 2)}, {1, (nzl / 2)}, {1, nvars}}});
-        FArray<double, 4> aqg({{{1, (nx / 2)}, {1, (ny / 2)}, {1, (nz / 2)}, {1, nvars}}});
+        FArray<double,4> aqg;
+        if (myid==0) aqg.allocate({{{1, (nx / 2)}, {1, (ny / 2)}, {1, (nz / 2)}, {1, nvars}}});
         // modf_io.F90:1441
         if ((myid == 0)) {
             // modf_io.F90:1442
@@ -3496,7 +3307,7 @@ namespace modf_io {
         // modf_io.F90:1472
         if ((myid == 0)) {
             // modf_io.F90:1474
-            f_assign(aqg.section(Range(1, nilh), Range(1, njlh), Range(1, nklh), Range(default_bound, default_bound)), [&](std::size_t _i) { return aql.section(Range(1, nilh), Range(1, njlh), Range(1, nklh), Range(default_bound, default_bound)).flat(_i); });
+            copy_plot_block(aqg,aql,nilh,njlh,nklh);
             // modf_io.F90:1476
             lmsg = (((nilh * njlh) * nklh) * nvars);
             // modf_io.F90:1477
@@ -3568,9 +3379,7 @@ namespace modf_io {
                 for (n = 1; n <= nvars; n += 1) {
                     for (k = 1; k <= nkh; k += 1) {
                         for (j = 1; j <= njh; j += 1) {
-                            for (i = 1; i <= nih; i += 1) {
-                                _record.write(aqg(i, j, k, n));
-                            }
+                            _record.write(&aqg(1, j, k, n), nih);
                         }
                     }
                 }
@@ -3617,7 +3426,8 @@ namespace modf_io {
         double preyn{};
         double ptime{};
         FArray<double, 4> aql({{{1, nxl}, {1, nyl}, {1, nzl}, {1, nvars}}});
-        FArray<double, 4> aqg({{{1, nx}, {1, ny}, {1, nz}, {1, nvars}}});
+        FArray<double,4> aqg;
+        if (myid==0) aqg.allocate({{{1, nx}, {1, ny}, {1, nz}, {1, nvars}}});
         // modf_io.F90:1535
         if ((myid == 0)) {
             // modf_io.F90:1536
@@ -3677,7 +3487,7 @@ namespace modf_io {
         // modf_io.F90:1562
         if ((myid == 0)) {
             // modf_io.F90:1564
-            f_assign(aqg.section(Range(1, nil), Range(1, njl), Range(1, nkl), Range(default_bound, default_bound)), [&](std::size_t _i) { return aql.section(Range(1, nil), Range(1, njl), Range(1, nkl), Range(default_bound, default_bound)).flat(_i); });
+            copy_plot_block(aqg,aql,nil,njl,nkl);
             // modf_io.F90:1566
             lmsg = (((nil * njl) * nkl) * nvars);
             // modf_io.F90:1567
@@ -3749,9 +3559,7 @@ namespace modf_io {
                 for (n = 1; n <= nvars; n += 1) {
                     for (k = 1; k <= nk; k += 1) {
                         for (j = 1; j <= nj; j += 1) {
-                            for (i = 1; i <= ni; i += 1) {
-                                _record.write(aqg(i, j, k, n));
-                            }
+                            _record.write(&aqg(1, j, k, n), ni);
                         }
                     }
                 }

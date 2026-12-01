@@ -10,12 +10,6 @@ void dervthmp(double& dpdt) {
     double dpdt_y1{};
     double dpdt_z0{};
     double dpdt_z1{};
-    double dpdt_x0_tot{};
-    double dpdt_x1_tot{};
-    double dpdt_y0_tot{};
-    double dpdt_y1_tot{};
-    double dpdt_z0_tot{};
-    double dpdt_z1_tot{};
     double tb{};
     double kb{};
     double cf{};
@@ -222,28 +216,10 @@ void dervthmp(double& dpdt) {
         }
         // dervthmp.F90:148
     }
-    // dervthmp.F90:150
-    ierr = MPI_Reduce(f_ptr(dpdt_x0), f_ptr(dpdt_x0_tot), 1, MPI_DOUBLE, MPI_SUM, 0, comm3d);
-    // dervthmp.F90:151
-    ierr = MPI_Reduce(f_ptr(dpdt_x1), f_ptr(dpdt_x1_tot), 1, MPI_DOUBLE, MPI_SUM, 0, comm3d);
-    // dervthmp.F90:152
-    ierr = MPI_Reduce(f_ptr(dpdt_y0), f_ptr(dpdt_y0_tot), 1, MPI_DOUBLE, MPI_SUM, 0, comm3d);
-    // dervthmp.F90:153
-    ierr = MPI_Reduce(f_ptr(dpdt_y1), f_ptr(dpdt_y1_tot), 1, MPI_DOUBLE, MPI_SUM, 0, comm3d);
-    // dervthmp.F90:154
-    ierr = MPI_Reduce(f_ptr(dpdt_z0), f_ptr(dpdt_z0_tot), 1, MPI_DOUBLE, MPI_SUM, 0, comm3d);
-    // dervthmp.F90:155
-    ierr = MPI_Reduce(f_ptr(dpdt_z1), f_ptr(dpdt_z1_tot), 1, MPI_DOUBLE, MPI_SUM, 0, comm3d);
-    // dervthmp.F90:157
-    if ((myid == 0)) {
-        // dervthmp.F90:158
-        cf = ((gamm / vl) / ((re * pr)));
-        // dervthmp.F90:160
-        dpdt = (((((((dpdt_x0_tot + dpdt_x1_tot) + dpdt_y0_tot) + dpdt_y1_tot) + dpdt_z0_tot) + dpdt_z1_tot)) * cf);
-        // dervthmp.F90:163
-    }
-    // dervthmp.F90:165
-    ierr = MPI_Bcast(f_ptr(dpdt), 1, MPI_DOUBLE, 0, comm3d);
-    // dervthmp.F90:167
-    return ;
+    // Reduce the six wall heat fluxes together; every rank needs the pressure derivative.
+    const double local[] = {dpdt_x0, dpdt_x1, dpdt_y0, dpdt_y1, dpdt_z0, dpdt_z1};
+    double total[6];
+    MPI_Allreduce(local, total, 6, MPI_DOUBLE, MPI_SUM, comm3d);
+    cf = (gamm / vl) / (re * pr);
+    dpdt = (total[0] + total[1] + total[2] + total[3] + total[4] + total[5]) * cf;
 }

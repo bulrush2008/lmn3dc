@@ -1,0 +1,762 @@
+{
+  "settings": {
+    "final": "Final production executable",
+    "reference-pressure": "Only the pressure matrix builder, multigrid solve, transfer and smoothing are restored from the original commit. The adapter reproduces the original zero initial correction. Final transport and material updates remain active.",
+    "reference-transport-and-material": "Only temperature and velocity transport plus the thermophysical-property refresh use the original routines. Original nonlinear energy source is linked back in. Same final pressure solver, boundary exchanges and diagnostics."
+  },
+  "builds": {
+    "final_source_snapshot_sha256": "0345fa3c855a25ff16b4668fb6ae548837a0e455eecab9bc6010548ae60288cc",
+    "baseline_revision": "8347085bd59658a70b2dc54341994f68b9d3b9c4",
+    "binary_sha256": {
+      "final": "d173ebe71d5a8895f1fc52b4d07d5d949e98eb2c8e8d5ddd07b8a9b3468ab3ec",
+      "srj2": "d173ebe71d5a8895f1fc52b4d07d5d949e98eb2c8e8d5ddd07b8a9b3468ab3ec",
+      "reference-pressure": "7ffdb7e936e4b2dd14d4498cd1500aee492d500e07eeeabe3aac9892767e60a2",
+      "reference-transport-and-material": "6c5950a06468e1075c22c045a1235e474f2c8e214e4e85db5987f613da2dddf0",
+      "pcg": "0d3bdba9b953952476d23ea5af62bb6dd9f52536465471ff8575e37e0ddaee08"
+    },
+    "local_source_overrides": {
+      "reference-pressure": {
+        "modf_mg.cpp": "e51b2b76fae4d1cc911dd618baa718498622f177aad32049b482b056f7209be6"
+      },
+      "reference-transport-and-material": {
+        "rk3.cpp": "9b95e105c91793b59f690f12d2db533f31af3d13cb43b8c74b64ed5ac4acf4ce",
+        "nlrener.cpp": "74e0214df7401b0b5689786c241946f1069180e810d581050b99b91c3cfe0d2d"
+      },
+      "pcg": {
+        "modf_mg.cpp": "178da94dd0c618000710f17e319ec468d72a0431d09256bc1582473f4d25e84e"
+      }
+    }
+  },
+  "reference": "Full 4-rank variable-density PGS benchmark at 8347085, walls 1.2/0.8 and ep=0.2",
+  "cpu_ids": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "runs": [
+    {
+      "version": "final",
+      "full": true,
+      "wall_s": 117.09611989697441,
+      "return_code": 0,
+      "other_host_busy_cpu_equivalent": 3.854247624917769,
+      "core_probe_before": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4335.377,
+          "min": 4269.672,
+          "max": 4377.128
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3450.08,
+          "min": 2606.706,
+          "max": 4287.287
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4337.17,
+          "min": 3745.115,
+          "max": 4371.617
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4353.178,
+          "min": 3804.15,
+          "max": 4360.382
+        }
+      ],
+      "core_probe_after": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 2888.273,
+          "min": 2754.38,
+          "max": 2980.408
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 2914.622,
+          "min": 2650.925,
+          "max": 3044.77
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 2953.86,
+          "min": 2239.423,
+          "max": 3093.354
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3298.124,
+          "min": 1400.686,
+          "max": 3453.751
+        }
+      ],
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 116.816206,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.021143034,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 116.801341,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.036360049000000005,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 116.801011,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.031500809000000005,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 116.814,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.018004433,
+          "steal_s": 0.0
+        }
+      ],
+      "steps": 610,
+      "same_times": true,
+      "same_iteration_history": true,
+      "validated_files": 29,
+      "max_absolute_error": 1.7763568394002505e-14,
+      "worst_file": "favg/afl.q",
+      "flow_max_error": 6.661338147750939e-16,
+      "final_component_errors": {
+        "temperature": 4.440892098500626e-16,
+        "u": 5.0187718564354e-16,
+        "v": 4.718447854656915e-16,
+        "w": 4.778892125772982e-16,
+        "density": 6.661338147750939e-16
+      },
+      "passes_tolerance": true
+    },
+    {
+      "version": "reference-pressure",
+      "full": true,
+      "wall_s": 206.7738586771302,
+      "return_code": 0,
+      "other_host_busy_cpu_equivalent": 4.8885785198716745,
+      "core_probe_before": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3334.508,
+          "min": 2134.415,
+          "max": 3385.594
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 2893.278,
+          "min": 1730.986,
+          "max": 3083.276
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 2119.157,
+          "min": 1556.582,
+          "max": 2188.939
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 2745.071,
+          "min": 1885.304,
+          "max": 3087.398
+        }
+      ],
+      "core_probe_after": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3305.673,
+          "min": 1378.298,
+          "max": 3525.064
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3530.274,
+          "min": 3260.467,
+          "max": 3553.098
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3440.571,
+          "min": 3405.783,
+          "max": 3543.612
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 1973.749,
+          "min": 1107.563,
+          "max": 2112.067
+        }
+      ],
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 206.371701,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.065912488,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 206.350817,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.061444812,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 206.344536,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.066452733,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 206.392702,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.055233356000000004,
+          "steal_s": 0.0
+        }
+      ],
+      "steps": 610,
+      "same_times": true,
+      "same_iteration_history": true,
+      "validated_files": 29,
+      "max_absolute_error": 1.9539925233402755e-14,
+      "worst_file": "favg/afl.q",
+      "flow_max_error": 6.661338147750939e-16,
+      "final_component_errors": {
+        "temperature": 6.661338147750939e-16,
+        "u": 5.055634730299907e-16,
+        "v": 4.527628272299467e-16,
+        "w": 4.950738170111935e-16,
+        "density": 6.661338147750939e-16
+      },
+      "passes_tolerance": true
+    },
+    {
+      "version": "reference-transport-and-material",
+      "full": true,
+      "wall_s": 152.68652452994138,
+      "return_code": 0,
+      "other_host_busy_cpu_equivalent": 5.978274545249748,
+      "core_probe_before": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3389.863,
+          "min": 2793.841,
+          "max": 3436.456
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3370.847,
+          "min": 3245.26,
+          "max": 3415.435
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3261.512,
+          "min": 2569.983,
+          "max": 3412.167
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3253.598,
+          "min": 1451.977,
+          "max": 3637.63
+        }
+      ],
+      "core_probe_after": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3275.633,
+          "min": 2534.856,
+          "max": 3321.232
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3288.691,
+          "min": 3236.595,
+          "max": 3315.152
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3282.812,
+          "min": 3190.701,
+          "max": 3314.681
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3874.746,
+          "min": 3684.269,
+          "max": 3886.537
+        }
+      ],
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 152.314434,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.036793997,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 152.322147,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.034056046,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 152.333044,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.030918621,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 152.33841199999998,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.033754878,
+          "steal_s": 0.0
+        }
+      ],
+      "steps": 610,
+      "same_times": true,
+      "same_iteration_history": true,
+      "validated_files": 29,
+      "max_absolute_error": 1.4210854715202004e-14,
+      "worst_file": "favg/afl.q",
+      "flow_max_error": 6.661338147750939e-16,
+      "final_component_errors": {
+        "temperature": 6.661338147750939e-16,
+        "u": 3.826149466701345e-16,
+        "v": 3.7470027081099033e-16,
+        "w": 4.765136310709572e-16,
+        "density": 4.440892098500626e-16
+      },
+      "passes_tolerance": true
+    },
+    {
+      "version": "reference-transport-and-material",
+      "full": true,
+      "wall_s": 144.11702693300322,
+      "return_code": 0,
+      "other_host_busy_cpu_equivalent": 4.375017521650042,
+      "core_probe_before": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3889.795,
+          "min": 3517.991,
+          "max": 4122.652
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4049.244,
+          "min": 3921.068,
+          "max": 4108.969
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3976.066,
+          "min": 3784.243,
+          "max": 3991.154
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3497.153,
+          "min": 3247.582,
+          "max": 3959.505
+        }
+      ],
+      "core_probe_after": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 2559.35,
+          "min": 1744.759,
+          "max": 2639.155
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3457.144,
+          "min": 2558.919,
+          "max": 4094.257
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3946.481,
+          "min": 3651.374,
+          "max": 3989.712
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4064.815,
+          "min": 3915.768,
+          "max": 4113.063
+        }
+      ],
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 143.847861,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.022606257,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 143.846778,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.024644594000000002,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 143.849462,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.020983875000000003,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 143.851381,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.020735117,
+          "steal_s": 0.0
+        }
+      ],
+      "steps": 610,
+      "same_times": true,
+      "same_iteration_history": true,
+      "validated_files": 29,
+      "max_absolute_error": 1.4210854715202004e-14,
+      "worst_file": "favg/afl.q",
+      "flow_max_error": 6.661338147750939e-16,
+      "final_component_errors": {
+        "temperature": 6.661338147750939e-16,
+        "u": 3.826149466701345e-16,
+        "v": 3.7470027081099033e-16,
+        "w": 4.765136310709572e-16,
+        "density": 4.440892098500626e-16
+      },
+      "passes_tolerance": true
+    },
+    {
+      "version": "reference-pressure",
+      "full": true,
+      "wall_s": 141.33237221091986,
+      "return_code": 0,
+      "other_host_busy_cpu_equivalent": 6.176407360496809,
+      "core_probe_before": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3613.076,
+          "min": 2295.612,
+          "max": 3654.657
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3574.256,
+          "min": 3413.6,
+          "max": 3596.902
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3577.988,
+          "min": 3515.88,
+          "max": 3641.357
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3964.041,
+          "min": 3904.831,
+          "max": 3996.798
+        }
+      ],
+      "core_probe_after": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4024.626,
+          "min": 3573.611,
+          "max": 4091.876
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3909.344,
+          "min": 3586.923,
+          "max": 4227.942
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4095.6,
+          "min": 3147.903,
+          "max": 4216.313
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4222.255,
+          "min": 4123.512,
+          "max": 4239.771
+        }
+      ],
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 140.99664099999998,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.036614462,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 141.00255900000002,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.040196374,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 141.012746,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.037664297,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 140.99175,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.034828433,
+          "steal_s": 0.0
+        }
+      ],
+      "steps": 610,
+      "same_times": true,
+      "same_iteration_history": true,
+      "validated_files": 29,
+      "max_absolute_error": 1.9539925233402755e-14,
+      "worst_file": "favg/afl.q",
+      "flow_max_error": 6.661338147750939e-16,
+      "final_component_errors": {
+        "temperature": 6.661338147750939e-16,
+        "u": 5.055634730299907e-16,
+        "v": 4.527628272299467e-16,
+        "w": 4.950738170111935e-16,
+        "density": 6.661338147750939e-16
+      },
+      "passes_tolerance": true
+    },
+    {
+      "version": "final",
+      "full": true,
+      "wall_s": 73.14917930983938,
+      "return_code": 0,
+      "other_host_busy_cpu_equivalent": 4.374577951785126,
+      "core_probe_before": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4464.685,
+          "min": 4289.567,
+          "max": 4496.447
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4387.017,
+          "min": 3930.828,
+          "max": 4467.653
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4407.726,
+          "min": 3843.528,
+          "max": 4500.442
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4221.473,
+          "min": 3775.618,
+          "max": 4450.454
+        }
+      ],
+      "core_probe_after": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3200.801,
+          "min": 2599.32,
+          "max": 3357.151
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3179.902,
+          "min": 3062.457,
+          "max": 3391.562
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3263.522,
+          "min": 2550.436,
+          "max": 3350.554
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3637.58,
+          "min": 3525.609,
+          "max": 3689.363
+        }
+      ],
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 72.840273,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.01880778,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 72.839922,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.016306947000000002,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 72.842483,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.01546052,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 72.80053500000001,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.059758112,
+          "steal_s": 0.0
+        }
+      ],
+      "steps": 610,
+      "same_times": true,
+      "same_iteration_history": true,
+      "validated_files": 29,
+      "max_absolute_error": 1.7763568394002505e-14,
+      "worst_file": "favg/afl.q",
+      "flow_max_error": 6.661338147750939e-16,
+      "final_component_errors": {
+        "temperature": 4.440892098500626e-16,
+        "u": 5.0187718564354e-16,
+        "v": 4.718447854656915e-16,
+        "w": 4.778892125772982e-16,
+        "density": 6.661338147750939e-16
+      },
+      "passes_tolerance": true
+    }
+  ],
+  "component_comparisons": {
+    "reference-pressure": {
+      "qualifying_pairs": 2,
+      "full_case_elapsed_ratios": [
+        1.76584722755167,
+        1.9321115225678147
+      ],
+      "additional_seconds": [
+        89.67773878015578,
+        68.18319290108047
+      ],
+      "median_qualified_extra_seconds": 78.93046584061813
+    },
+    "reference-transport-and-material": {
+      "qualifying_pairs": 2,
+      "full_case_elapsed_ratios": [
+        1.303941792984095,
+        1.9701796833914427
+      ],
+      "additional_seconds": [
+        35.590404632966965,
+        70.96784762316383
+      ],
+      "median_qualified_extra_seconds": 53.2791261280654
+    }
+  },
+  "excluded_setup_run": "One initial final-solver run completed numerically. The postprocessor exited before writing the wall time. It was repeated before starting the reference-pressure and reference-transport runs."
+}

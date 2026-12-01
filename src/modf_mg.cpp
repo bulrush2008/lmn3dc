@@ -1,8 +1,44 @@
 // C++17 translation of lmn3d/src/modf_mg.F90.
 #include "lmn3d.hpp"
+#include "pgs.hpp"
+#include "pressure_faces.hpp"
 namespace modf_mg {
-    void mgs(FArray<double, 3> rhsp) {
+    namespace {
+        PressureFaces current_faces;
+        bool raw_matrix_pending{};
+        void materialize_nob() {
+            if (raw_matrix_pending) {
+                current_faces.assemble();
+                raw_matrix_pending = false;
+            }
+        }
+    } // namespace
+    bool mg_converged(int cycle, double initial, double final) {
+        if (final / initial <= rerp)
+            return true;
+        const char *error = nullptr;
+        if (final <= 1.e-20 || final >= 1.e10)
+            error = "  rsf too large/small";
+        else if (cycle >= maxv)
+            error = "  iter fail";
+        if (error) {
+            if (myid == 0)
+                f_write(uinf, final <= 1.e-20 || final >= 1.e10 ? "(a21)" : "(a11)",
+                    {std::string(error)});
+            MPI_Finalize();
+            std::exit(0);
+        }
+        return false;
+    }
+
+    void mgs(FArray<double, 3> rhsp, bool zero_initial) {
         rhsp.rebase({{{1, nxl}, {1, nyl}, {1, nzl}}});
+        if (zero_initial && use_packed_pgs()) {
+            solve_pgs(rhsp);
+            return;
+        }
+        materialize_nob();
+        if (zero_initial) fi.fill(0.);
         int i{};
         int j{};
         int k{};
@@ -28,9 +64,9 @@ namespace modf_mg {
         double sml{};
         double lrg{};
         // modf_mg.F90:48
-        f_assign(rhs_mg, [&](std::size_t _i) { return 0.e0; });
+        rhs_mg.fill(0.);
         // modf_mg.F90:49
-        f_assign(sol_mg, [&](std::size_t _i) { return 0.e0; });
+        sol_mg.fill(0.);
         // modf_mg.F90:51
         ni = nxl;
         // modf_mg.F90:52
@@ -182,44 +218,7 @@ namespace modf_mg {
             // modf_mg.F90:147
             rsdf = rsf;
             // modf_mg.F90:148
-            if (((rsf / rsi) <= rerp)) {
-                // modf_mg.F90:149
-                break;
-                // modf_mg.F90:150
-            }
-            // modf_mg.F90:152
-            if (((rsf <= 1.e-20) || (rsf >= 1.e10))) {
-                // modf_mg.F90:153
-                if ((myid == 0)) {
-                    {
-                        std::vector<FValue> _vals;
-                        f_values(_vals, std::string("  rsf too large/small"));
-                        f_write(uinf, std::string("(a21)"), _vals);
-                    }
-                }
-                // modf_mg.F90:155
-                ierr = MPI_Finalize();
-                // modf_mg.F90:156
-                std::exit(0);
-                // modf_mg.F90:157
-            }
-            // modf_mg.F90:159
-            if ((iv >= maxv)) {
-                // modf_mg.F90:160
-                if ((myid == 0)) {
-                    {
-                        std::vector<FValue> _vals;
-                        f_values(_vals, std::string("  iter fail"));
-                        f_write(uinf, std::string("(a11)"), _vals);
-                    }
-                }
-                // modf_mg.F90:162
-                ierr = MPI_Finalize();
-                // modf_mg.F90:163
-                std::exit(0);
-                // modf_mg.F90:164
-            }
-            // modf_mg.F90:166
+            if (mg_converged(iv,rsi,rsf)) break;
             iv = (iv + 1);
             // modf_mg.F90:167
         }
@@ -337,6 +336,7 @@ namespace modf_mg {
         // modf_mg.F90:268
         if ((ista == 1)) {
             // modf_mg.F90:269
+            release_pgs();
             lwx_mg.deallocate();
             // modf_mg.F90:270
             lwy_mg.deallocate();
@@ -362,6 +362,7 @@ namespace modf_mg {
         return ;
     }
     void coef_ob_mg(int nfx, int nfy, int nfz) {
+        raw_matrix_pending=false;
         int xy{};
         int xyf{};
         int xy_x{};
@@ -674,326 +675,22 @@ namespace modf_mg {
             }
             // modf_mg.F90:478
         }
+        prepare_pgs();
         // modf_mg.F90:480
         return ;
     }
-    void coef_nob_mg(int nfx, int nfy, int nfz) {
-        int xy{};
-        int xyf{};
-        int xy_x{};
-        int xy_y{};
-        int xy_z{};
-        int ka{};
-        int kax{};
-        int kay{};
-        int kaz{};
-        int kka{};
-        int ja{};
-        int jax{};
-        int jay{};
-        int jaz{};
-        int jja{};
-        int i{};
-        int ii{};
-        int j{};
-        int jj{};
-        int k{};
-        int kk{};
-        int af{};
-        int bf1{};
-        int bf2{};
-        int bf3{};
-        int bf4{};
-        int il{};
-        double dxi2_mg{};
-        double det2_mg{};
-        double dze2_mg{};
-        FArray<double, 1> rx_mg({{{1, nfx}}});
-        FArray<double, 1> ry_mg({{{1, nfy}}});
-        FArray<double, 1> rz_mg({{{1, nfz}}});
-        FArray<double, 1> dgx_mg({{{1, ncmg}}});
-        FArray<double, 1> dgy_mg({{{1, ncmg}}});
-        FArray<double, 1> dgz_mg({{{1, ncmg}}});
-        // modf_mg.F90:508
-        xy = (((nxl + 1)) * nyl);
-        // modf_mg.F90:510
-        for (k = 1; k <= nzl; k += 1) {
-            // modf_mg.F90:511
-            ka = (((k - 1)) * xy);
-            // modf_mg.F90:512
-            for (j = 1; j <= nyl; j += 1) {
-                // modf_mg.F90:513
-                ja = (((j - 1)) * ((nxl + 1)));
-                // modf_mg.F90:514
-                for (i = 1; i <= (nxl + 1); i += 1) {
-                    // modf_mg.F90:515
-                    af = (((ka + ja) + i) + pmgif(nlev, 1));
-                    // modf_mg.F90:516
-                    rx_mg(af) = (((hetl((2 * j)) * hzel((2 * k))) / hxil(((2 * i) - 1))) * ((2.e0 / ((ro((i - 1), j, k) + ro(i, j, k))))));
-                    // modf_mg.F90:518
-                }
-                // modf_mg.F90:519
-            }
-            // modf_mg.F90:520
-        }
-        // modf_mg.F90:522
-        xy = (nxl * ((nyl + 1)));
-        // modf_mg.F90:524
-        for (k = 1; k <= nzl; k += 1) {
-            // modf_mg.F90:525
-            ka = (((k - 1)) * xy);
-            // modf_mg.F90:526
-            for (j = 1; j <= (nyl + 1); j += 1) {
-                // modf_mg.F90:527
-                ja = (((j - 1)) * nxl);
-                // modf_mg.F90:528
-                for (i = 1; i <= nxl; i += 1) {
-                    // modf_mg.F90:529
-                    af = (((ka + ja) + i) + pmgif(nlev, 2));
-                    // modf_mg.F90:530
-                    ry_mg(af) = (((hzel((2 * k)) * hxil((2 * i))) / hetl(((2 * j) - 1))) * ((2.e0 / ((ro(i, (j - 1), k) + ro(i, j, k))))));
-                    // modf_mg.F90:532
-                }
-                // modf_mg.F90:533
-            }
-            // modf_mg.F90:534
-        }
-        // modf_mg.F90:536
-        xy = (nxl * nyl);
-        // modf_mg.F90:538
-        for (k = 1; k <= (nzl + 1); k += 1) {
-            // modf_mg.F90:539
-            ka = (((k - 1)) * xy);
-            // modf_mg.F90:540
-            for (j = 1; j <= nyl; j += 1) {
-                // modf_mg.F90:541
-                ja = (((j - 1)) * nxl);
-                // modf_mg.F90:542
-                for (i = 1; i <= nxl; i += 1) {
-                    // modf_mg.F90:543
-                    af = (((ka + ja) + i) + pmgif(nlev, 3));
-                    // modf_mg.F90:544
-                    rz_mg(af) = (((hxil((2 * i)) * hetl((2 * j))) / hzel(((2 * k) - 1))) * ((2.e0 / ((ro(i, j, (k - 1)) + ro(i, j, k))))));
-                    // modf_mg.F90:546
-                }
-                // modf_mg.F90:547
-            }
-            // modf_mg.F90:548
-        }
-        // modf_mg.F90:550
-        for (il = (nlev - 1); il >= 1; il += (-1)) {
-            // modf_mg.F90:552
-            xy = (((nig(il) + 1)) * njg(il));
-            // modf_mg.F90:553
-            xyf = (((nig((il + 1)) + 1)) * njg((il + 1)));
-            // modf_mg.F90:555
-            for (k = 1; k <= nkg(il); k += 1) {
-                // modf_mg.F90:556
-                ka = (((k - 1)) * xy);
-                // modf_mg.F90:557
-                kk = (2 * k);
-                // modf_mg.F90:558
-                kka = (((kk - 1)) * xyf);
-                // modf_mg.F90:559
-                for (j = 1; j <= njg(il); j += 1) {
-                    // modf_mg.F90:560
-                    ja = (((j - 1)) * ((nig(il) + 1)));
-                    // modf_mg.F90:561
-                    jj = (2 * j);
-                    // modf_mg.F90:562
-                    jja = (((jj - 1)) * ((nig((il + 1)) + 1)));
-                    // modf_mg.F90:563
-                    for (i = 1; i <= (nig(il) + 1); i += 1) {
-                        // modf_mg.F90:564
-                        af = (((ka + ja) + i) + pmgif(il, 1));
-                        // modf_mg.F90:565
-                        ii = ((2 * i) - 1);
-                        // modf_mg.F90:567
-                        bf1 = (((kka + jja) + ii) + pmgif((il + 1), 1));
-                        // modf_mg.F90:568
-                        bf2 = (bf1 - xyf);
-                        // modf_mg.F90:569
-                        bf3 = (bf1 - ((nig((il + 1)) + 1)));
-                        // modf_mg.F90:570
-                        bf4 = ((bf1 - xyf) - ((nig((il + 1)) + 1)));
-                        // modf_mg.F90:572
-                        rx_mg(af) = (0.25e0 * ((((rx_mg(bf1) + rx_mg(bf2)) + rx_mg(bf3)) + rx_mg(bf4))));
-                        // modf_mg.F90:573
-                    }
-                    // modf_mg.F90:574
-                }
-                // modf_mg.F90:575
-            }
-            // modf_mg.F90:577
-            xy = (nig(il) * ((njg(il) + 1)));
-            // modf_mg.F90:578
-            xyf = (nig((il + 1)) * ((njg((il + 1)) + 1)));
-            // modf_mg.F90:580
-            for (k = 1; k <= nkg(il); k += 1) {
-                // modf_mg.F90:581
-                ka = (((k - 1)) * xy);
-                // modf_mg.F90:582
-                kk = (2 * k);
-                // modf_mg.F90:583
-                kka = (((kk - 1)) * xyf);
-                // modf_mg.F90:584
-                for (j = 1; j <= (njg(il) + 1); j += 1) {
-                    // modf_mg.F90:585
-                    ja = (((j - 1)) * nig(il));
-                    // modf_mg.F90:586
-                    jj = ((2 * j) - 1);
-                    // modf_mg.F90:587
-                    jja = (((jj - 1)) * nig((il + 1)));
-                    // modf_mg.F90:588
-                    for (i = 1; i <= nig(il); i += 1) {
-                        // modf_mg.F90:589
-                        af = (((ka + ja) + i) + pmgif(il, 2));
-                        // modf_mg.F90:590
-                        ii = (2 * i);
-                        // modf_mg.F90:592
-                        bf1 = (((kka + jja) + ii) + pmgif((il + 1), 2));
-                        // modf_mg.F90:593
-                        bf2 = (bf1 - xyf);
-                        // modf_mg.F90:594
-                        bf3 = (bf1 - 1);
-                        // modf_mg.F90:595
-                        bf4 = ((bf1 - xyf) - 1);
-                        // modf_mg.F90:597
-                        ry_mg(af) = (0.25e0 * ((((ry_mg(bf1) + ry_mg(bf2)) + ry_mg(bf3)) + ry_mg(bf4))));
-                        // modf_mg.F90:598
-                    }
-                    // modf_mg.F90:599
-                }
-                // modf_mg.F90:600
-            }
-            // modf_mg.F90:602
-            xy = (nig(il) * njg(il));
-            // modf_mg.F90:603
-            xyf = (nig((il + 1)) * njg((il + 1)));
-            // modf_mg.F90:605
-            for (k = 1; k <= (nkg(il) + 1); k += 1) {
-                // modf_mg.F90:606
-                ka = (((k - 1)) * xy);
-                // modf_mg.F90:607
-                kk = ((2 * k) - 1);
-                // modf_mg.F90:608
-                kka = (((kk - 1)) * xyf);
-                // modf_mg.F90:609
-                for (j = 1; j <= njg(il); j += 1) {
-                    // modf_mg.F90:610
-                    ja = (((j - 1)) * nig(il));
-                    // modf_mg.F90:611
-                    jj = (2 * j);
-                    // modf_mg.F90:612
-                    jja = (((jj - 1)) * nig((il + 1)));
-                    // modf_mg.F90:613
-                    for (i = 1; i <= nig(il); i += 1) {
-                        // modf_mg.F90:614
-                        af = (((ka + ja) + i) + pmgif(il, 3));
-                        // modf_mg.F90:615
-                        ii = (2 * i);
-                        // modf_mg.F90:617
-                        bf1 = (((kka + jja) + ii) + pmgif((il + 1), 3));
-                        // modf_mg.F90:618
-                        bf2 = (bf1 - nig((il + 1)));
-                        // modf_mg.F90:619
-                        bf3 = (bf1 - 1);
-                        // modf_mg.F90:620
-                        bf4 = ((bf1 - nig((il + 1))) - 1);
-                        // modf_mg.F90:622
-                        rz_mg(af) = (0.25e0 * ((((rz_mg(bf1) + rz_mg(bf2)) + rz_mg(bf3)) + rz_mg(bf4))));
-                        // modf_mg.F90:623
-                    }
-                    // modf_mg.F90:624
-                }
-                // modf_mg.F90:625
-            }
-            // modf_mg.F90:626
-        }
-        // modf_mg.F90:628
-        for (il = 1; il <= nlev; il += 1) {
-            // modf_mg.F90:629
-            dxi2_mg = static_cast<double>(std::pow(4, ((nlev - il))));
-            // modf_mg.F90:630
-            det2_mg = static_cast<double>(std::pow(4, ((nlev - il))));
-            // modf_mg.F90:631
-            dze2_mg = static_cast<double>(std::pow(4, ((nlev - il))));
-            // modf_mg.F90:633
-            xy = (((nig(il) + 2)) * ((njg(il) + 2)));
-            // modf_mg.F90:635
-            xy_z = (nig(il) * njg(il));
-            // modf_mg.F90:636
-            xy_y = (nig(il) * ((njg(il) + 1)));
-            // modf_mg.F90:637
-            xy_x = (((nig(il) + 1)) * njg(il));
-            // modf_mg.F90:641
-            for (k = 1; k <= nkg(il); k += 1) {
-                // modf_mg.F90:642
-                ka = (k * xy);
-                // modf_mg.F90:643
-                kaz = (((k - 1)) * xy_z);
-                // modf_mg.F90:644
-                kay = (((k - 1)) * xy_y);
-                // modf_mg.F90:645
-                kax = (((k - 1)) * xy_x);
-                // modf_mg.F90:646
-                for (j = 1; j <= njg(il); j += 1) {
-                    // modf_mg.F90:647
-                    ja = (j * ((nig(il) + 2)));
-                    // modf_mg.F90:648
-                    jaz = (((j - 1)) * nig(il));
-                    // modf_mg.F90:649
-                    jay = jaz;
-                    // modf_mg.F90:650
-                    jax = (jaz + ((j - 1)));
-                    // modf_mg.F90:651
-                    for (i = 1; i <= nig(il); i += 1) {
-                        // modf_mg.F90:652
-                        af = (((ka + ja) + ((i + 1))) + pmg(il));
-                        // modf_mg.F90:654
-                        bf1 = (((kax + jax) + i) + pmgif(il, 1));
-                        // modf_mg.F90:655
-                        bf2 = (bf1 + 1);
-                        // modf_mg.F90:657
-                        lwx_mg(af) = ((-rx_mg(bf1)) / dxi2_mg);
-                        // modf_mg.F90:658
-                        dgx_mg(af) = (((rx_mg(bf1) + rx_mg(bf2))) / dxi2_mg);
-                        // modf_mg.F90:659
-                        upx_mg(af) = ((-rx_mg(bf2)) / dxi2_mg);
-                        // modf_mg.F90:661
-                        bf1 = (((kay + jay) + i) + pmgif(il, 2));
-                        // modf_mg.F90:662
-                        bf2 = (bf1 + nig(il));
-                        // modf_mg.F90:664
-                        lwy_mg(af) = ((-ry_mg(bf1)) / det2_mg);
-                        // modf_mg.F90:665
-                        dgy_mg(af) = (((ry_mg(bf1) + ry_mg(bf2))) / det2_mg);
-                        // modf_mg.F90:666
-                        upy_mg(af) = ((-ry_mg(bf2)) / det2_mg);
-                        // modf_mg.F90:668
-                        bf1 = (((kaz + jaz) + i) + pmgif(il, 3));
-                        // modf_mg.F90:669
-                        bf2 = (bf1 + xy_z);
-                        // modf_mg.F90:671
-                        lwz_mg(af) = ((-rz_mg(bf1)) / dze2_mg);
-                        // modf_mg.F90:672
-                        dgz_mg(af) = (((rz_mg(bf1) + rz_mg(bf2))) / dze2_mg);
-                        // modf_mg.F90:673
-                        upz_mg(af) = ((-rz_mg(bf2)) / dze2_mg);
-                        // modf_mg.F90:675
-                        dig_mg(af) = ((dgx_mg(af) + dgy_mg(af)) + dgz_mg(af));
-                        // modf_mg.F90:676
-                    }
-                    // modf_mg.F90:677
-                }
-                // modf_mg.F90:678
-            }
-            // modf_mg.F90:679
-        }
-        // modf_mg.F90:681
-        return ;
+    void coef_nob_mg(int nfx, int nfy, int nfz, const StageFaces *stage) {
+        current_faces.refresh<0>(nfx, stage);
+        current_faces.refresh<1>(nfy, stage);
+        current_faces.refresh<2>(nfz, stage);
+        raw_matrix_pending = true;
+        if (use_packed_pgs())
+            prepare_nob_pgs(current_faces);
+        else
+            materialize_nob();
     }
     void lgs_mg(int ni, int nj, int nk, int ndi, int ndj, int ndk, int ilev, int nloop) {
+        materialize_nob();
         int ixyg{};
         int ixg{};
         int n{};
@@ -1706,6 +1403,7 @@ namespace modf_mg {
         return ;
     }
     void srj2_mg(int is, int ie, int il, int nloop) {
+        materialize_nob();
         int ni{};
         int nj{};
         int nk{};
@@ -1939,6 +1637,7 @@ namespace modf_mg {
         return ;
     }
     void srj3_mg(int is, int ie, int il, int nloop) {
+        materialize_nob();
         int ni{};
         int nj{};
         int nk{};
@@ -2220,7 +1919,9 @@ namespace modf_mg {
         // modf_mg.F90:1631
         return ;
     }
+    // All multigrid levels occupy contiguous segments of the same column-major arrays.
     void pgs_mg(int ilev, int nloop) {
+        materialize_nob();
         int ni{};
         int nj{};
         int nk{};
@@ -2774,7 +2475,7 @@ namespace modf_mg {
         // modf_mg.F90:2020
         dimend = (pmg(il) + ijk(il));
         // modf_mg.F90:2022
-        f_assign(sol_mg.section(Range(dimsta, dimend)), [&](std::size_t _i) { return 0.e0; });
+        sol_mg.section(Range(dimsta, dimend)).fill(0.);
         // modf_mg.F90:2024
         if ((smth == 1)) {
             // modf_mg.F90:2025

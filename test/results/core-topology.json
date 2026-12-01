@@ -1,0 +1,274 @@
+{
+  "processor": "Intel Core Ultra 9 275HX",
+  "windows_api": "GetSystemCpuSetInformation",
+  "windows_group_core_efficiency_classes": [
+    {
+      "group": 0,
+      "logical_cpu": 0,
+      "core": 0,
+      "efficiency_class": 1
+    },
+    {
+      "group": 0,
+      "logical_cpu": 1,
+      "core": 1,
+      "efficiency_class": 1
+    },
+    {
+      "group": 0,
+      "logical_cpu": 2,
+      "core": 2,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 3,
+      "core": 3,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 4,
+      "core": 4,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 5,
+      "core": 5,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 6,
+      "core": 6,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 7,
+      "core": 7,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 8,
+      "core": 8,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 9,
+      "core": 9,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 10,
+      "core": 10,
+      "efficiency_class": 1
+    },
+    {
+      "group": 0,
+      "logical_cpu": 11,
+      "core": 11,
+      "efficiency_class": 1
+    },
+    {
+      "group": 0,
+      "logical_cpu": 12,
+      "core": 12,
+      "efficiency_class": 1
+    },
+    {
+      "group": 0,
+      "logical_cpu": 13,
+      "core": 13,
+      "efficiency_class": 1
+    },
+    {
+      "group": 0,
+      "logical_cpu": 14,
+      "core": 14,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 15,
+      "core": 15,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 16,
+      "core": 16,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 17,
+      "core": 17,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 18,
+      "core": 18,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 19,
+      "core": 19,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 20,
+      "core": 20,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 21,
+      "core": 21,
+      "efficiency_class": 0
+    },
+    {
+      "group": 0,
+      "logical_cpu": 22,
+      "core": 22,
+      "efficiency_class": 1
+    },
+    {
+      "group": 0,
+      "logical_cpu": 23,
+      "core": 23,
+      "efficiency_class": 1
+    }
+  ],
+  "guest": "WSL2",
+  "guest_logical_cpus": [
+    {
+      "cpu": 0,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 1,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 2,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 3,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 4,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 5,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 6,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 7,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 8,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 9,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 10,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 11,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 12,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 13,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 14,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 15,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 16,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 17,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 18,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 19,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 20,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 21,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 22,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    },
+    {
+      "cpu": 23,
+      "cpuid_core_type": 0,
+      "sysfs_capacity": 1024
+    }
+  ],
+  "guest_to_host_affinity_mapping": "not verified"
+}

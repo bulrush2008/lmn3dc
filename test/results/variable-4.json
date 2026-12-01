@@ -1,0 +1,535 @@
+{
+  "case": "variable",
+  "max_allowed_absolute_error": 1e-09,
+  "revision": "8347085bd59658a70b2dc54341994f68b9d3b9c4",
+  "cores": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "mpi_layout": [
+    1,
+    2,
+    2
+  ],
+  "source_manifests": {
+    "baseline": "9fc89d72cb6a27d057bc89e4beb1eab9b89208f50621d1834720e40a42527e2d",
+    "candidate": "0345fa3c855a25ff16b4668fb6ae548837a0e455eecab9bc6010548ae60288cc"
+  },
+  "mpi": "mpicxx: Open MPI 5.0.10 (Language: C++)",
+  "mpi_yield_when_idle": "MPI default",
+  "pairs": 2,
+  "timing": "monotonic wall time for mpirun through exit, including initialization and all output",
+  "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "inputs": {
+    "vinp.nml": "2ac9f5b2531181dd3f0ec0c580269e6dbb50c043e2257debe87b798371ab9aab",
+    "vmnt.nml": "adc4329d88d579144f5ef73d38239b0fb517b87831052d4d1f42b95e2e27f953",
+    "vsec.nml": "dc2dd9bb41ba2ad0c2e00b1cba787583c66d245f0856dd4e61ad40df42ca9142"
+  },
+  "runs": [
+    {
+      "pair": 1,
+      "version": "baseline",
+      "wall_s": 179.07384942402132,
+      "steps": 610,
+      "validated_files": 29,
+      "byte_identical_files": 29,
+      "max_absolute_error": 0.0,
+      "identical_iteration_history": true,
+      "history_sha256": "a8b817a63611e5b2b9f72f29144b2ac43f75cf03d99facb84b48bb1ade1962aa",
+      "loadavg_before": [
+        5.7216796875,
+        5.27197265625,
+        6.0546875
+      ],
+      "loadavg_after": [
+        5.431640625,
+        5.3408203125,
+        5.943359375
+      ],
+      "other_host_busy_cpu_equivalent": 1.2338984654135663,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 178.785739,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.03665641,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 178.766429,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.022433129000000003,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 178.75899199999998,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.028405442000000003,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 178.769892,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.018016717,
+          "steal_s": 0.0
+        }
+      ],
+      "core_probe_before": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3383.202,
+          "min": 3181.948,
+          "max": 3461.755
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3368.291,
+          "min": 3051.45,
+          "max": 3411.279
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3413.711,
+          "min": 3218.357,
+          "max": 3446.202
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3412.645,
+          "min": 2094.743,
+          "max": 3686.095
+        }
+      ],
+      "core_probe_after": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4238.914,
+          "min": 3042.34,
+          "max": 4978.237
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 5097.475,
+          "min": 5019.007,
+          "max": 5109.546
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4960.949,
+          "min": 4949.942,
+          "max": 5105.292
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4770.049,
+          "min": 4357.392,
+          "max": 4871.388
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "version": "candidate",
+      "wall_s": 67.64887209306471,
+      "steps": 610,
+      "validated_files": 29,
+      "byte_identical_files": 16,
+      "max_absolute_error": 1.7763568394002505e-14,
+      "identical_iteration_history": true,
+      "history_sha256": "a8b817a63611e5b2b9f72f29144b2ac43f75cf03d99facb84b48bb1ade1962aa",
+      "loadavg_before": [
+        5.15673828125,
+        5.28515625,
+        5.921875
+      ],
+      "loadavg_after": [
+        5.26220703125,
+        5.2890625,
+        5.87939453125
+      ],
+      "other_host_busy_cpu_equivalent": 1.34163760890412,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 67.36520900000001,
+          "other_busy_on_cpu_s_estimate": 0.01479099999998823,
+          "runqueue_wait_s": 0.070198127,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 67.364358,
+          "other_busy_on_cpu_s_estimate": 0.035642000000009944,
+          "runqueue_wait_s": 0.055909352,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 67.415617,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.019119842,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 67.414545,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.016350958000000002,
+          "steal_s": 0.0
+        }
+      ],
+      "core_probe_before": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 5142.045,
+          "min": 4840.557,
+          "max": 5233.825
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 5047.88,
+          "min": 4830.233,
+          "max": 5215.006
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4585.162,
+          "min": 4399.423,
+          "max": 4832.348
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 5137.56,
+          "min": 4635.471,
+          "max": 5214.28
+        }
+      ],
+      "core_probe_after": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3571.578,
+          "min": 3458.341,
+          "max": 3667.324
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3637.34,
+          "min": 3439.296,
+          "max": 3682.237
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3642.128,
+          "min": 2017.474,
+          "max": 3699.359
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3204.988,
+          "min": 2601.829,
+          "max": 4233.25
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "version": "candidate",
+      "wall_s": 57.36660124594346,
+      "steps": 610,
+      "validated_files": 29,
+      "byte_identical_files": 16,
+      "max_absolute_error": 1.7763568394002505e-14,
+      "identical_iteration_history": true,
+      "history_sha256": "a8b817a63611e5b2b9f72f29144b2ac43f75cf03d99facb84b48bb1ade1962aa",
+      "loadavg_before": [
+        5.26220703125,
+        5.2890625,
+        5.87939453125
+      ],
+      "loadavg_after": [
+        5.474609375,
+        5.33056640625,
+        5.85546875
+      ],
+      "other_host_busy_cpu_equivalent": 1.2611275625312706,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 57.090705,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.044498879000000005,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 57.06978599999999,
+          "other_busy_on_cpu_s_estimate": 0.00021400000000681985,
+          "runqueue_wait_s": 0.053100919,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 57.097425,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.034849386,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 57.085482,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.038474858,
+          "steal_s": 0.0
+        }
+      ],
+      "core_probe_before": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3352.257,
+          "min": 3254.577,
+          "max": 3435.51
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 2909.817,
+          "min": 1947.021,
+          "max": 3281.353
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3936.998,
+          "min": 3097.805,
+          "max": 4019.257
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3868.642,
+          "min": 2290.442,
+          "max": 3894.606
+        }
+      ],
+      "core_probe_after": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3208.352,
+          "min": 1443.167,
+          "max": 3258.289
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3213.11,
+          "min": 2989.321,
+          "max": 3327.007
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3240.026,
+          "min": 3204.41,
+          "max": 3406.879
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3270.147,
+          "min": 2758.757,
+          "max": 3607.693
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "version": "baseline",
+      "wall_s": 184.5000365320593,
+      "steps": 610,
+      "validated_files": 29,
+      "byte_identical_files": 29,
+      "max_absolute_error": 0.0,
+      "identical_iteration_history": true,
+      "history_sha256": "a8b817a63611e5b2b9f72f29144b2ac43f75cf03d99facb84b48bb1ade1962aa",
+      "loadavg_before": [
+        5.474609375,
+        5.33056640625,
+        5.85546875
+      ],
+      "loadavg_after": [
+        5.41845703125,
+        5.35888671875,
+        5.76806640625
+      ],
+      "other_host_busy_cpu_equivalent": 1.4262548178643597,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 184.252661,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.028650125000000002,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 184.21095400000002,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.023905695,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 184.225177,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.011830209000000001,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 184.22714200000001,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.016041803,
+          "steal_s": 0.0
+        }
+      ],
+      "core_probe_before": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3387.005,
+          "min": 3323.874,
+          "max": 3416.147
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3998.932,
+          "min": 3990.015,
+          "max": 4012.859
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 3200.674,
+          "min": 2404.053,
+          "max": 3577.122
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4008.287,
+          "min": 3992.431,
+          "max": 4027.578
+        }
+      ],
+      "core_probe_after": [
+        {
+          "cpu": 4,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4244.285,
+          "min": 4049.494,
+          "max": 4273.448
+        },
+        {
+          "cpu": 5,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4231.678,
+          "min": 4156.464,
+          "max": 4247.981
+        },
+        {
+          "cpu": 6,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4104.674,
+          "min": 3989.287,
+          "max": 4119.64
+        },
+        {
+          "cpu": 7,
+          "hardware_core_type": "unreported",
+          "median_million_updates_per_s": 4101.271,
+          "min": 4079.015,
+          "max": 4123.674
+        }
+      ]
+    }
+  ],
+  "density": {
+    "times": [
+      10.022015285809621,
+      30.022015285809903
+    ],
+    "spatial_ranges": [
+      [
+        0.831122182123864,
+        1.2466217137452784
+      ],
+      [
+        0.8287240487773609,
+        1.243027237084195
+      ]
+    ],
+    "max_time_difference": 0.033370681342314246,
+    "grid_point_zero_based": [
+      18,
+      18,
+      40
+    ],
+    "values_at_point": [
+      1.0475999260443765,
+      1.0809706073866907
+    ]
+  },
+  "paired_speedups": [
+    2.6471076883243376,
+    3.2161577036970757
+  ],
+  "median_paired_speedup": 2.9316326960107064,
+  "min_paired_speedup": 2.6471076883243376,
+  "max_paired_speedup": 3.2161577036970757,
+  "conservative_ratio": 2.6471076883243376,
+  "median_seconds": {
+    "baseline": 181.78694297804032,
+    "candidate": 62.507736669504084
+  },
+  "ratio_of_medians": 2.908231087284424
+}

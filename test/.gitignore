@@ -1,0 +1,10 @@
+/baseline/
+/work/
+/dev/
+/tools/
+/profile*/
+/runs/
+/build*/
+/checks/
+/__pycache__/
+/.ruff_cache/

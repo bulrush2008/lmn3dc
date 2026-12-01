@@ -1,5 +1,6 @@
 // C++17 translation of lmn3d/src/main.F90.
 #include "lmn3d.hpp"
+#include "adi.hpp"
 int main() {
     int ihour{};
     int iminu{};
@@ -184,13 +185,7 @@ int main() {
         // main.F90:98
     } else if ((inob == 1)) {
         // main.F90:99
-        kcf();
-        // main.F90:100
-        muf();
-        // main.F90:101
-        thmp();
-        // main.F90:103
-        f_assign(ro, [&](std::size_t _i) { return (pt / tp.flat(_i)); });
+        update_thermal_state();
         // main.F90:104
     }
     // main.F90:106
@@ -512,6 +507,7 @@ int main() {
         // main.F90:246
     }
     // main.F90:248
+    release_adi();
     mg_alloc(1);
     // main.F90:250
     ierr = MPI_Finalize();

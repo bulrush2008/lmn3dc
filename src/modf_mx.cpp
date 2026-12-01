@@ -101,18 +101,6 @@ namespace modf_mx {
         // modf_mx.F90:147
         return ;
     }
-    void fstderv(double y0, double y1, double dx, double& derv) {
-        // modf_mx.F90:167
-        derv = (((y1 - y0)) / dx);
-        // modf_mx.F90:169
-        return ;
-    }
-    void secderv(double y0, double y1, double y2, double k0, double k1, double dx, double& derv) {
-        // modf_mx.F90:189
-        derv = (((((k0 * y0) - (((k0 + k1)) * y1)) + (k1 * y2))) / ((dx * dx)));
-        // modf_mx.F90:191
-        return ;
-    }
     void itpl_b_3rd(double x0, double x1, double x2, double x3, double& f0, double f1, double f2, double f3) {
         double a1{};
         double a2{};
@@ -167,321 +155,76 @@ namespace modf_mx {
     }
     void dssp_rate_u(FArray<double, 3> eu) {
         eu.rebase({{{1, nxl}, {1, nyl}, {1, nzl}}});
-        int i{};
-        int j{};
-        int k{};
-        int ni{};
-        int nj{};
-        int nk{};
-        FArray<double, 3> s11({{{1, nxl}, {1, nyl}, {1, nzl}}});
-        FArray<double, 3> s12({{{1, nxl}, {1, nyl}, {1, nzl}}});
-        FArray<double, 3> s13({{{1, nxl}, {1, nyl}, {1, nzl}}});
-        FArray<double, 3> s22({{{1, nxl}, {1, nyl}, {1, nzl}}});
-        FArray<double, 3> s23({{{1, nxl}, {1, nyl}, {1, nzl}}});
-        FArray<double, 3> s33({{{1, nxl}, {1, nyl}, {1, nzl}}});
-        FArray<double, 3> mar12({{{1, (nxl + 1)}, {1, (nyl + 1)}, {1, nzl}}});
-        FArray<double, 3> mar13({{{1, (nxl + 1)}, {1, nyl}, {1, (nzl + 1)}}});
-        FArray<double, 3> mar23({{{1, nxl}, {1, (nyl + 1)}, {1, (nzl + 1)}}});
-        // modf_mx.F90:280
-        ni = nxl;
-        // modf_mx.F90:281
-        nj = nyl;
-        // modf_mx.F90:282
-        nk = nzl;
-        // modf_mx.F90:284
-        for (i = 1; i <= ni; i += 1) {
-            // modf_mx.F90:285
-            {
-                const int _n0 = (nj) - (1) + 1;
-                const int _n1 = (nk) - (1) + 1;
-                for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        s11(i, (1) + _a0, (1) + _a1) = (((ux((i + 1), (1) + _a0, (1) + _a1) - ux(i, (1) + _a0, (1) + _a1))) / hxil((2 * i)));
-                    }
+        static FArray<double, 3> xy({{{1, nxl + 1}, {1, nyl + 1}, {1, nzl}}});
+        static FArray<double, 3> xz({{{1, nxl + 1}, {1, nyl}, {1, nzl + 1}}});
+        static FArray<double, 3> yz({{{1, nxl}, {1, nyl + 1}, {1, nzl + 1}}});
+        for (int k = 1; k <= nzl; ++k)
+            for (int j = 1; j <= nyl + 1; ++j)
+                for (int i = 1; i <= nxl + 1; ++i)
+                    xy(i, j, k) = ((vy(i, j, k) - vy(i - 1, j, k)) / hxil(2 * i - 1) +
+                                      (ux(i, j, k) - ux(i, j - 1, k)) / hetl(2 * j - 1)) *
+                        0.5;
+        for (int k = 1; k <= nzl + 1; ++k)
+            for (int j = 1; j <= nyl; ++j)
+                for (int i = 1; i <= nxl + 1; ++i)
+                    xz(i, j, k) = ((wz(i, j, k) - wz(i - 1, j, k)) / hxil(2 * i - 1) +
+                                      (ux(i, j, k) - ux(i, j, k - 1)) / hzel(2 * k - 1)) *
+                        0.5;
+        for (int k = 1; k <= nzl + 1; ++k)
+            for (int j = 1; j <= nyl + 1; ++j)
+                for (int i = 1; i <= nxl; ++i)
+                    yz(i, j, k) = ((wz(i, j, k) - wz(i, j - 1, k)) / hetl(2 * j - 1) +
+                                      (vy(i, j, k) - vy(i, j, k - 1)) / hzel(2 * k - 1)) *
+                        0.5;
+        double scale = std::pow(pr / ra, 0.5);
+        for (int k = 1; k <= nzl; ++k)
+            for (int j = 1; j <= nyl; ++j) {
+#pragma omp simd
+                for (int i = 1; i <= nxl; ++i) {
+                    double xx = (ux(i + 1, j, k) - ux(i, j, k)) / hxil(2 * i);
+                    double yy = (vy(i, j + 1, k) - vy(i, j, k)) / hetl(2 * j);
+                    double zz = (wz(i, j, k + 1) - wz(i, j, k)) / hzel(2 * k);
+                    double a =
+                        (xy(i, j, k) + xy(i + 1, j, k) + xy(i, j + 1, k) + xy(i + 1, j + 1, k)) *
+                        0.25;
+                    double b =
+                        (xz(i, j, k) + xz(i + 1, j, k) + xz(i, j, k + 1) + xz(i + 1, j, k + 1)) *
+                        0.25;
+                    double c =
+                        (yz(i, j, k) + yz(i, j + 1, k) + yz(i, j, k + 1) + yz(i, j + 1, k + 1)) *
+                        0.25;
+                    double trace = xx + yy + zz;
+                    double strain = 2. *
+                            (xx * xx + yy * yy + zz * zz + (a * a) * 2. + (b * b) * 2. +
+                                (c * c) * 2.) -
+                        (trace * trace) * (2. / 3.);
+                    eu(i, j, k) = (mu(i, j, k) * strain) * scale;
                 }
             }
-            // modf_mx.F90:286
-        }
-        // modf_mx.F90:288
-        for (j = 1; j <= nj; j += 1) {
-            // modf_mx.F90:289
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nk) - (1) + 1;
-                for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        s22((1) + _a0, j, (1) + _a1) = (((vy((1) + _a0, (j + 1), (1) + _a1) - vy((1) + _a0, j, (1) + _a1))) / hetl((2 * j)));
-                    }
-                }
-            }
-            // modf_mx.F90:290
-        }
-        // modf_mx.F90:292
-        for (k = 1; k <= nk; k += 1) {
-            // modf_mx.F90:293
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nj) - (1) + 1;
-                for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        s33((1) + _a0, (1) + _a1, k) = (((wz((1) + _a0, (1) + _a1, (k + 1)) - wz((1) + _a0, (1) + _a1, k))) / hzel((2 * k)));
-                    }
-                }
-            }
-            // modf_mx.F90:294
-        }
-        // modf_mx.F90:296
-        for (j = 1; j <= (nj + 1); j += 1) {
-            // modf_mx.F90:297
-            for (i = 1; i <= (ni + 1); i += 1) {
-                // modf_mx.F90:298
-                {
-                    const int _n0 = (nk) - (1) + 1;
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        mar12(i, j, (1) + _a0) = ((((((vy(i, j, (1) + _a0) - vy((i - 1), j, (1) + _a0))) / hxil(((2 * i) - 1))) + (((ux(i, j, (1) + _a0) - ux(i, (j - 1), (1) + _a0))) / hetl(((2 * j) - 1))))) * 0.5e0);
-                    }
-                }
-                // modf_mx.F90:300
-            }
-            // modf_mx.F90:301
-        }
-        // modf_mx.F90:303
-        for (j = 1; j <= nj; j += 1) {
-            // modf_mx.F90:304
-            for (i = 1; i <= ni; i += 1) {
-                // modf_mx.F90:305
-                {
-                    const int _n0 = (nk) - (1) + 1;
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        s12(i, j, (1) + _a0) = (((((mar12(i, j, (1) + _a0) + mar12((i + 1), j, (1) + _a0)) + mar12(i, (j + 1), (1) + _a0)) + mar12((i + 1), (j + 1), (1) + _a0))) * 0.25e0);
-                    }
-                }
-                // modf_mx.F90:307
-            }
-            // modf_mx.F90:308
-        }
-        // modf_mx.F90:310
-        for (k = 1; k <= (nk + 1); k += 1) {
-            // modf_mx.F90:311
-            for (i = 1; i <= (ni + 1); i += 1) {
-                // modf_mx.F90:312
-                {
-                    const int _n0 = (nj) - (1) + 1;
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        mar13(i, (1) + _a0, k) = ((((((wz(i, (1) + _a0, k) - wz((i - 1), (1) + _a0, k))) / hxil(((2 * i) - 1))) + (((ux(i, (1) + _a0, k) - ux(i, (1) + _a0, (k - 1)))) / hzel(((2 * k) - 1))))) * 0.5e0);
-                    }
-                }
-                // modf_mx.F90:314
-            }
-            // modf_mx.F90:315
-        }
-        // modf_mx.F90:317
-        for (k = 1; k <= nk; k += 1) {
-            // modf_mx.F90:318
-            for (i = 1; i <= ni; i += 1) {
-                // modf_mx.F90:319
-                {
-                    const int _n0 = (nj) - (1) + 1;
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        s13(i, (1) + _a0, k) = (((((mar13(i, (1) + _a0, k) + mar13((i + 1), (1) + _a0, k)) + mar13(i, (1) + _a0, (k + 1))) + mar13((i + 1), (1) + _a0, (k + 1)))) * 0.25e0);
-                    }
-                }
-                // modf_mx.F90:321
-            }
-            // modf_mx.F90:322
-        }
-        // modf_mx.F90:324
-        for (k = 1; k <= (nk + 1); k += 1) {
-            // modf_mx.F90:325
-            for (j = 1; j <= (nj + 1); j += 1) {
-                // modf_mx.F90:326
-                {
-                    const int _n0 = (ni) - (1) + 1;
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        mar23((1) + _a0, j, k) = ((((((wz((1) + _a0, j, k) - wz((1) + _a0, (j - 1), k))) / hetl(((2 * j) - 1))) + (((vy((1) + _a0, j, k) - vy((1) + _a0, j, (k - 1)))) / hzel(((2 * k) - 1))))) * 0.5e0);
-                    }
-                }
-                // modf_mx.F90:328
-            }
-            // modf_mx.F90:329
-        }
-        // modf_mx.F90:331
-        for (k = 1; k <= nk; k += 1) {
-            // modf_mx.F90:332
-            for (j = 1; j <= nj; j += 1) {
-                // modf_mx.F90:333
-                {
-                    const int _n0 = (ni) - (1) + 1;
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        s23((1) + _a0, j, k) = (((((mar23((1) + _a0, j, k) + mar23((1) + _a0, (j + 1), k)) + mar23((1) + _a0, j, (k + 1))) + mar23((1) + _a0, (j + 1), (k + 1)))) * 0.25e0);
-                    }
-                }
-                // modf_mx.F90:335
-            }
-            // modf_mx.F90:336
-        }
-        // modf_mx.F90:338
-        {
-            const int _n0 = (ni) - (1) + 1;
-            const int _n1 = (nj) - (1) + 1;
-            const int _n2 = (nk) - (1) + 1;
-            for (int _a2 = 0; _a2 < _n2; ++_a2) {
-                for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        eu((1) + _a0, (1) + _a1, (1) + _a2) = (((((((((s11((1) + _a0, (1) + _a1, (1) + _a2) * s11((1) + _a0, (1) + _a1, (1) + _a2)) + (s22((1) + _a0, (1) + _a1, (1) + _a2) * s22((1) + _a0, (1) + _a1, (1) + _a2))) + (s33((1) + _a0, (1) + _a1, (1) + _a2) * s33((1) + _a0, (1) + _a1, (1) + _a2))) + ((s12((1) + _a0, (1) + _a1, (1) + _a2) * s12((1) + _a0, (1) + _a1, (1) + _a2)) * 2.e0)) + ((s13((1) + _a0, (1) + _a1, (1) + _a2) * s13((1) + _a0, (1) + _a1, (1) + _a2)) * 2.e0)) + ((s23((1) + _a0, (1) + _a1, (1) + _a2) * s23((1) + _a0, (1) + _a1, (1) + _a2)) * 2.e0))) * 2.e0) - (((((s11((1) + _a0, (1) + _a1, (1) + _a2) + s22((1) + _a0, (1) + _a1, (1) + _a2)) + s33((1) + _a0, (1) + _a1, (1) + _a2))) * (((s11((1) + _a0, (1) + _a1, (1) + _a2) + s22((1) + _a0, (1) + _a1, (1) + _a2)) + s33((1) + _a0, (1) + _a1, (1) + _a2)))) * ((2.e0 / 3.e0))));
-                    }
-                }
-            }
-        }
-        // modf_mx.F90:351
-        {
-            const int _n0 = (ni) - (1) + 1;
-            const int _n1 = (nj) - (1) + 1;
-            const int _n2 = (nk) - (1) + 1;
-            for (int _a2 = 0; _a2 < _n2; ++_a2) {
-                for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        eu((1) + _a0, (1) + _a1, (1) + _a2) = ((mu((1) + _a0, (1) + _a1, (1) + _a2) * eu((1) + _a0, (1) + _a1, (1) + _a2)) * std::pow(((pr / ra)), 0.5e0));
-                    }
-                }
-            }
-        }
-        // modf_mx.F90:353
-        return ;
     }
+
     void dssp_rate_t(FArray<double, 3> et) {
         et.rebase({{{1, nxl}, {1, nyl}, {1, nzl}}});
-        int i{};
-        int j{};
-        int k{};
-        int ni{};
-        int nj{};
-        int nk{};
-        FArray<double, 3> tx({{{1, nxl}, {1, nyl}, {1, nzl}}});
-        FArray<double, 3> ty({{{1, nxl}, {1, nyl}, {1, nzl}}});
-        FArray<double, 3> tz({{{1, nxl}, {1, nyl}, {1, nzl}}});
-        FArray<double, 3> xmar({{{1, (nxl + 1)}, {1, nyl}, {1, nzl}}});
-        FArray<double, 3> ymar({{{1, nxl}, {1, (nyl + 1)}, {1, nzl}}});
-        FArray<double, 3> zmar({{{1, nxl}, {1, nyl}, {1, (nzl + 1)}}});
-        // modf_mx.F90:372
-        ni = nxl;
-        // modf_mx.F90:373
-        nj = nyl;
-        // modf_mx.F90:374
-        nk = nzl;
-        // modf_mx.F90:376
-        for (i = 1; i <= (ni + 1); i += 1) {
-            // modf_mx.F90:377
-            {
-                const int _n0 = (nj) - (1) + 1;
-                const int _n1 = (nk) - (1) + 1;
-                for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        xmar(i, (1) + _a0, (1) + _a1) = (((tp(i, (1) + _a0, (1) + _a1) - tp((i - 1), (1) + _a0, (1) + _a1))) / hxil(((2 * i) - 1)));
-                    }
+        double scale = std::pow(pr * ra, -0.5);
+        for (int k = 1; k <= nzl; ++k)
+            for (int j = 1; j <= nyl; ++j) {
+#pragma omp simd
+                for (int i = 1; i <= nxl; ++i) {
+                    double t = tp(i, j, k);
+                    double x = ((t - tp(i - 1, j, k)) / hxil(2 * i - 1) +
+                                   (tp(i + 1, j, k) - t) / hxil(2 * i + 1)) *
+                        0.5;
+                    double y = ((t - tp(i, j - 1, k)) / hetl(2 * j - 1) +
+                                   (tp(i, j + 1, k) - t) / hetl(2 * j + 1)) *
+                        0.5;
+                    double z = ((t - tp(i, j, k - 1)) / hzel(2 * k - 1) +
+                                   (tp(i, j, k + 1) - t) / hzel(2 * k + 1)) *
+                        0.5;
+                    et(i, j, k) = (kc(i, j, k) * (x * x + y * y + z * z)) * scale;
                 }
             }
-            // modf_mx.F90:378
-        }
-        // modf_mx.F90:380
-        for (i = 1; i <= ni; i += 1) {
-            // modf_mx.F90:381
-            {
-                const int _n0 = (nj) - (1) + 1;
-                const int _n1 = (nk) - (1) + 1;
-                for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        tx(i, (1) + _a0, (1) + _a1) = (((xmar(i, (1) + _a0, (1) + _a1) + xmar((i + 1), (1) + _a0, (1) + _a1))) * 0.5e0);
-                    }
-                }
-            }
-            // modf_mx.F90:382
-        }
-        // modf_mx.F90:384
-        for (j = 1; j <= (nj + 1); j += 1) {
-            // modf_mx.F90:385
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nk) - (1) + 1;
-                for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        ymar((1) + _a0, j, (1) + _a1) = (((tp((1) + _a0, j, (1) + _a1) - tp((1) + _a0, (j - 1), (1) + _a1))) / hetl(((2 * j) - 1)));
-                    }
-                }
-            }
-            // modf_mx.F90:386
-        }
-        // modf_mx.F90:388
-        for (j = 1; j <= nj; j += 1) {
-            // modf_mx.F90:389
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nk) - (1) + 1;
-                for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        ty((1) + _a0, j, (1) + _a1) = (((ymar((1) + _a0, j, (1) + _a1) + ymar((1) + _a0, (j + 1), (1) + _a1))) * 0.5e0);
-                    }
-                }
-            }
-            // modf_mx.F90:390
-        }
-        // modf_mx.F90:392
-        for (k = 1; k <= (nk + 1); k += 1) {
-            // modf_mx.F90:393
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nj) - (1) + 1;
-                for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        zmar((1) + _a0, (1) + _a1, k) = (((tp((1) + _a0, (1) + _a1, k) - tp((1) + _a0, (1) + _a1, (k - 1)))) / hzel(((2 * k) - 1)));
-                    }
-                }
-            }
-            // modf_mx.F90:394
-        }
-        // modf_mx.F90:396
-        for (k = 1; k <= nk; k += 1) {
-            // modf_mx.F90:397
-            {
-                const int _n0 = (ni) - (1) + 1;
-                const int _n1 = (nj) - (1) + 1;
-                for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        tz((1) + _a0, (1) + _a1, k) = (((zmar((1) + _a0, (1) + _a1, k) + zmar((1) + _a0, (1) + _a1, (k + 1)))) * 0.5e0);
-                    }
-                }
-            }
-            // modf_mx.F90:398
-        }
-        // modf_mx.F90:400
-        {
-            const int _n0 = (ni) - (1) + 1;
-            const int _n1 = (nj) - (1) + 1;
-            const int _n2 = (nk) - (1) + 1;
-            for (int _a2 = 0; _a2 < _n2; ++_a2) {
-                for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        et((1) + _a0, (1) + _a1, (1) + _a2) = (((tx((1) + _a0, (1) + _a1, (1) + _a2) * tx((1) + _a0, (1) + _a1, (1) + _a2)) + (ty((1) + _a0, (1) + _a1, (1) + _a2) * ty((1) + _a0, (1) + _a1, (1) + _a2))) + (tz((1) + _a0, (1) + _a1, (1) + _a2) * tz((1) + _a0, (1) + _a1, (1) + _a2)));
-                    }
-                }
-            }
-        }
-        // modf_mx.F90:404
-        {
-            const int _n0 = (ni) - (1) + 1;
-            const int _n1 = (nj) - (1) + 1;
-            const int _n2 = (nk) - (1) + 1;
-            for (int _a2 = 0; _a2 < _n2; ++_a2) {
-                for (int _a1 = 0; _a1 < _n1; ++_a1) {
-                    for (int _a0 = 0; _a0 < _n0; ++_a0) {
-                        et((1) + _a0, (1) + _a1, (1) + _a2) = ((kc((1) + _a0, (1) + _a1, (1) + _a2) * et((1) + _a0, (1) + _a1, (1) + _a2)) * std::pow(((pr * ra)), ((-0.5e0))));
-                    }
-                }
-            }
-        }
-        // modf_mx.F90:406
-        return ;
     }
+
     void sine_heat() {
         int j{};
         double nlz0{};

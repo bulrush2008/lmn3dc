@@ -1,0 +1,27 @@
+{
+  "comparison": "unaltered baseline at 4 ranks vs unaltered baseline at 8 ranks, global fields and diagnostics",
+  "errors": {
+    "amx.csv": 2.0000000056086265e-07,
+    "favg/afl.q": 1.4042120876633923e-06,
+    "favg/afl.xyz": 0.0,
+    "flow/fl.xyz": 0.0,
+    "flow/fl00100.q": 1.6830033366943553e-07,
+    "flow/fl00200.q": 1.683003318930787e-07,
+    "flow/fl00300.q": 1.683003318930787e-07,
+    "mntr/mnt.01.csv": 1.0963000000000118e-06,
+    "mntr/mnt.02.csv": 6.426099999999732e-07,
+    "mntr/mnt.03.csv": 1.2377899999999487e-06,
+    "mntr/mnt.04.csv": 2.0000000056086265e-07,
+    "mntr/mnt.05.csv": 2.1700000000027253e-07,
+    "mntr/mnt.06.csv": 2.0000000056086265e-07,
+    "mntr/mnt.07.csv": 9.213799999999725e-07,
+    "mntr/mnt.08.csv": 4.7508999999996363e-07,
+    "mntr/mnt.09.csv": 8.101699999999313e-07,
+    "nu5.csv": 5.999999999062311e-06,
+    "nu6.csv": 2.9999999995311555e-06,
+    "pth.csv": 2.0000000056086265e-07,
+    "rey.csv": 0.00015119999999946288,
+    "rsd.csv": 2.0000000056086265e-07
+  },
+  "max_absolute_error": 0.00015119999999946288
+}

@@ -120,6 +120,8 @@ template<class T,int R> class FArray {
         return data_[p];
     }
     T& flat(std::size_t n) const {
+        if constexpr (R == 1) return data_[n * stride_[0]];
+        if (contiguous()) return data_[n];
         std::ptrdiff_t p=0;
         for(int d=0;d<R;++d){
             auto extent=std::size_t(hi_[d]-lo_[d]+1);
@@ -128,8 +130,20 @@ template<class T,int R> class FArray {
         }
         return data_[p];
     }
+    template <class F> void visit_blocks(std::size_t count, F copy) const {
+        if (!count)
+            return;
+        if (contiguous()) {
+            copy(data_, 0, count);
+            return;
+        }
+        std::size_t run = stride_[0] == 1 ? std::size_t(hi_[0] - lo_[0] + 1) : 1;
+        for (std::size_t n = 0; n < count; n += run)
+            copy(&flat(n), n, std::min(run, count - n));
+    }
     void fill(T v) const {
-        for(std::size_t i=0;i<size();++i)flat(i)=v;
+        if (contiguous()) std::fill_n(data_, size(), v);
+        else for(std::size_t i=0;i<size();++i)flat(i)=v;
     }
     void rebase(std::array<std::array<int,2>,R> b) {
         for(int d=0;d<R;++d){
@@ -170,7 +184,8 @@ template<class T,int R,class F> inline void f_assign(FArray<T,R> a,F fn) {
     // Evaluate the complete RHS first, including overlapping Fortran sections.
     std::vector<T> values(a.size());
     for(std::size_t i=0;i<a.size();++i)values[i]=fn(i);
-    for(std::size_t i=0;i<a.size();++i)a.flat(i)=values[i];
+    if (a.contiguous()) std::copy(values.begin(), values.end(), a.data());
+    else for(std::size_t i=0;i<a.size();++i)a.flat(i)=values[i];
 }
 template<class T> T* f_ptr(T& x) {
     return &x;
@@ -185,7 +200,9 @@ template<class T> int f_mpi_send(T& v,int count,MPI_Datatype dt,int dest,int tag
 template<class T,int R> int f_mpi_send(FArray<T,R> a,int count,MPI_Datatype dt,int dest,int tag,MPI_Comm comm) {
     if(a.contiguous())return MPI_Send(a.data(),count,dt,dest,tag,comm);
     std::vector<T> packed(count);
-    for(int i=0;i<count;++i)packed[i]=a.flat(i);
+    a.visit_blocks(count,[&](const T* p,std::size_t off,std::size_t n) {
+        std::copy_n(p,n,packed.data()+off);
+    });
     return MPI_Send(packed.data(),count,dt,dest,tag,comm);
 }
 template<class T> int f_mpi_recv(T& v,int count,MPI_Datatype dt,int src,int tag,MPI_Comm comm,MPI_Status& st) {
@@ -196,7 +213,9 @@ template<class T,int R> int f_mpi_recv(FArray<T,R> a,int count,MPI_Datatype dt,i
     if(src==MPI_PROC_NULL)return MPI_Recv(nullptr,count,dt,src,tag,comm,&st);
     std::vector<T> packed(count);
     int err=MPI_Recv(packed.data(),count,dt,src,tag,comm,&st);
-    for(int i=0;i<count;++i)a.flat(i)=packed[i];
+    a.visit_blocks(count,[&](T* p,std::size_t off,std::size_t n) {
+        std::copy_n(packed.data()+off,n,p);
+    });
     return err;
 }
 template<class A,class B> auto f_min(A a,B b){
@@ -297,6 +316,11 @@ class BinaryRecord {
         static_assert(std::is_arithmetic_v<T>);
         const char* p=reinterpret_cast<const char*>(&v);
         bytes_.insert(bytes_.end(),p,p+sizeof(T));
+    }
+    template <class T> void write(const T *values, std::size_t count) {
+        static_assert(std::is_arithmetic_v<T>);
+        const char *p = reinterpret_cast<const char *>(values);
+        bytes_.insert(bytes_.end(), p, p + sizeof(T) * count);
     }
     template<class T> void read(T& v){
         static_assert(std::is_arithmetic_v<T>);

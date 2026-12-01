@@ -1,0 +1,122 @@
+{
+  "restart": {
+    "steps": 6,
+    "files": 27,
+    "identical_iteration_history": true,
+    "max_absolute_error": 5.329070518200751e-15,
+    "settings": {
+      "irun": "1",
+      "stime": "30.022015285809903",
+      "etime": "30.30"
+    }
+  },
+  "graded": {
+    "steps": 4,
+    "files": 27,
+    "identical_iteration_history": true,
+    "max_absolute_error": 2.859934511434403e-13,
+    "settings": {
+      "smth": "3",
+      "etime": "0.19",
+      "savg": "0."
+    },
+    "description": "SRJ2 pressure smoother (smth=3), same stretched grid"
+  },
+  "rotation": {
+    "steps": 4,
+    "files": 27,
+    "identical_iteration_history": true,
+    "max_absolute_error": 1.9184653865522705e-13,
+    "settings": {
+      "rn": "2.3",
+      "tangl": "0.",
+      "etime": "0.19",
+      "savg": "0."
+    }
+  },
+  "periodic-xy": {
+    "steps": 4,
+    "files": 27,
+    "identical_iteration_history": true,
+    "max_absolute_error": 3.552713678800501e-15,
+    "settings": {
+      "irun": "1",
+      "stime": "30.022015285809903",
+      "etime": "30.17"
+    },
+    "ipd": [
+      1,
+      1,
+      0
+    ]
+  },
+  "periodic-z": {
+    "steps": 5,
+    "files": 27,
+    "identical_iteration_history": true,
+    "max_absolute_error": 7.460698725481052e-14,
+    "settings": {
+      "irun": "1",
+      "stime": "30.022015285809903",
+      "etime": "30.17",
+      "xbc(1:6,1)": "1.2, 0.8, 0., 0., 0., 0."
+    },
+    "ipd": [
+      0,
+      0,
+      1
+    ]
+  },
+  "point-to-point": {
+    "steps": 3,
+    "files": 27,
+    "identical_iteration_history": true,
+    "max_absolute_error": 5.329070518200751e-15,
+    "settings": {
+      "irun": "1",
+      "stime": "30.022015285809903",
+      "etime": "30.17"
+    },
+    "description": "Candidate built with shared windows disabled to exercise point-to-point MPI on this node"
+  },
+  "unequal-capacity": {
+    "steps": 3,
+    "files": 27,
+    "identical_iteration_history": true,
+    "max_absolute_error": 5.329070518200751e-15,
+    "settings": {
+      "irun": "1",
+      "stime": "30.022015285809903",
+      "etime": "30.17"
+    },
+    "description": "Candidate calibrated with test-only rank speeds of 2:1:2:1"
+  },
+  "x-split": {
+    "steps": 4,
+    "files": 27,
+    "identical_iteration_history": true,
+    "max_absolute_error": 2.2382096176443156e-13,
+    "settings": {
+      "irun": "0",
+      "etime": "0.19",
+      "savg": "0."
+    },
+    "mpi_layout": [
+      2,
+      2,
+      1
+    ]
+  },
+  "three-dimensional": {
+    "steps": 3,
+    "files": 27,
+    "identical_iteration_history": true,
+    "max_absolute_error": 5.329070518200751e-15,
+    "settings": {
+      "irun": "1",
+      "stime": "30.022015285809903",
+      "etime": "30.17"
+    },
+    "initial_temperature_perturbation": "0.015*cos(2*pi*x)*cos(pi*y)*sin(pi*z), normalized global cell-center indices"
+  }
+}

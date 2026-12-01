@@ -1,0 +1,175 @@
+{
+  "purpose": "Historical development trials with two opposite run orders. Compare versions only within the same experiment.",
+  "accuracy_reference_revision": "8347085bd59658a70b2dc54341994f68b9d3b9c4",
+  "cpu_ids_by_rank": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "mpi_layout": [
+    1,
+    2,
+    2
+  ],
+  "grid": [
+    64,
+    64,
+    64
+  ],
+  "inob": 1,
+  "ep": 0.2,
+  "bottom_wall_temperature": 1.2,
+  "top_wall_temperature": 0.8,
+  "etime": 3.95,
+  "savg": 0.0,
+  "steps": 80,
+  "inputs_sha256": {
+    "vinp.nml": "4e10ce89336ab238903f45d3e056f0f68dffc4ed0475733b7192b631d9fdc243",
+    "vmnt.nml": "adc4329d88d579144f5ef73d38239b0fb517b87831052d4d1f42b95e2e27f953",
+    "vsec.nml": "dc2dd9bb41ba2ad0c2e00b1cba787583c66d245f0856dd4e61ad40df42ca9142"
+  },
+  "timing": "Elapsed wall time from MPI launch up to exit including output. Per-run external CPU occupancy was not recorded in these short trials.",
+  "experiments": {
+    "transport_assembly": {
+      "control_version": "current",
+      "selected_version": "flux",
+      "change": "Only the ADI compilation unit changed from the control. The selected version fuses transport assembly, reuses face fluxes and evaluates advection with precomputed inverse mesh widths.",
+      "runs_in_time_order": [
+        {
+          "version": "current",
+          "wall_s": 10.202107562916353,
+          "validated_files": 27,
+          "max_absolute_error": 4.3520742565306136e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "fused",
+          "wall_s": 7.896111618960276,
+          "validated_files": 27,
+          "max_absolute_error": 4.3520742565306136e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "flux",
+          "wall_s": 6.491294602164999,
+          "validated_files": 27,
+          "max_absolute_error": 3.9968028886505635e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "flux",
+          "wall_s": 6.640482168877497,
+          "validated_files": 27,
+          "max_absolute_error": 3.9968028886505635e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "fused",
+          "wall_s": 10.049594409065321,
+          "validated_files": 27,
+          "max_absolute_error": 4.3520742565306136e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "current",
+          "wall_s": 9.00231051701121,
+          "validated_files": 27,
+          "max_absolute_error": 4.3520742565306136e-14,
+          "identical_iteration_history": true
+        }
+      ]
+    },
+    "pressure_row_scheduling": {
+      "control_version": "release",
+      "selected_version": "steal",
+      "change": "The previous pressure smoother uses fixed work allocation. The selected version schedules same-color rows dynamically across shared-memory MPI ranks, starting with their local partitions.",
+      "runs_in_time_order": [
+        {
+          "version": "release",
+          "wall_s": 8.14537642011419,
+          "validated_files": 27,
+          "max_absolute_error": 3.9968028886505635e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "private-pencil",
+          "wall_s": 9.09830270218663,
+          "validated_files": 27,
+          "max_absolute_error": 3.9968028886505635e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "coarse-fused",
+          "wall_s": 8.293285759864375,
+          "validated_files": 27,
+          "max_absolute_error": 3.8191672047105385e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "steal",
+          "wall_s": 6.286558331223205,
+          "validated_files": 27,
+          "max_absolute_error": 3.9968028886505635e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "transfer",
+          "wall_s": 8.796159169869497,
+          "validated_files": 27,
+          "max_absolute_error": 3.9968028886505635e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "last-color",
+          "wall_s": 9.347743255086243,
+          "validated_files": 27,
+          "max_absolute_error": 3.8191672047105385e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "last-color",
+          "wall_s": 9.749377632047981,
+          "validated_files": 27,
+          "max_absolute_error": 3.8191672047105385e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "transfer",
+          "wall_s": 9.147298265947029,
+          "validated_files": 27,
+          "max_absolute_error": 3.9968028886505635e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "steal",
+          "wall_s": 6.391028641955927,
+          "validated_files": 27,
+          "max_absolute_error": 3.9968028886505635e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "coarse-fused",
+          "wall_s": 7.292534322943538,
+          "validated_files": 27,
+          "max_absolute_error": 3.8191672047105385e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "private-pencil",
+          "wall_s": 9.348569313064218,
+          "validated_files": 27,
+          "max_absolute_error": 3.9968028886505635e-14,
+          "identical_iteration_history": true
+        },
+        {
+          "version": "release",
+          "wall_s": 9.698144535999745,
+          "validated_files": 27,
+          "max_absolute_error": 3.9968028886505635e-14,
+          "identical_iteration_history": true
+        }
+      ]
+    }
+  }
+}
