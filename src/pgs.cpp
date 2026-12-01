@@ -29,7 +29,7 @@ namespace modf_mg {
             // Each rank keeps its usual subdomain for transport and I/O. For a
             // shared pressure sweep, faster ranks can process adjacent owners' rows.
             struct Partition {
-                int rank, jy, kz, west, east, south, north;
+                int rank, ix, jy, kz, back, front, west, east, south, north;
             };
             std::vector<Partition> partitions;
             local_mpi::SharedGrid shared_material;
@@ -55,14 +55,16 @@ namespace modf_mg {
                     int rank = (myid + distance) % nprocs;
                     int xyz[3];
                     MPI_Cart_coords(comm3d, rank, 3, xyz);
-                    auto neighbor = [&](int dy, int dz) {
-                        int c[] = {xyz[0], xyz[1] + dy, xyz[2] + dz}, r = MPI_PROC_NULL;
-                        if (c[1] >= 0 && c[1] < npy && c[2] >= 0 && c[2] < npz)
+                    auto neighbor = [&](int dx, int dy, int dz) {
+                        int c[] = {xyz[0] + dx, xyz[1] + dy, xyz[2] + dz}, r = MPI_PROC_NULL;
+                        if (c[0] >= 0 && c[0] < npx && c[1] >= 0 && c[1] < npy && c[2] >= 0 &&
+                            c[2] < npz)
                             MPI_Cart_rank(comm3d, c, &r);
                         return r;
                     };
-                    partitions.push_back({rank, xyz[1], xyz[2], neighbor(-1, 0), neighbor(1, 0),
-                        neighbor(0, -1), neighbor(0, 1)});
+                    partitions.push_back({rank, xyz[0], xyz[1], xyz[2], neighbor(-1, 0, 0),
+                        neighbor(1, 0, 0), neighbor(0, -1, 0), neighbor(0, 1, 0),
+                        neighbor(0, 0, -1), neighbor(0, 0, 1)});
                 }
             }
 
@@ -101,7 +103,8 @@ namespace modf_mg {
 
             void sync_neighbors() {
                 if constexpr (npx * npy * npz > 4) {
-                    std::array<int, 4> faces{my_west, my_east, my_south, my_north};
+                    std::array<int, 6> faces{
+                        my_back, my_front, my_west, my_east, my_south, my_north};
                     shared.sync_with(faces);
                 } else
                     shared.sync();
@@ -169,12 +172,16 @@ namespace modf_mg {
             }
 
             // The update and the residual use the identical seven-point operator.
-            template <bool update, bool norm, bool remote = false>
+            template <bool update, bool norm, bool remote = false, bool from_zero = false>
             double stencil_region(int c, double *residual, int begin, int end, int j_begin,
                 int j_end, const Partition *partition = nullptr) {
+                const bool packed = remote || compact;
                 const int rank = remote ? partition->rank : myid;
                 const int jy = remote ? partition->jy : jpy, kz = remote ? partition->kz : kpz;
-                const int color_origin = remote ? ipx * nx_ + jy * ny_ + kz * nz_ : origin;
+                const int color_origin =
+                    remote ? partition->ix * nx_ + jy * ny_ + kz * nz_ : origin;
+                const int low_x = remote ? partition->back : my_back,
+                          high_x = remote ? partition->front : my_front;
                 int west = remote ? partition->west : my_west,
                     east = remote ? partition->east : my_east;
                 int south_rank = remote ? partition->south : my_south,
@@ -199,16 +206,35 @@ namespace modf_mg {
                         const int n = (nx_ - first + 2) / 2;
                         const int pos = slot(1, j, k);
                         double *__restrict__ v = self + pos;
+                        if constexpr (from_zero) {
+                            // All six neighbors are zero on the first color of a new correction.
+                            const double *inv = a[3] + pos, *b = source + pos;
+#pragma omp simd
+                            for (int h = 0; h < n; ++h)
+                                v[h] = b[h] * inv[h];
+                            continue;
+                        }
                         double *other = opp + pos;
-                        if ((my_back == MPI_PROC_NULL) && first == 1)
-                            other[-1] = v[0];
-                        if ((my_front == MPI_PROC_NULL) && first + 2 * (n - 1) == nx_)
-                            other[(nx_ + 2) / 2 - 1] = v[n - 1];
+                        if (first == 1) {
+                            if (low_x == MPI_PROC_NULL)
+                                other[-1] = v[0];
+                            else if constexpr (npx > 1)
+                                if (remote || shared.active())
+                                    other[-1] = shared.color(low_x, 1 - c)[slot(nx_, j, k)];
+                        }
+                        if (first + 2 * (n - 1) == nx_) {
+                            const int ghost = (nx_ + 2) / 2 - 1;
+                            if (high_x == MPI_PROC_NULL)
+                                other[ghost] = v[n - 1];
+                            else if constexpr (npx > 1)
+                                if (remote || shared.active())
+                                    other[ghost] = shared.color(high_x, 1 - c)[slot(1, j, k)];
+                        }
                         const double *south = j == 1 - jy * ny_ ? v : other - pitch;
                         const double *north = j == (npy - jy) * ny_ ? v : other + pitch;
                         const double *bottom = k == 1 - kz * nz_ ? v : other - plane;
                         const double *top = k == (npz - kz) * nz_ ? v : other + plane;
-                        if (shared.active()) {
+                        if (remote || shared.active()) {
                             if (j == 1 && west != MPI_PROC_NULL)
                                 south = shared.color(west, 1 - c) + slot(1, ny_, k);
                             if (j == ny_ && east != MPI_PROC_NULL)
@@ -220,7 +246,7 @@ namespace modf_mg {
                         }
                         const double *left = other - (first == 1);
                         const double *xm, *xp, *ym, *yp, *zm, *zp, *diag;
-                        if (compact) {
+                        if (packed) {
                             xm = back[0] + pos - (first == 1);
                             xp = a[0] + pos;
                             ym = back[1] + pos - pitch;
@@ -241,7 +267,7 @@ namespace modf_mg {
 #pragma omp simd reduction(max : largest)
                         for (int h = 0; h < n; ++h) {
                             double sum;
-                            if (compact) {
+                            if (packed) {
                                 sum = std::fma(xm[h], left[h], xp[h] * left[h + 1]) +
                                     std::fma(ym[h], south[h], yp[h] * north[h]) +
                                     std::fma(zm[h], bottom[h], zp[h] * top[h]);
@@ -249,7 +275,7 @@ namespace modf_mg {
                                 sum = xm[h] * left[h] + xp[h] * left[h + 1] + ym[h] * south[h] +
                                     yp[h] * north[h] + zm[h] * bottom[h] + zp[h] * top[h];
                             if constexpr (update) {
-                                if (compact)
+                                if (packed)
                                     v[h] = (b[h] - sum) * diag[h];
                                 else {
                                     double next = (b[h] - sum) / diag[h];
@@ -257,7 +283,7 @@ namespace modf_mg {
                                 }
                             } else {
                                 double r =
-                                    b[h] - (sum + (compact ? v[h] / diag[h] : diag[h] * v[h]));
+                                    b[h] - (sum + (packed ? v[h] / diag[h] : diag[h] * v[h]));
                                 if (residual)
                                     residual[pos + h] = r;
                                 if constexpr (norm)
@@ -277,7 +303,13 @@ namespace modf_mg {
 
             // Advance all colors in the interior while each plane is in cache. A layer
             // next to each MPI face is retained at the time level needed by its peer.
-            void smooth_interior(int loops) {
+            void smooth_interior(int loops, bool start_zero) {
+                auto advance = [&](int step, int klo, int khi, int jlo, int jhi) {
+                    if (step == 0 && start_zero)
+                        stencil_region<true, false, false, true>(1, nullptr, klo, khi, jlo, jhi);
+                    else
+                        stencil_region<true, false>(1 - (step & 1), nullptr, klo, khi, jlo, jhi);
+                };
                 struct Range {
                     int ylo, yhi, zlo, zhi;
                 };
@@ -294,19 +326,17 @@ namespace modf_mg {
                         auto box = range[t];
                         int k = wave - t;
                         if (k >= box.zlo && k <= box.zhi)
-                            stencil_region<true, false>(
-                                1 - (t & 1), nullptr, k, k, box.ylo, box.yhi);
+                            advance(t, k, k, box.ylo, box.yhi);
                     }
                 }
                 // Each remaining band takes one color step, then publishes the
                 // completed physical partition faces before its neighbor reads them.
                 for (int t = 0; t < steps; ++t) {
                     auto box = range[t];
-                    int c = 1 - (t & 1);
-                    stencil_region<true, false>(c, nullptr, 1, box.zlo - 1, 1, ny_);
-                    stencil_region<true, false>(c, nullptr, box.zlo, box.zhi, 1, box.ylo - 1);
-                    stencil_region<true, false>(c, nullptr, box.zlo, box.zhi, box.yhi + 1, ny_);
-                    stencil_region<true, false>(c, nullptr, box.zhi + 1, nz_, 1, ny_);
+                    advance(t, 1, box.zlo - 1, 1, ny_);
+                    advance(t, box.zlo, box.zhi, 1, box.ylo - 1);
+                    advance(t, box.zlo, box.zhi, box.yhi + 1, ny_);
+                    advance(t, box.zhi + 1, nz_, 1, ny_);
                     sync_neighbors();
                 }
             }
@@ -354,7 +384,7 @@ namespace modf_mg {
                 width = (nx_ + 1) / 2;
                 pitch = width + 2;
                 int radius = 2 * std::min(3, std::max(nud, nuu)) + 1;
-                if (level > 1 && npx == 1)
+                if (level > 1 && (npx == 1 || (inob == 1 && nx_ % 2 == 0)))
                     shared.prepare(static_cast<std::size_t>(pitch) * (ny_ + 2) * (nz_ + 2));
                 if (!shared.active() && !halo.depth && level > 1 && npx == 1 && nprocs > 1 &&
                     radius >= 3 && ny_ >= radius && nz_ >= radius)
@@ -546,6 +576,17 @@ namespace modf_mg {
             void finish_ghosts() {
                 if (shared.active()) {
                     // Prolongation and the final pressure update also need both face colors.
+                    if constexpr (npx > 1) {
+                        for (int k = 1; k <= nz_; ++k)
+                            for (int j = 1; j <= ny_; ++j) {
+                                if (my_back != MPI_PROC_NULL)
+                                    value(0, j, k) =
+                                        shared.color(my_back, color(0, j, k))[slot(nx_, j, k)];
+                                if (my_front != MPI_PROC_NULL)
+                                    value(nx_ + 1, j, k) =
+                                        shared.color(my_front, color(nx_ + 1, j, k))[slot(1, j, k)];
+                            }
+                    }
                     for (int c = 0; c < 2; ++c) {
                         double *v = field_data[c];
                         for (int k = 1; k <= nz_; ++k) {
@@ -674,8 +715,12 @@ namespace modf_mg {
                                     while (first < past) {
                                         int k = 1 + first / ny_, j = 1 + first % ny_;
                                         int n = std::min(ny_ - j + 1, past - first);
-                                        stencil_region<true, false, true>(
-                                            c, nullptr, k, k, j, j + n - 1, &partition);
+                                        if (zero_solution && sweep == 0 && c == 1)
+                                            stencil_region<true, false, true, true>(
+                                                c, nullptr, k, k, j, j + n - 1, &partition);
+                                        else
+                                            stencil_region<true, false, true>(
+                                                c, nullptr, k, k, j, j + n - 1, &partition);
                                         first += n;
                                     }
                                 }
@@ -701,18 +746,23 @@ namespace modf_mg {
                     }
                     fresh_rhs = false;
                 } else {
-                    if (shared.active() && zero_solution)
+                    const bool start_zero = zero_solution;
+                    if (shared.active() && start_zero)
                         sync_neighbors();
                     zero_solution = false;
                     double initial = bottom ? global_residual() : 0.;
-                    if (compact && !bottom && loops >= 2 && loops <= 3 &&
+                    if (npx == 1 && compact && !bottom && loops >= 2 && loops <= 3 &&
                         4 * loops < std::min(ny_, nz_)) {
-                        smooth_interior(loops);
+                        smooth_interior(loops, start_zero);
                         loops = 0;
                     }
                     for (int n = 0; n < loops; ++n) {
                         for (int c : {1, 0}) {
-                            stencil<true, false>(c, nullptr);
+                            if (compact && start_zero && n == 0 && c == 1)
+                                stencil_region<true, false, false, true>(
+                                    c, nullptr, 1, nz_, 1, ny_);
+                            else
+                                stencil<true, false>(c, nullptr);
                             exchange(c);
                         }
                         if (bottom && global_residual() / initial <= 0.1)
