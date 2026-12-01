@@ -1,0 +1,3196 @@
+{
+  "case": "64 cubed, 610 RK3 steps, 1830 projections, variable density (inob=1, ep=0.2), Ra=1e5, Pr=0.71, rerp=0.01, closed boundaries",
+  "layout": [
+    1,
+    2,
+    2
+  ],
+  "rank_cpu_ids": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "compute_threads_per_rank": 1,
+  "mpi": "mpicxx: Open MPI 5.0.10 (Language: C++)",
+  "method": {
+    "node": "single Linux host. Each mpirun uses the same four CPUs sequentially. MPI, shared-memory epochs and average rank residency are measured on this node only.",
+    "send": "Effective positive non-PROC_NULL Isend, Send and Sendrecv sends, counted once across four ranks. Payload is count * MPI_Type_size. Collective payload, shared neighbor reads, copies and protocol overhead excluded.",
+    "shared": "C++ phase publication and polling elapsed inside SharedGrid::sync/sync_with on a direct window. ADI outgoing face publication has a separate logical byte counter. MPI collectives and shared polling use distinct timers.",
+    "mpi": "Application-facing MPI/PMPI entry points in Open MPI 5, nested calls suppressed. C and Fortran use the same monotonic clock. Duration covers time inside the listed MPI calls, including peer skew, synchronization and time progressing sends. It excludes user-side packing and reads from shared storage.",
+    "phases": "Pressure is coefficient preparation (when applicable) through pressure solve, excluding pressure RHS assembly. ADI includes the four field advances. Boundary includes full and provisional field boundary updates. Other includes thermal reductions, monitors, I/O and startup/teardown operations.",
+    "timing": "Operation times are mean accumulated seconds across four ranks, not their sum. Each repeat summary takes the median of two per-run means where both exist. stage_elapsed is entire phase residency in the later instrumentation and overlaps the operations listed under it.",
+    "operations_columns": [
+      "calls_all_four_ranks",
+      "effective_point_to_point_sends_all_four_ranks",
+      "effective_point_to_point_bytes_or_shared_ADI_face_bytes_all_four_ranks",
+      "elapsed_s_mean_per_rank"
+    ],
+    "timing_control": "Production full-case wall runs and shared-window A/B runs contain no probe. Instrumented times include measurement overhead and must not be used to claim end-to-end speedup.",
+    "paths": "Sources and per-rank raw TSVs of these runs in test/runs/mpi-exchange-R4wdDLm7"
+  },
+  "inputs_sha256_by_mode": {
+    "cpp2": {
+      "vinp.nml": "2ac9f5b2531181dd3f0ec0c580269e6dbb50c043e2257debe87b798371ab9aab",
+      "vmnt.nml": "adc4329d88d579144f5ef73d38239b0fb517b87831052d4d1f42b95e2e27f953",
+      "vsec.nml": "dc2dd9bb41ba2ad0c2e00b1cba787583c66d245f0856dd4e61ad40df42ca9142"
+    },
+    "fortran2": {
+      "vinp.nml": "2ac9f5b2531181dd3f0ec0c580269e6dbb50c043e2257debe87b798371ab9aab",
+      "vmnt.nml": "adc4329d88d579144f5ef73d38239b0fb517b87831052d4d1f42b95e2e27f953",
+      "vsec.nml": "dc2dd9bb41ba2ad0c2e00b1cba787583c66d245f0856dd4e61ad40df42ca9142"
+    },
+    "fortran5": {
+      "vinp.nml": "eda6bebec09fe3e8e69e923d072b8115ef0d880276f38270b0f804651714b6bf",
+      "vmnt.nml": "adc4329d88d579144f5ef73d38239b0fb517b87831052d4d1f42b95e2e27f953",
+      "vsec.nml": "dc2dd9bb41ba2ad0c2e00b1cba787583c66d245f0856dd4e61ad40df42ca9142"
+    },
+    "fortran6": {
+      "vinp.nml": "0a2b26378f7d65ac8ee99f4146ef8561048c27e9c366e7e9fefe6e051fa833cd",
+      "vmnt.nml": "adc4329d88d579144f5ef73d38239b0fb517b87831052d4d1f42b95e2e27f953",
+      "vsec.nml": "dc2dd9bb41ba2ad0c2e00b1cba787583c66d245f0856dd4e61ad40df42ca9142"
+    }
+  },
+  "source": {
+    "fortran_git": "ed5681cb304fb0e0c5750815a334685960d66118",
+    "cpp_production_sha256": "72629bbc3b6cd1c860fabfaed535973a5c1e5ebb985658dd28db2c3112a3a9d9",
+    "fortran_production_sha256": "4fbe9ad80dafcc1256684e8208ed464a6d32f60a831a58ca954b9ae46313c1de",
+    "cpp_messages_sha256": "910b55ab24b52b2d10ec81a9d3d4dda66804cd66608b17009b66f70be3ac8836",
+    "profile_bins": {
+      "cpp": "552208aaf1d9dcac0daf5246d5a8afef344029b4884e7e41f383c13fb709ece1",
+      "fortran": "6fa39d34202d626c8f9171c1e19b6a475f9154f715f6dde4d1506c1abcce3a55",
+      "cpp-coarse": "75f5dbfb5b6af22c1f32a5879eef2592d4ae81d261cc0a78a0e4d5c2185df2a4",
+      "cpp-messages": "517e4f230845cfecdde82fb58a76727e7bb1e965107fb2bfd12da3079a7cff3b"
+    }
+  },
+  "uninstrumented_shared_window_ab": {
+    "pairs": [
+      {
+        "case": "1-direct",
+        "wall_s": 30.57693914580159,
+        "steps": 610,
+        "files": 29,
+        "stage_iterations": 5409,
+        "step_history_matches_same_mode": true,
+        "max_abs_vs_uninstrumented_same_mode": 0.0,
+        "max_abs_vs_original_cpp": 2.3092638912203256e-14,
+        "worst_file_vs_original_cpp": "favg/afl.q",
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 30.266043,
+            "other_busy_on_cpu_s_estimate": 0.003956999999999766,
+            "runqueue_wait_s": 0.018230369,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 30.300337,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.009660398,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 30.310614,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.004643702,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 30.29122,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.012912324000000001,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      {
+        "case": "1-messages",
+        "wall_s": 44.270329570863396,
+        "steps": 610,
+        "files": 29,
+        "stage_iterations": 5409,
+        "step_history_matches_same_mode": true,
+        "max_abs_vs_uninstrumented_same_mode": 1.887379141862766e-14,
+        "max_abs_vs_original_cpp": 2.3092638912203256e-14,
+        "worst_file_vs_original_cpp": "favg/afl.q",
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 44.036768,
+            "other_busy_on_cpu_s_estimate": 0.013231999999995026,
+            "runqueue_wait_s": 0.029972357,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 44.040914,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.005915190000000001,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 44.036348,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.01220584,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 44.010273999999995,
+            "other_busy_on_cpu_s_estimate": 0.029726000000003694,
+            "runqueue_wait_s": 0.039330846,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      {
+        "case": "2-messages",
+        "wall_s": 44.01068427506834,
+        "steps": 610,
+        "files": 29,
+        "stage_iterations": 5409,
+        "step_history_matches_same_mode": true,
+        "max_abs_vs_uninstrumented_same_mode": 1.887379141862766e-14,
+        "max_abs_vs_original_cpp": 2.3092638912203256e-14,
+        "worst_file_vs_original_cpp": "favg/afl.q",
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 43.747794,
+            "other_busy_on_cpu_s_estimate": 0.04220600000000019,
+            "runqueue_wait_s": 0.053341433,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 43.774986,
+            "other_busy_on_cpu_s_estimate": 0.015014000000000749,
+            "runqueue_wait_s": 0.012080109,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 43.78144,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.0055281340000000005,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 43.765254999999996,
+            "other_busy_on_cpu_s_estimate": 0.024745000000002904,
+            "runqueue_wait_s": 0.02024128,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      {
+        "case": "2-direct",
+        "wall_s": 30.94064398901537,
+        "steps": 610,
+        "files": 29,
+        "stage_iterations": 5409,
+        "step_history_matches_same_mode": true,
+        "max_abs_vs_uninstrumented_same_mode": 0.0,
+        "max_abs_vs_original_cpp": 2.3092638912203256e-14,
+        "worst_file_vs_original_cpp": "favg/afl.q",
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 30.718573,
+            "other_busy_on_cpu_s_estimate": 0.011427000000001186,
+            "runqueue_wait_s": 0.012453077000000002,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 30.724940999999998,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.005500166,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 30.717529,
+            "other_busy_on_cpu_s_estimate": 0.012471000000001453,
+            "runqueue_wait_s": 0.011015851,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 30.708555,
+            "other_busy_on_cpu_s_estimate": 0.011444999999998373,
+            "runqueue_wait_s": 0.021480083,
+            "steal_s": 0.0
+          }
+        ]
+      }
+    ],
+    "direct_median_s": 30.75879156740848,
+    "messages_median_s": 44.14050692296587,
+    "paired_messages_over_direct": [
+      1.447833916919117,
+      1.4224230203706534
+    ],
+    "paired_speedup_median": 1.4351284686448853,
+    "median_paired_wall_reduction_pct": 30.31436510664728,
+    "treatment": "Identical C++ sources except forcing SharedGrid::prepare to return on all ranks. Includes existing pressure/coarse work and ADI alternatives together. Both modes ran on the same host."
+  },
+  "production_wall_s_from_cross_project_4": {
+    "cpp2": 34.79242820898071,
+    "fortran5": 21.268250586930662,
+    "fortran2": 50.594637286500074,
+    "fortran6": 21.175514109549113
+  },
+  "runs": [
+    {
+      "case": "profile-cpp2",
+      "mode": "cpp2",
+      "wall_s": 32.18925084290095,
+      "stages": {
+        "adi": {
+          "mpi_send_messages": 0,
+          "mpi_send_bytes": 0,
+          "mpi_seconds_per_rank": 1e-05,
+          "shared_sync_calls_per_rank": 14640.0,
+          "shared_sync_seconds_per_rank": 0.709337,
+          "shared_adi_publications": 58560,
+          "shared_adi_published_bytes": 1918894080,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "boundary": {
+          "mpi_send_messages": 98868,
+          "mpi_send_bytes": 1171740672,
+          "mpi_seconds_per_rank": 0.482654,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "other": {
+          "mpi_send_messages": 24,
+          "mpi_send_bytes": 65434080,
+          "mpi_seconds_per_rank": 0.667567,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 6102.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "pressure": {
+          "mpi_send_messages": 0,
+          "mpi_send_bytes": 0,
+          "mpi_seconds_per_rank": 0.583046,
+          "shared_sync_calls_per_rank": 2297595.0,
+          "shared_sync_seconds_per_rank": 1.899524,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 5409.0,
+          "allgather_calls_per_rank": 7240.0,
+          "stage_seconds_per_rank": null
+        }
+      },
+      "operations": {
+        "adi": {
+          "Barrier": [
+            8,
+            0,
+            0,
+            1e-05
+          ],
+          "Win_sync": [
+            16,
+            0,
+            0,
+            0.0
+          ],
+          "adi_face": [
+            58560,
+            0,
+            1918894080,
+            0.0
+          ],
+          "shared_peer": [
+            58560,
+            0,
+            0,
+            0.709337
+          ]
+        },
+        "boundary": {
+          "Irecv": [
+            87888,
+            0,
+            0,
+            0.015204
+          ],
+          "Isend": [
+            87888,
+            87888,
+            989970432,
+            0.011725
+          ],
+          "Sendrecv": [
+            21960,
+            10980,
+            181770240,
+            0.204062
+          ],
+          "Waitall": [
+            87888,
+            0,
+            0,
+            0.251663
+          ]
+        },
+        "other": {
+          "Allreduce": [
+            24408,
+            0,
+            0,
+            0.445054
+          ],
+          "Barrier": [
+            36,
+            0,
+            0,
+            0.026029
+          ],
+          "Bcast": [
+            244,
+            0,
+            0,
+            0.017298
+          ],
+          "Recv": [
+            24,
+            0,
+            0,
+            0.007576
+          ],
+          "Reduce": [
+            9760,
+            0,
+            0,
+            0.052416
+          ],
+          "Send": [
+            24,
+            24,
+            65434080,
+            0.119194
+          ]
+        },
+        "pressure": {
+          "Allgather": [
+            28960,
+            0,
+            0,
+            0.447874
+          ],
+          "Allreduce": [
+            21636,
+            0,
+            0,
+            0.135152
+          ],
+          "Barrier": [
+            20,
+            0,
+            0,
+            2e-05
+          ],
+          "Win_sync": [
+            40,
+            0,
+            0,
+            0.0
+          ],
+          "shared_all": [
+            9190380,
+            0,
+            0,
+            1.899524
+          ]
+        }
+      },
+      "steps": 610,
+      "files": 29,
+      "stage_iterations": 5409,
+      "step_history_matches_same_mode": true,
+      "max_abs_vs_uninstrumented_same_mode": 0.0,
+      "max_abs_vs_original_cpp": 2.3092638912203256e-14,
+      "worst_file_vs_original_cpp": "favg/afl.q",
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 31.839328000000002,
+          "other_busy_on_cpu_s_estimate": 0.02067199999999758,
+          "runqueue_wait_s": 0.044203167,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 31.854711,
+          "other_busy_on_cpu_s_estimate": 0.005288999999997657,
+          "runqueue_wait_s": 0.006583557,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 31.931096,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.006670523,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 31.933718,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.005986723,
+          "steal_s": 0.0
+        }
+      ]
+    },
+    {
+      "case": "profile-fortran2",
+      "mode": "fortran2",
+      "wall_s": 50.08605044288561,
+      "stages": {
+        "adi": {
+          "mpi_send_messages": 58560,
+          "mpi_send_bytes": 1918894080,
+          "mpi_seconds_per_rank": 0.835631,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "boundary": {
+          "mpi_send_messages": 69572,
+          "mpi_send_bytes": 1171740672,
+          "mpi_seconds_per_rank": 0.390481,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "other": {
+          "mpi_send_messages": 24,
+          "mpi_send_bytes": 65434080,
+          "mpi_seconds_per_rank": 0.386236,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 6103.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "pressure": {
+          "mpi_send_messages": 12734496,
+          "mpi_send_bytes": 24339308544,
+          "mpi_seconds_per_rank": 8.83731,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 727419.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        }
+      },
+      "operations": {
+        "adi": {
+          "Sendrecv": [
+            58560,
+            58560,
+            1918894080,
+            0.835631
+          ]
+        },
+        "boundary": {
+          "Sendrecv": [
+            80552,
+            69572,
+            1171740672,
+            0.390481
+          ]
+        },
+        "other": {
+          "Allreduce": [
+            24412,
+            0,
+            0,
+            0.280166
+          ],
+          "Barrier": [
+            12,
+            0,
+            0,
+            0.012756
+          ],
+          "Bcast": [
+            244,
+            0,
+            0,
+            0.010496
+          ],
+          "Recv": [
+            24,
+            0,
+            0,
+            0.002086
+          ],
+          "Reduce": [
+            9760,
+            0,
+            0,
+            0.025198
+          ],
+          "Send": [
+            24,
+            24,
+            65434080,
+            0.055534
+          ]
+        },
+        "pressure": {
+          "Allreduce": [
+            2909676,
+            0,
+            0,
+            1.89481
+          ],
+          "Irecv": [
+            38203488,
+            0,
+            0,
+            0.525737
+          ],
+          "Isend": [
+            38203488,
+            12734496,
+            24339308544,
+            0.488129
+          ],
+          "Waitall": [
+            19101744,
+            0,
+            0,
+            5.928634
+          ]
+        }
+      },
+      "steps": 610,
+      "files": 29,
+      "stage_iterations": 5409,
+      "step_history_matches_same_mode": true,
+      "max_abs_vs_uninstrumented_same_mode": 0.0,
+      "max_abs_vs_original_cpp": 8.526512829121202e-14,
+      "worst_file_vs_original_cpp": "favg/afl.q",
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 49.857175,
+          "other_busy_on_cpu_s_estimate": 0.0028250000000014097,
+          "runqueue_wait_s": 0.015452042000000001,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 49.867833000000005,
+          "other_busy_on_cpu_s_estimate": 0.0021669999999929246,
+          "runqueue_wait_s": 0.004799951,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 49.867725,
+          "other_busy_on_cpu_s_estimate": 0.0022749999999973625,
+          "runqueue_wait_s": 0.007503603,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 49.865057,
+          "other_busy_on_cpu_s_estimate": 0.004942999999997255,
+          "runqueue_wait_s": 0.005883585,
+          "steal_s": 0.0
+        }
+      ]
+    },
+    {
+      "case": "profile-fortran5",
+      "mode": "fortran5",
+      "wall_s": 20.215958821820095,
+      "stages": {
+        "adi": {
+          "mpi_send_messages": 58560,
+          "mpi_send_bytes": 1918894080,
+          "mpi_seconds_per_rank": 0.839342,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "boundary": {
+          "mpi_send_messages": 69572,
+          "mpi_send_bytes": 1171740672,
+          "mpi_seconds_per_rank": 0.395796,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "other": {
+          "mpi_send_messages": 24,
+          "mpi_send_bytes": 65434080,
+          "mpi_seconds_per_rank": 0.425175,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 6103.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "pressure": {
+          "mpi_send_messages": 44300,
+          "mpi_send_bytes": 5008097280,
+          "mpi_seconds_per_rank": 0.766251,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 8475.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        }
+      },
+      "operations": {
+        "adi": {
+          "Sendrecv": [
+            58560,
+            58560,
+            1918894080,
+            0.839342
+          ]
+        },
+        "boundary": {
+          "Sendrecv": [
+            80552,
+            69572,
+            1171740672,
+            0.395796
+          ]
+        },
+        "other": {
+          "Allreduce": [
+            24412,
+            0,
+            0,
+            0.314841
+          ],
+          "Barrier": [
+            12,
+            0,
+            0,
+            0.014408
+          ],
+          "Bcast": [
+            244,
+            0,
+            0,
+            0.012825
+          ],
+          "Recv": [
+            24,
+            0,
+            0,
+            0.002427
+          ],
+          "Reduce": [
+            9760,
+            0,
+            0,
+            0.026605
+          ],
+          "Send": [
+            24,
+            24,
+            65434080,
+            0.054069
+          ]
+        },
+        "pressure": {
+          "Allreduce": [
+            33900,
+            0,
+            0,
+            0.326235
+          ],
+          "Irecv": [
+            17720,
+            0,
+            0,
+            0.001808
+          ],
+          "Isend": [
+            17720,
+            17720,
+            290324480,
+            0.002868
+          ],
+          "Sendrecv": [
+            26580,
+            26580,
+            4717772800,
+            0.337797
+          ],
+          "Waitall": [
+            8860,
+            0,
+            0,
+            0.097543
+          ]
+        }
+      },
+      "steps": 610,
+      "files": 29,
+      "stage_iterations": 2215,
+      "step_history_matches_same_mode": true,
+      "max_abs_vs_uninstrumented_same_mode": 0.0,
+      "max_abs_vs_original_cpp": 0.0033039999999999736,
+      "worst_file_vs_original_cpp": "rey.csv",
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 20.000294,
+          "other_busy_on_cpu_s_estimate": 0.009706000000001325,
+          "runqueue_wait_s": 0.0048734780000000005,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 19.968778,
+          "other_busy_on_cpu_s_estimate": 0.021221999999998076,
+          "runqueue_wait_s": 0.035219922,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 20.000396000000002,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.004535241000000001,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 19.999994,
+          "other_busy_on_cpu_s_estimate": 5.999999999062311e-06,
+          "runqueue_wait_s": 0.005165228,
+          "steal_s": 0.0
+        }
+      ]
+    },
+    {
+      "case": "profile-fortran6",
+      "mode": "fortran6",
+      "wall_s": 19.569395176833495,
+      "stages": {
+        "adi": {
+          "mpi_send_messages": 58560,
+          "mpi_send_bytes": 1918894080,
+          "mpi_seconds_per_rank": 0.829053,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 8.682887
+        },
+        "boundary": {
+          "mpi_send_messages": 69572,
+          "mpi_send_bytes": 1171740672,
+          "mpi_seconds_per_rank": 0.39241,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 0.611122
+        },
+        "other": {
+          "mpi_send_messages": 24,
+          "mpi_send_bytes": 65434080,
+          "mpi_seconds_per_rank": 0.383213,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 6103.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "pressure": {
+          "mpi_send_messages": 29380,
+          "mpi_send_bytes": 3321397248,
+          "mpi_seconds_per_rank": 0.540503,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 8055.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 4.686899
+        }
+      },
+      "operations": {
+        "adi": {
+          "Sendrecv": [
+            58560,
+            58560,
+            1918894080,
+            0.829053
+          ],
+          "stage_elapsed": [
+            29280,
+            0,
+            0,
+            8.682887
+          ]
+        },
+        "boundary": {
+          "Sendrecv": [
+            80552,
+            69572,
+            1171740672,
+            0.39241
+          ],
+          "stage_elapsed": [
+            51256,
+            0,
+            0,
+            0.611122
+          ]
+        },
+        "other": {
+          "Allreduce": [
+            24412,
+            0,
+            0,
+            0.270424
+          ],
+          "Barrier": [
+            12,
+            0,
+            0,
+            0.01474
+          ],
+          "Bcast": [
+            244,
+            0,
+            0,
+            0.010603
+          ],
+          "Recv": [
+            24,
+            0,
+            0,
+            0.002255
+          ],
+          "Reduce": [
+            9760,
+            0,
+            0,
+            0.027346
+          ],
+          "Send": [
+            24,
+            24,
+            65434080,
+            0.057845
+          ]
+        },
+        "pressure": {
+          "Allreduce": [
+            32220,
+            0,
+            0,
+            0.266207
+          ],
+          "Irecv": [
+            11752,
+            0,
+            0,
+            0.001289
+          ],
+          "Isend": [
+            11752,
+            11752,
+            192544768,
+            0.002029
+          ],
+          "Sendrecv": [
+            17628,
+            17628,
+            3128852480,
+            0.208068
+          ],
+          "Waitall": [
+            5876,
+            0,
+            0,
+            0.06291
+          ],
+          "stage_elapsed": [
+            7320,
+            0,
+            0,
+            4.686899
+          ]
+        }
+      },
+      "steps": 610,
+      "files": 29,
+      "stage_iterations": 1469,
+      "step_history_matches_same_mode": true,
+      "max_abs_vs_uninstrumented_same_mode": 0.0,
+      "max_abs_vs_original_cpp": 0.0033039999999999736,
+      "worst_file_vs_original_cpp": "rey.csv",
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 19.343019,
+          "other_busy_on_cpu_s_estimate": 0.006980999999999682,
+          "runqueue_wait_s": 0.015068368,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 19.351571,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.004397448,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 19.34877,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.004346906,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 19.349549999999997,
+          "other_busy_on_cpu_s_estimate": 0.0004500000000042803,
+          "runqueue_wait_s": 0.004608699,
+          "steal_s": 0.0
+        }
+      ]
+    },
+    {
+      "case": "repeat-cpp2",
+      "mode": "cpp2",
+      "wall_s": 34.215094131883234,
+      "stages": {
+        "adi": {
+          "mpi_send_messages": 0,
+          "mpi_send_bytes": 0,
+          "mpi_seconds_per_rank": 4e-06,
+          "shared_sync_calls_per_rank": 14640.0,
+          "shared_sync_seconds_per_rank": 0.665326,
+          "shared_adi_publications": 58560,
+          "shared_adi_published_bytes": 1918894080,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 11.431033
+        },
+        "boundary": {
+          "mpi_send_messages": 98868,
+          "mpi_send_bytes": 1171740672,
+          "mpi_seconds_per_rank": 0.49267,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 0.766247
+        },
+        "other": {
+          "mpi_send_messages": 24,
+          "mpi_send_bytes": 65434080,
+          "mpi_seconds_per_rank": 0.603413,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 6102.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "pressure": {
+          "mpi_send_messages": 0,
+          "mpi_send_bytes": 0,
+          "mpi_seconds_per_rank": 0.607903,
+          "shared_sync_calls_per_rank": 2297595.0,
+          "shared_sync_seconds_per_rank": 2.383906,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 5409.0,
+          "allgather_calls_per_rank": 7240.0,
+          "stage_seconds_per_rank": 15.687826
+        }
+      },
+      "operations": {
+        "adi": {
+          "Barrier": [
+            8,
+            0,
+            0,
+            4e-06
+          ],
+          "Win_sync": [
+            16,
+            0,
+            0,
+            0.0
+          ],
+          "adi_face": [
+            58560,
+            0,
+            1918894080,
+            0.0
+          ],
+          "shared_peer": [
+            58560,
+            0,
+            0,
+            0.665326
+          ],
+          "stage_elapsed": [
+            29280,
+            0,
+            0,
+            11.431033
+          ]
+        },
+        "boundary": {
+          "Irecv": [
+            87888,
+            0,
+            0,
+            0.015711
+          ],
+          "Isend": [
+            87888,
+            87888,
+            989970432,
+            0.012545
+          ],
+          "Sendrecv": [
+            21960,
+            10980,
+            181770240,
+            0.208462
+          ],
+          "Waitall": [
+            87888,
+            0,
+            0,
+            0.255952
+          ],
+          "stage_elapsed": [
+            51256,
+            0,
+            0,
+            0.766247
+          ]
+        },
+        "other": {
+          "Allreduce": [
+            24408,
+            0,
+            0,
+            0.40109
+          ],
+          "Barrier": [
+            28,
+            0,
+            0,
+            0.021548
+          ],
+          "Bcast": [
+            244,
+            0,
+            0,
+            0.018569
+          ],
+          "Recv": [
+            24,
+            0,
+            0,
+            0.002168
+          ],
+          "Reduce": [
+            9760,
+            0,
+            0,
+            0.048488
+          ],
+          "Send": [
+            24,
+            24,
+            65434080,
+            0.11155
+          ]
+        },
+        "pressure": {
+          "Allgather": [
+            28960,
+            0,
+            0,
+            0.46207
+          ],
+          "Allreduce": [
+            21636,
+            0,
+            0,
+            0.145825
+          ],
+          "Barrier": [
+            12,
+            0,
+            0,
+            8e-06
+          ],
+          "Win_sync": [
+            24,
+            0,
+            0,
+            0.0
+          ],
+          "shared_all": [
+            9190380,
+            0,
+            0,
+            2.383906
+          ],
+          "stage_elapsed": [
+            7320,
+            0,
+            0,
+            15.687826
+          ]
+        }
+      },
+      "steps": 610,
+      "files": 29,
+      "stage_iterations": 5409,
+      "step_history_matches_same_mode": true,
+      "max_abs_vs_uninstrumented_same_mode": 0.0,
+      "max_abs_vs_original_cpp": 2.3092638912203256e-14,
+      "worst_file_vs_original_cpp": "favg/afl.q",
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 33.98529,
+          "other_busy_on_cpu_s_estimate": 0.0047100000000028786,
+          "runqueue_wait_s": 0.017813761,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 33.991303,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.012518320000000001,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 33.995368,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.006507346000000001,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 33.970053,
+          "other_busy_on_cpu_s_estimate": 0.029946999999999946,
+          "runqueue_wait_s": 0.027265253000000003,
+          "steal_s": 0.0
+        }
+      ]
+    },
+    {
+      "case": "repeat-fortran2",
+      "mode": "fortran2",
+      "wall_s": 49.86781220207922,
+      "stages": {
+        "adi": {
+          "mpi_send_messages": 58560,
+          "mpi_send_bytes": 1918894080,
+          "mpi_seconds_per_rank": 0.820793,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 8.758896
+        },
+        "boundary": {
+          "mpi_send_messages": 69572,
+          "mpi_send_bytes": 1171740672,
+          "mpi_seconds_per_rank": 0.388511,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 0.635197
+        },
+        "other": {
+          "mpi_send_messages": 24,
+          "mpi_send_bytes": 65434080,
+          "mpi_seconds_per_rank": 0.393636,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 6103.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "pressure": {
+          "mpi_send_messages": 12734496,
+          "mpi_send_bytes": 24339308544,
+          "mpi_seconds_per_rank": 8.801902,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 727419.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 34.642776
+        }
+      },
+      "operations": {
+        "adi": {
+          "Sendrecv": [
+            58560,
+            58560,
+            1918894080,
+            0.820793
+          ],
+          "stage_elapsed": [
+            29280,
+            0,
+            0,
+            8.758896
+          ]
+        },
+        "boundary": {
+          "Sendrecv": [
+            80552,
+            69572,
+            1171740672,
+            0.388511
+          ],
+          "stage_elapsed": [
+            51256,
+            0,
+            0,
+            0.635197
+          ]
+        },
+        "other": {
+          "Allreduce": [
+            24412,
+            0,
+            0,
+            0.288807
+          ],
+          "Barrier": [
+            12,
+            0,
+            0,
+            0.01209
+          ],
+          "Bcast": [
+            244,
+            0,
+            0,
+            0.009828
+          ],
+          "Recv": [
+            24,
+            0,
+            0,
+            0.002168
+          ],
+          "Reduce": [
+            9760,
+            0,
+            0,
+            0.024683
+          ],
+          "Send": [
+            24,
+            24,
+            65434080,
+            0.05606
+          ]
+        },
+        "pressure": {
+          "Allreduce": [
+            2909676,
+            0,
+            0,
+            1.871727
+          ],
+          "Irecv": [
+            38203488,
+            0,
+            0,
+            0.540562
+          ],
+          "Isend": [
+            38203488,
+            12734496,
+            24339308544,
+            0.484627
+          ],
+          "Waitall": [
+            19101744,
+            0,
+            0,
+            5.904986
+          ],
+          "stage_elapsed": [
+            7320,
+            0,
+            0,
+            34.642776
+          ]
+        }
+      },
+      "steps": 610,
+      "files": 29,
+      "stage_iterations": 5409,
+      "step_history_matches_same_mode": true,
+      "max_abs_vs_uninstrumented_same_mode": 0.0,
+      "max_abs_vs_original_cpp": 8.526512829121202e-14,
+      "worst_file_vs_original_cpp": "favg/afl.q",
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 49.643733,
+          "other_busy_on_cpu_s_estimate": 0.006267000000001133,
+          "runqueue_wait_s": 0.009844937,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 49.645595,
+          "other_busy_on_cpu_s_estimate": 0.014404999999996448,
+          "runqueue_wait_s": 0.006942341,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 49.641566999999995,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.007139048,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 49.638158,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.011710847,
+          "steal_s": 0.0
+        }
+      ]
+    },
+    {
+      "case": "repeat-fortran5",
+      "mode": "fortran5",
+      "wall_s": 20.50481140706688,
+      "stages": {
+        "adi": {
+          "mpi_send_messages": 58560,
+          "mpi_send_bytes": 1918894080,
+          "mpi_seconds_per_rank": 0.866953,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 8.986376
+        },
+        "boundary": {
+          "mpi_send_messages": 69572,
+          "mpi_send_bytes": 1171740672,
+          "mpi_seconds_per_rank": 0.411764,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 0.640005
+        },
+        "other": {
+          "mpi_send_messages": 24,
+          "mpi_send_bytes": 65434080,
+          "mpi_seconds_per_rank": 0.426809,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 6103.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "pressure": {
+          "mpi_send_messages": 44300,
+          "mpi_send_bytes": 5008097280,
+          "mpi_seconds_per_rank": 0.722916,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 8475.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 5.09702
+        }
+      },
+      "operations": {
+        "adi": {
+          "Sendrecv": [
+            58560,
+            58560,
+            1918894080,
+            0.866953
+          ],
+          "stage_elapsed": [
+            29280,
+            0,
+            0,
+            8.986376
+          ]
+        },
+        "boundary": {
+          "Sendrecv": [
+            80552,
+            69572,
+            1171740672,
+            0.411764
+          ],
+          "stage_elapsed": [
+            51256,
+            0,
+            0,
+            0.640005
+          ]
+        },
+        "other": {
+          "Allreduce": [
+            24412,
+            0,
+            0,
+            0.308025
+          ],
+          "Barrier": [
+            12,
+            0,
+            0,
+            0.012616
+          ],
+          "Bcast": [
+            244,
+            0,
+            0,
+            0.010124
+          ],
+          "Recv": [
+            24,
+            0,
+            0,
+            0.002074
+          ],
+          "Reduce": [
+            9760,
+            0,
+            0,
+            0.02682
+          ],
+          "Send": [
+            24,
+            24,
+            65434080,
+            0.06715
+          ]
+        },
+        "pressure": {
+          "Allreduce": [
+            33900,
+            0,
+            0,
+            0.316112
+          ],
+          "Irecv": [
+            17720,
+            0,
+            0,
+            0.001877
+          ],
+          "Isend": [
+            17720,
+            17720,
+            290324480,
+            0.002939
+          ],
+          "Sendrecv": [
+            26580,
+            26580,
+            4717772800,
+            0.312524
+          ],
+          "Waitall": [
+            8860,
+            0,
+            0,
+            0.089464
+          ],
+          "stage_elapsed": [
+            7320,
+            0,
+            0,
+            5.09702
+          ]
+        }
+      },
+      "steps": 610,
+      "files": 29,
+      "stage_iterations": 2215,
+      "step_history_matches_same_mode": true,
+      "max_abs_vs_uninstrumented_same_mode": 0.0,
+      "max_abs_vs_original_cpp": 0.0033039999999999736,
+      "worst_file_vs_original_cpp": "rey.csv",
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 20.290291,
+          "other_busy_on_cpu_s_estimate": 0.019708999999998866,
+          "runqueue_wait_s": 0.00497237,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 20.276554,
+          "other_busy_on_cpu_s_estimate": 0.013445999999998293,
+          "runqueue_wait_s": 0.020651701,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 20.290793,
+          "other_busy_on_cpu_s_estimate": 0.009206999999999965,
+          "runqueue_wait_s": 0.003898012,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 20.28698,
+          "other_busy_on_cpu_s_estimate": 0.0030199999999993565,
+          "runqueue_wait_s": 0.003904518,
+          "steal_s": 0.0
+        }
+      ]
+    },
+    {
+      "case": "repeat-fortran6",
+      "mode": "fortran6",
+      "wall_s": 19.639172483002767,
+      "stages": {
+        "adi": {
+          "mpi_send_messages": 58560,
+          "mpi_send_bytes": 1918894080,
+          "mpi_seconds_per_rank": 0.824877,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 8.693235
+        },
+        "boundary": {
+          "mpi_send_messages": 69572,
+          "mpi_send_bytes": 1171740672,
+          "mpi_seconds_per_rank": 0.394574,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 0.616047
+        },
+        "other": {
+          "mpi_send_messages": 24,
+          "mpi_send_bytes": 65434080,
+          "mpi_seconds_per_rank": 0.406782,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 6103.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "pressure": {
+          "mpi_send_messages": 29380,
+          "mpi_send_bytes": 3321397248,
+          "mpi_seconds_per_rank": 0.527196,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 8055.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 4.688292
+        }
+      },
+      "operations": {
+        "adi": {
+          "Sendrecv": [
+            58560,
+            58560,
+            1918894080,
+            0.824877
+          ],
+          "stage_elapsed": [
+            29280,
+            0,
+            0,
+            8.693235
+          ]
+        },
+        "boundary": {
+          "Sendrecv": [
+            80552,
+            69572,
+            1171740672,
+            0.394574
+          ],
+          "stage_elapsed": [
+            51256,
+            0,
+            0,
+            0.616047
+          ]
+        },
+        "other": {
+          "Allreduce": [
+            24412,
+            0,
+            0,
+            0.279813
+          ],
+          "Barrier": [
+            12,
+            0,
+            0,
+            0.013447
+          ],
+          "Bcast": [
+            244,
+            0,
+            0,
+            0.009669
+          ],
+          "Recv": [
+            24,
+            0,
+            0,
+            0.002065
+          ],
+          "Reduce": [
+            9760,
+            0,
+            0,
+            0.02444
+          ],
+          "Send": [
+            24,
+            24,
+            65434080,
+            0.077348
+          ]
+        },
+        "pressure": {
+          "Allreduce": [
+            32220,
+            0,
+            0,
+            0.263712
+          ],
+          "Irecv": [
+            11752,
+            0,
+            0,
+            0.001302
+          ],
+          "Isend": [
+            11752,
+            11752,
+            192544768,
+            0.002022
+          ],
+          "Sendrecv": [
+            17628,
+            17628,
+            3128852480,
+            0.197026
+          ],
+          "Waitall": [
+            5876,
+            0,
+            0,
+            0.063134
+          ],
+          "stage_elapsed": [
+            7320,
+            0,
+            0,
+            4.688292
+          ]
+        }
+      },
+      "steps": 610,
+      "files": 29,
+      "stage_iterations": 1469,
+      "step_history_matches_same_mode": true,
+      "max_abs_vs_uninstrumented_same_mode": 0.0,
+      "max_abs_vs_original_cpp": 0.0033039999999999736,
+      "worst_file_vs_original_cpp": "rey.csv",
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 19.397485,
+          "other_busy_on_cpu_s_estimate": 0.0025149999999989348,
+          "runqueue_wait_s": 0.011646541000000002,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 19.417241,
+          "other_busy_on_cpu_s_estimate": 0.002759000000001066,
+          "runqueue_wait_s": 0.006555876,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 19.41751,
+          "other_busy_on_cpu_s_estimate": 0.0024900000000016576,
+          "runqueue_wait_s": 0.004446235000000001,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 19.417035,
+          "other_busy_on_cpu_s_estimate": 0.002965000000003215,
+          "runqueue_wait_s": 0.0043124700000000005,
+          "steal_s": 0.0
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cpp2": {
+      "adi": {
+        "mpi_send_messages": 0,
+        "mpi_send_bytes": 0,
+        "mpi_seconds_per_rank": 7e-06,
+        "shared_sync_calls_per_rank": 14640.0,
+        "shared_sync_seconds_per_rank": 0.687331,
+        "shared_adi_publications": 58560,
+        "shared_adi_published_bytes": 1918894080,
+        "allreduce_calls_per_rank": 0.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": 11.431033,
+        "whole_phase_samples": 1
+      },
+      "boundary": {
+        "mpi_send_messages": 98868,
+        "mpi_send_bytes": 1171740672,
+        "mpi_seconds_per_rank": 0.487662,
+        "shared_sync_calls_per_rank": 0.0,
+        "shared_sync_seconds_per_rank": 0.0,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 0.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": 0.766247,
+        "whole_phase_samples": 1
+      },
+      "other": {
+        "mpi_send_messages": 24,
+        "mpi_send_bytes": 65434080,
+        "mpi_seconds_per_rank": 0.63549,
+        "shared_sync_calls_per_rank": 0.0,
+        "shared_sync_seconds_per_rank": 0.0,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 6102.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": null,
+        "whole_phase_samples": 0
+      },
+      "pressure": {
+        "mpi_send_messages": 0,
+        "mpi_send_bytes": 0,
+        "mpi_seconds_per_rank": 0.595474,
+        "shared_sync_calls_per_rank": 2297595.0,
+        "shared_sync_seconds_per_rank": 2.141715,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 5409.0,
+        "allgather_calls_per_rank": 7240.0,
+        "stage_seconds_per_rank": 15.687826,
+        "whole_phase_samples": 1
+      }
+    },
+    "fortran2": {
+      "adi": {
+        "mpi_send_messages": 58560,
+        "mpi_send_bytes": 1918894080,
+        "mpi_seconds_per_rank": 0.828212,
+        "shared_sync_calls_per_rank": 0.0,
+        "shared_sync_seconds_per_rank": 0.0,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 0.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": 8.758896,
+        "whole_phase_samples": 1
+      },
+      "boundary": {
+        "mpi_send_messages": 69572,
+        "mpi_send_bytes": 1171740672,
+        "mpi_seconds_per_rank": 0.389496,
+        "shared_sync_calls_per_rank": 0.0,
+        "shared_sync_seconds_per_rank": 0.0,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 0.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": 0.635197,
+        "whole_phase_samples": 1
+      },
+      "other": {
+        "mpi_send_messages": 24,
+        "mpi_send_bytes": 65434080,
+        "mpi_seconds_per_rank": 0.389936,
+        "shared_sync_calls_per_rank": 0.0,
+        "shared_sync_seconds_per_rank": 0.0,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 6103.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": null,
+        "whole_phase_samples": 0
+      },
+      "pressure": {
+        "mpi_send_messages": 12734496,
+        "mpi_send_bytes": 24339308544,
+        "mpi_seconds_per_rank": 8.819606,
+        "shared_sync_calls_per_rank": 0.0,
+        "shared_sync_seconds_per_rank": 0.0,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 727419.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": 34.642776,
+        "whole_phase_samples": 1
+      }
+    },
+    "fortran5": {
+      "adi": {
+        "mpi_send_messages": 58560,
+        "mpi_send_bytes": 1918894080,
+        "mpi_seconds_per_rank": 0.853147,
+        "shared_sync_calls_per_rank": 0.0,
+        "shared_sync_seconds_per_rank": 0.0,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 0.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": 8.986376,
+        "whole_phase_samples": 1
+      },
+      "boundary": {
+        "mpi_send_messages": 69572,
+        "mpi_send_bytes": 1171740672,
+        "mpi_seconds_per_rank": 0.40378,
+        "shared_sync_calls_per_rank": 0.0,
+        "shared_sync_seconds_per_rank": 0.0,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 0.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": 0.640005,
+        "whole_phase_samples": 1
+      },
+      "other": {
+        "mpi_send_messages": 24,
+        "mpi_send_bytes": 65434080,
+        "mpi_seconds_per_rank": 0.425992,
+        "shared_sync_calls_per_rank": 0.0,
+        "shared_sync_seconds_per_rank": 0.0,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 6103.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": null,
+        "whole_phase_samples": 0
+      },
+      "pressure": {
+        "mpi_send_messages": 44300,
+        "mpi_send_bytes": 5008097280,
+        "mpi_seconds_per_rank": 0.744584,
+        "shared_sync_calls_per_rank": 0.0,
+        "shared_sync_seconds_per_rank": 0.0,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 8475.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": 5.09702,
+        "whole_phase_samples": 1
+      }
+    },
+    "fortran6": {
+      "adi": {
+        "mpi_send_messages": 58560,
+        "mpi_send_bytes": 1918894080,
+        "mpi_seconds_per_rank": 0.826965,
+        "shared_sync_calls_per_rank": 0.0,
+        "shared_sync_seconds_per_rank": 0.0,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 0.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": 8.688061,
+        "whole_phase_samples": 2
+      },
+      "boundary": {
+        "mpi_send_messages": 69572,
+        "mpi_send_bytes": 1171740672,
+        "mpi_seconds_per_rank": 0.393492,
+        "shared_sync_calls_per_rank": 0.0,
+        "shared_sync_seconds_per_rank": 0.0,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 0.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": 0.6135845,
+        "whole_phase_samples": 2
+      },
+      "other": {
+        "mpi_send_messages": 24,
+        "mpi_send_bytes": 65434080,
+        "mpi_seconds_per_rank": 0.394998,
+        "shared_sync_calls_per_rank": 0.0,
+        "shared_sync_seconds_per_rank": 0.0,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 6103.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": null,
+        "whole_phase_samples": 0
+      },
+      "pressure": {
+        "mpi_send_messages": 29380,
+        "mpi_send_bytes": 3321397248,
+        "mpi_seconds_per_rank": 0.533849,
+        "shared_sync_calls_per_rank": 0.0,
+        "shared_sync_seconds_per_rank": 0.0,
+        "shared_adi_publications": 0,
+        "shared_adi_published_bytes": 0,
+        "allreduce_calls_per_rank": 8055.0,
+        "allgather_calls_per_rank": 0.0,
+        "stage_seconds_per_rank": 4.6875955000000005,
+        "whole_phase_samples": 2
+      }
+    }
+  },
+  "supplemental_profiles": [
+    {
+      "case": "detail-cpp-coarse",
+      "mode": "cpp2-coarse-detail",
+      "wall_s": 42.06345216394402,
+      "stages": {
+        "adi": {
+          "mpi_send_messages": 0,
+          "mpi_send_bytes": 0,
+          "mpi_seconds_per_rank": 5e-06,
+          "shared_sync_calls_per_rank": 14640.0,
+          "shared_sync_seconds_per_rank": 0.838167,
+          "shared_adi_publications": 58560,
+          "shared_adi_published_bytes": 1918894080,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 14.231539
+        },
+        "boundary": {
+          "mpi_send_messages": 98868,
+          "mpi_send_bytes": 1171740672,
+          "mpi_seconds_per_rank": 0.626865,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 0.938768
+        },
+        "other": {
+          "mpi_send_messages": 24,
+          "mpi_send_bytes": 65434080,
+          "mpi_seconds_per_rank": 0.774154,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 6102.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "pressure": {
+          "mpi_send_messages": 0,
+          "mpi_send_bytes": 0,
+          "mpi_seconds_per_rank": 0.734386,
+          "shared_sync_calls_per_rank": 147873.0,
+          "shared_sync_seconds_per_rank": 1.205319,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 5409.0,
+          "allgather_calls_per_rank": 7240.0,
+          "stage_seconds_per_rank": 14.718591
+        },
+        "pressure_coarse_solve": {
+          "mpi_send_messages": 0,
+          "mpi_send_bytes": 0,
+          "mpi_seconds_per_rank": 0,
+          "shared_sync_calls_per_rank": 2149722.0,
+          "shared_sync_seconds_per_rank": 1.865898,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 5.268593
+        }
+      },
+      "operations": {
+        "adi": {
+          "Barrier": [
+            8,
+            0,
+            0,
+            5e-06
+          ],
+          "Win_sync": [
+            16,
+            0,
+            0,
+            0.0
+          ],
+          "adi_face": [
+            58560,
+            0,
+            1918894080,
+            0.0
+          ],
+          "shared_peer": [
+            58560,
+            0,
+            0,
+            0.838167
+          ],
+          "stage_elapsed": [
+            29280,
+            0,
+            0,
+            14.231539
+          ]
+        },
+        "boundary": {
+          "Irecv": [
+            87888,
+            0,
+            0,
+            0.020375
+          ],
+          "Isend": [
+            87888,
+            87888,
+            989970432,
+            0.015494
+          ],
+          "Sendrecv": [
+            21960,
+            10980,
+            181770240,
+            0.263863
+          ],
+          "Waitall": [
+            87888,
+            0,
+            0,
+            0.327133
+          ],
+          "stage_elapsed": [
+            51256,
+            0,
+            0,
+            0.938768
+          ]
+        },
+        "other": {
+          "Allreduce": [
+            24408,
+            0,
+            0,
+            0.542127
+          ],
+          "Barrier": [
+            28,
+            0,
+            0,
+            0.028421
+          ],
+          "Bcast": [
+            244,
+            0,
+            0,
+            0.023294
+          ],
+          "Recv": [
+            24,
+            0,
+            0,
+            0.002549
+          ],
+          "Reduce": [
+            9760,
+            0,
+            0,
+            0.064792
+          ],
+          "Send": [
+            24,
+            24,
+            65434080,
+            0.112971
+          ]
+        },
+        "pressure": {
+          "Allgather": [
+            28960,
+            0,
+            0,
+            0.545378
+          ],
+          "Allreduce": [
+            21636,
+            0,
+            0,
+            0.188998
+          ],
+          "Barrier": [
+            12,
+            0,
+            0,
+            1e-05
+          ],
+          "Win_sync": [
+            24,
+            0,
+            0,
+            0.0
+          ],
+          "shared_all": [
+            591492,
+            0,
+            0,
+            1.205319
+          ],
+          "stage_elapsed": [
+            28956,
+            0,
+            0,
+            14.718591
+          ]
+        },
+        "pressure_coarse_solve": {
+          "shared_all": [
+            8598888,
+            0,
+            0,
+            1.865898
+          ],
+          "stage_elapsed": [
+            21636,
+            0,
+            0,
+            5.268593
+          ]
+        }
+      },
+      "steps": 610,
+      "files": 29,
+      "stage_iterations": 5409,
+      "step_history_matches_same_mode": true,
+      "max_abs_vs_uninstrumented_same_mode": 0.0,
+      "max_abs_vs_original_cpp": 2.3092638912203256e-14,
+      "worst_file_vs_original_cpp": "favg/afl.q",
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 41.740789,
+          "other_busy_on_cpu_s_estimate": 0.08921099999999882,
+          "runqueue_wait_s": 0.101316076,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 41.827631,
+          "other_busy_on_cpu_s_estimate": 0.012369000000006736,
+          "runqueue_wait_s": 0.01562715,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 41.833624,
+          "other_busy_on_cpu_s_estimate": 0.016376000000001056,
+          "runqueue_wait_s": 0.009335099000000001,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 41.82534,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.013667190000000001,
+          "steal_s": 0.0
+        }
+      ]
+    },
+    {
+      "case": "detail-cpp-messages",
+      "mode": "cpp2-messages",
+      "wall_s": 46.44125221297145,
+      "stages": {
+        "adi": {
+          "mpi_send_messages": 58560,
+          "mpi_send_bytes": 1918894080,
+          "mpi_seconds_per_rank": 0.879397,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 11.572422
+        },
+        "boundary": {
+          "mpi_send_messages": 98868,
+          "mpi_send_bytes": 1171740672,
+          "mpi_seconds_per_rank": 0.430461,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 0.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": 0.722214
+        },
+        "other": {
+          "mpi_send_messages": 24,
+          "mpi_send_bytes": 65434080,
+          "mpi_seconds_per_rank": 0.533208,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 6102.0,
+          "allgather_calls_per_rank": 0.0,
+          "stage_seconds_per_rank": null
+        },
+        "pressure": {
+          "mpi_send_messages": 303552,
+          "mpi_send_bytes": 31721378304,
+          "mpi_seconds_per_rank": 4.071281,
+          "shared_sync_calls_per_rank": 0.0,
+          "shared_sync_seconds_per_rank": 0,
+          "shared_adi_publications": 0,
+          "shared_adi_published_bytes": 0,
+          "allreduce_calls_per_rank": 5409.0,
+          "allgather_calls_per_rank": 7239.0,
+          "stage_seconds_per_rank": 27.803929
+        }
+      },
+      "operations": {
+        "adi": {
+          "Sendrecv": [
+            58560,
+            58560,
+            1918894080,
+            0.879397
+          ],
+          "stage_elapsed": [
+            29280,
+            0,
+            0,
+            11.572422
+          ]
+        },
+        "boundary": {
+          "Irecv": [
+            87888,
+            0,
+            0,
+            0.013669
+          ],
+          "Isend": [
+            87888,
+            87888,
+            989970432,
+            0.010889
+          ],
+          "Sendrecv": [
+            21960,
+            10980,
+            181770240,
+            0.15115
+          ],
+          "Waitall": [
+            87888,
+            0,
+            0,
+            0.254753
+          ],
+          "stage_elapsed": [
+            51256,
+            0,
+            0,
+            0.722214
+          ]
+        },
+        "other": {
+          "Allreduce": [
+            24408,
+            0,
+            0,
+            0.359076
+          ],
+          "Barrier": [
+            8,
+            0,
+            0,
+            0.012232
+          ],
+          "Bcast": [
+            244,
+            0,
+            0,
+            0.024381
+          ],
+          "Recv": [
+            24,
+            0,
+            0,
+            0.001932
+          ],
+          "Reduce": [
+            9760,
+            0,
+            0,
+            0.041816
+          ],
+          "Send": [
+            24,
+            24,
+            65434080,
+            0.093771
+          ]
+        },
+        "pressure": {
+          "Allgather": [
+            28956,
+            0,
+            0,
+            0.514342
+          ],
+          "Allreduce": [
+            21636,
+            0,
+            0,
+            0.539677
+          ],
+          "Irecv": [
+            303552,
+            0,
+            0,
+            0.033193
+          ],
+          "Isend": [
+            303552,
+            303552,
+            31721378304,
+            0.040037
+          ],
+          "Waitall": [
+            101184,
+            0,
+            0,
+            2.944032
+          ],
+          "stage_elapsed": [
+            7320,
+            0,
+            0,
+            27.803929
+          ]
+        }
+      },
+      "steps": 610,
+      "files": 29,
+      "stage_iterations": 5409,
+      "step_history_matches_same_mode": true,
+      "max_abs_vs_uninstrumented_same_mode": 1.887379141862766e-14,
+      "max_abs_vs_original_cpp": 2.3092638912203256e-14,
+      "worst_file_vs_original_cpp": "favg/afl.q",
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 46.139927,
+          "other_busy_on_cpu_s_estimate": 0.010072999999998444,
+          "runqueue_wait_s": 0.033993334,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 46.14136,
+          "other_busy_on_cpu_s_estimate": 0.01863999999999777,
+          "runqueue_wait_s": 0.024341258,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 46.144305,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.006596544,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 46.138611,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.011526082,
+          "steal_s": 0.0
+        }
+      ]
+    }
+  ],
+  "uninstrumented_adi_only_ab": {
+    "pairs": [
+      {
+        "case": "pencil-1-shared",
+        "wall_s": 34.846865065163,
+        "steps": 610,
+        "files": 29,
+        "stage_iterations": 5409,
+        "step_history_matches_same_mode": true,
+        "max_abs_vs_uninstrumented_same_mode": 0.0,
+        "max_abs_vs_original_cpp": 2.3092638912203256e-14,
+        "worst_file_vs_original_cpp": "favg/afl.q",
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 34.602477,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.011684395,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 34.629931,
+            "other_busy_on_cpu_s_estimate": 6.900000000342743e-05,
+            "runqueue_wait_s": 0.007496998,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 34.631115,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.006271103,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 34.633723,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.005857790000000001,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      {
+        "case": "pencil-1-sendrecv",
+        "wall_s": 32.492653528926894,
+        "steps": 610,
+        "files": 29,
+        "stage_iterations": 5409,
+        "step_history_matches_same_mode": true,
+        "max_abs_vs_uninstrumented_same_mode": 0.0,
+        "max_abs_vs_original_cpp": 2.3092638912203256e-14,
+        "worst_file_vs_original_cpp": "favg/afl.q",
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 32.265556,
+            "other_busy_on_cpu_s_estimate": 0.004444000000006554,
+            "runqueue_wait_s": 0.010900363000000001,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 32.258537,
+            "other_busy_on_cpu_s_estimate": 0.011463000000006218,
+            "runqueue_wait_s": 0.016919725,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 32.271257,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.004984822000000001,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 32.266045,
+            "other_busy_on_cpu_s_estimate": 0.003955000000004816,
+            "runqueue_wait_s": 0.007641798000000001,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      {
+        "case": "pencil-2-sendrecv",
+        "wall_s": 33.33590569905937,
+        "steps": 610,
+        "files": 29,
+        "stage_iterations": 5409,
+        "step_history_matches_same_mode": true,
+        "max_abs_vs_uninstrumented_same_mode": 0.0,
+        "max_abs_vs_original_cpp": 2.3092638912203256e-14,
+        "worst_file_vs_original_cpp": "favg/afl.q",
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 33.08978,
+            "other_busy_on_cpu_s_estimate": 0.00022000000000588216,
+            "runqueue_wait_s": 0.0210382,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 33.097107,
+            "other_busy_on_cpu_s_estimate": 0.0028930000000002565,
+            "runqueue_wait_s": 0.012529758,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 33.102051,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.005244212000000001,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 33.098828000000005,
+            "other_busy_on_cpu_s_estimate": 0.0011719999999968422,
+            "runqueue_wait_s": 0.009641485,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      {
+        "case": "pencil-2-shared",
+        "wall_s": 32.24745515198447,
+        "steps": 610,
+        "files": 29,
+        "stage_iterations": 5409,
+        "step_history_matches_same_mode": true,
+        "max_abs_vs_uninstrumented_same_mode": 0.0,
+        "max_abs_vs_original_cpp": 2.3092638912203256e-14,
+        "worst_file_vs_original_cpp": "favg/afl.q",
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 32.019354,
+            "other_busy_on_cpu_s_estimate": 0.0006460000000032551,
+            "runqueue_wait_s": 0.013743647000000001,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 32.028284,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.005050841,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 32.030061,
+            "other_busy_on_cpu_s_estimate": 0.009938999999995701,
+            "runqueue_wait_s": 0.0069126660000000005,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 32.009662,
+            "other_busy_on_cpu_s_estimate": 0.02033800000000241,
+            "runqueue_wait_s": 0.022786459000000002,
+            "steal_s": 0.0
+          }
+        ]
+      }
+    ],
+    "shared_median_s": 33.547160108573735,
+    "sendrecv_median_s": 32.91427961399313,
+    "paired_sendrecv_over_shared": [
+      0.9324412244305542,
+      1.0337530680155986
+    ],
+    "paired_ratio_median": 0.9830971462230764,
+    "binary_sha256": "440b3a84746d3c0851ba079dcade9bfd401c8a05b6b16528e792b04de213b994",
+    "treatment": "For two-part ADI pencils only, skip memory.prepare(2 * blocks * lanes) in VariableSweep, selecting its existing MPI_Sendrecv with the same interface/interface coefficients. Pressure and all other code remain on their production path."
+  },
+  "standalone_reproduction": {
+    "script": "test/mpi-exchange/profile.py",
+    "run_directory": "test/runs/mpi-exchange-77si7sga",
+    "files_sha256": {
+      "profile.py": "99a8d67f342d0f32829f9c54a33defb47606fb89ae5efca073f6fbe27692cb1b",
+      "probe.c": "5bbb8019e094ba23113b6694811f5c25567d5239d43a62750ac9a42fbcacf6da",
+      "probe.hpp": "7910ffb5ace6a48aedc980f3fa9fb1ef38ddb0f67405e995688dd8f636290ddb"
+    },
+    "modes": {
+      "cpp2": {
+        "point_to_point_counts_and_bytes_match": true,
+        "operation_count_differences": [
+          {
+            "stage": "other",
+            "operation": "Barrier",
+            "initial_calls_all_ranks": 36,
+            "reproduction_calls_all_ranks": 28
+          },
+          {
+            "stage": "pressure",
+            "operation": "Barrier",
+            "initial_calls_all_ranks": 20,
+            "reproduction_calls_all_ranks": 12
+          },
+          {
+            "stage": "pressure",
+            "operation": "Win_sync",
+            "initial_calls_all_ranks": 40,
+            "reproduction_calls_all_ranks": 24
+          }
+        ],
+        "stages": {
+          "adi": {
+            "mpi_send_messages": 0,
+            "mpi_send_bytes": 0,
+            "mpi_seconds_per_rank": 4e-06,
+            "shared_sync_calls_per_rank": 14640.0,
+            "shared_sync_seconds_per_rank": 0.713583,
+            "shared_adi_publications": 58560,
+            "shared_adi_published_bytes": 1918894080,
+            "allreduce_calls_per_rank": 0.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": 10.867192
+          },
+          "boundary": {
+            "mpi_send_messages": 98868,
+            "mpi_send_bytes": 1171740672,
+            "mpi_seconds_per_rank": 0.485873,
+            "shared_sync_calls_per_rank": 0.0,
+            "shared_sync_seconds_per_rank": 0,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 0.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": 0.738954
+          },
+          "other": {
+            "mpi_send_messages": 24,
+            "mpi_send_bytes": 65434080,
+            "mpi_seconds_per_rank": 0.711082,
+            "shared_sync_calls_per_rank": 0.0,
+            "shared_sync_seconds_per_rank": 0,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 6102.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": null
+          },
+          "pressure": {
+            "mpi_send_messages": 0,
+            "mpi_send_bytes": 0,
+            "mpi_seconds_per_rank": 0.607859,
+            "shared_sync_calls_per_rank": 2297595.0,
+            "shared_sync_seconds_per_rank": 2.251082,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 5409.0,
+            "allgather_calls_per_rank": 7240.0,
+            "stage_seconds_per_rank": 14.630234
+          }
+        },
+        "steps": 610,
+        "files": 29,
+        "stage_iterations": 5409,
+        "step_history_matches_same_mode": true,
+        "max_abs_vs_uninstrumented_same_mode": 0.0,
+        "max_abs_vs_original_cpp": 2.3092638912203256e-14,
+        "worst_file_vs_original_cpp": "favg/afl.q",
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 32.173929,
+            "other_busy_on_cpu_s_estimate": 0.06607100000000088,
+            "runqueue_wait_s": 0.067972723,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 32.341622,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.0048914660000000006,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 32.338839,
+            "other_busy_on_cpu_s_estimate": 0.0011610000000032983,
+            "runqueue_wait_s": 0.005488663,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 32.310876,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.007264659000000001,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      "fortran2": {
+        "point_to_point_counts_and_bytes_match": true,
+        "operation_count_differences": [],
+        "stages": {
+          "adi": {
+            "mpi_send_messages": 58560,
+            "mpi_send_bytes": 1918894080,
+            "mpi_seconds_per_rank": 0.864562,
+            "shared_sync_calls_per_rank": 0.0,
+            "shared_sync_seconds_per_rank": 0,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 0.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": 8.948533
+          },
+          "boundary": {
+            "mpi_send_messages": 69572,
+            "mpi_send_bytes": 1171740672,
+            "mpi_seconds_per_rank": 0.405674,
+            "shared_sync_calls_per_rank": 0.0,
+            "shared_sync_seconds_per_rank": 0,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 0.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": 0.652936
+          },
+          "other": {
+            "mpi_send_messages": 24,
+            "mpi_send_bytes": 65434080,
+            "mpi_seconds_per_rank": 0.428281,
+            "shared_sync_calls_per_rank": 0.0,
+            "shared_sync_seconds_per_rank": 0,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 6103.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": null
+          },
+          "pressure": {
+            "mpi_send_messages": 12734496,
+            "mpi_send_bytes": 24339308544,
+            "mpi_seconds_per_rank": 9.084899,
+            "shared_sync_calls_per_rank": 0.0,
+            "shared_sync_seconds_per_rank": 0,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 727419.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": 35.393534
+          }
+        },
+        "steps": 610,
+        "files": 29,
+        "stage_iterations": 5409,
+        "step_history_matches_same_mode": true,
+        "max_abs_vs_uninstrumented_same_mode": 0.0,
+        "max_abs_vs_original_cpp": 8.526512829121202e-14,
+        "worst_file_vs_original_cpp": "favg/afl.q",
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 50.646926,
+            "other_busy_on_cpu_s_estimate": 0.08307399999999632,
+            "runqueue_wait_s": 0.08587375,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 50.729064,
+            "other_busy_on_cpu_s_estimate": 0.0009359999999958291,
+            "runqueue_wait_s": 0.005177964,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 50.726227,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.0049002920000000005,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 50.727171,
+            "other_busy_on_cpu_s_estimate": 0.002828999999998416,
+            "runqueue_wait_s": 0.005275132,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      "fortran5": {
+        "point_to_point_counts_and_bytes_match": true,
+        "operation_count_differences": [],
+        "stages": {
+          "adi": {
+            "mpi_send_messages": 58560,
+            "mpi_send_bytes": 1918894080,
+            "mpi_seconds_per_rank": 0.87952,
+            "shared_sync_calls_per_rank": 0.0,
+            "shared_sync_seconds_per_rank": 0,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 0.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": 8.783501
+          },
+          "boundary": {
+            "mpi_send_messages": 69572,
+            "mpi_send_bytes": 1171740672,
+            "mpi_seconds_per_rank": 0.398807,
+            "shared_sync_calls_per_rank": 0.0,
+            "shared_sync_seconds_per_rank": 0,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 0.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": 0.622291
+          },
+          "other": {
+            "mpi_send_messages": 24,
+            "mpi_send_bytes": 65434080,
+            "mpi_seconds_per_rank": 0.415496,
+            "shared_sync_calls_per_rank": 0.0,
+            "shared_sync_seconds_per_rank": 0,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 6103.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": null
+          },
+          "pressure": {
+            "mpi_send_messages": 44300,
+            "mpi_send_bytes": 5008097280,
+            "mpi_seconds_per_rank": 0.713521,
+            "shared_sync_calls_per_rank": 0.0,
+            "shared_sync_seconds_per_rank": 0,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 8475.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": 5.030199
+          }
+        },
+        "steps": 610,
+        "files": 29,
+        "stage_iterations": 2215,
+        "step_history_matches_same_mode": true,
+        "max_abs_vs_uninstrumented_same_mode": 0.0,
+        "max_abs_vs_original_cpp": 0.0033039999999999736,
+        "worst_file_vs_original_cpp": "rey.csv",
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 19.885103,
+            "other_busy_on_cpu_s_estimate": 0.004896999999999707,
+            "runqueue_wait_s": 0.0052883,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 19.880453,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.007011548,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 19.881505,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.003847446,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 19.835448,
+            "other_busy_on_cpu_s_estimate": 0.03455200000000147,
+            "runqueue_wait_s": 0.051808485,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      "fortran6": {
+        "point_to_point_counts_and_bytes_match": true,
+        "operation_count_differences": [],
+        "stages": {
+          "adi": {
+            "mpi_send_messages": 58560,
+            "mpi_send_bytes": 1918894080,
+            "mpi_seconds_per_rank": 0.848885,
+            "shared_sync_calls_per_rank": 0.0,
+            "shared_sync_seconds_per_rank": 0,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 0.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": 8.750026
+          },
+          "boundary": {
+            "mpi_send_messages": 69572,
+            "mpi_send_bytes": 1171740672,
+            "mpi_seconds_per_rank": 0.412497,
+            "shared_sync_calls_per_rank": 0.0,
+            "shared_sync_seconds_per_rank": 0,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 0.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": 0.635773
+          },
+          "other": {
+            "mpi_send_messages": 24,
+            "mpi_send_bytes": 65434080,
+            "mpi_seconds_per_rank": 0.404368,
+            "shared_sync_calls_per_rank": 0.0,
+            "shared_sync_seconds_per_rank": 0,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 6103.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": null
+          },
+          "pressure": {
+            "mpi_send_messages": 29380,
+            "mpi_send_bytes": 3321397248,
+            "mpi_seconds_per_rank": 0.561341,
+            "shared_sync_calls_per_rank": 0.0,
+            "shared_sync_seconds_per_rank": 0,
+            "shared_adi_publications": 0,
+            "shared_adi_published_bytes": 0,
+            "allreduce_calls_per_rank": 8055.0,
+            "allgather_calls_per_rank": 0.0,
+            "stage_seconds_per_rank": 4.722414
+          }
+        },
+        "steps": 610,
+        "files": 29,
+        "stage_iterations": 1469,
+        "step_history_matches_same_mode": true,
+        "max_abs_vs_uninstrumented_same_mode": 0.0,
+        "max_abs_vs_original_cpp": 0.0033039999999999736,
+        "worst_file_vs_original_cpp": "rey.csv",
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 19.527549,
+            "other_busy_on_cpu_s_estimate": 0.002451000000000647,
+            "runqueue_wait_s": 0.004778996000000001,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 19.522862,
+            "other_busy_on_cpu_s_estimate": 0.007138000000001199,
+            "runqueue_wait_s": 0.010933153000000001,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 19.528237999999998,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.003801108,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 19.531039999999997,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.0037910220000000002,
+            "steal_s": 0.0
+          }
+        ]
+      }
+    }
+  }
+}
