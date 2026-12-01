@@ -1,0 +1,2459 @@
+{
+  "case": "64 cubed, variable density, 610 RK3 steps, Ra=1e5, Pr=0.71, rerp=1e-2",
+  "layout": [
+    1,
+    2,
+    2
+  ],
+  "rank_cpu_ids": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "compute_threads_per_rank": 1,
+  "wall_time": "monotonic seconds from mpirun launch through exit, including affinity wrapper and all output",
+  "mpi": "mpicxx: Open MPI 5.0.10 (Language: C++)",
+  "binary_sha256": {
+    "cpp": "4110816a2c4b9e345173108cded131ecda5c495d460e152fd8c91626f216bc4e",
+    "fortran": "4fbe9ad80dafcc1256684e8208ed464a6d32f60a831a58ca954b9ae46313c1de"
+  },
+  "inputs_sha256_by_mode": {
+    "cpp2": {
+      "vinp.nml": "ef1ce86f525af484cecb7fe7f1bb7572fcd0bf12777a9fe228c495ed658ac785",
+      "vmnt.nml": "adc4329d88d579144f5ef73d38239b0fb517b87831052d4d1f42b95e2e27f953",
+      "vsec.nml": "dc2dd9bb41ba2ad0c2e00b1cba787583c66d245f0856dd4e61ad40df42ca9142"
+    },
+    "cpp5": {
+      "vinp.nml": "db5a06d6ed3a6abf9ebebb4cc92a19b8c7b6399742b4a094a0bf3701534085f2",
+      "vmnt.nml": "adc4329d88d579144f5ef73d38239b0fb517b87831052d4d1f42b95e2e27f953",
+      "vsec.nml": "dc2dd9bb41ba2ad0c2e00b1cba787583c66d245f0856dd4e61ad40df42ca9142"
+    },
+    "cpp6": {
+      "vinp.nml": "8d251fe80fe05148c1ce32bb911c19ac32a4224783d16934b669aa8feb477353",
+      "vmnt.nml": "adc4329d88d579144f5ef73d38239b0fb517b87831052d4d1f42b95e2e27f953",
+      "vsec.nml": "dc2dd9bb41ba2ad0c2e00b1cba787583c66d245f0856dd4e61ad40df42ca9142"
+    },
+    "fortran6": {
+      "vinp.nml": "8d251fe80fe05148c1ce32bb911c19ac32a4224783d16934b669aa8feb477353",
+      "vmnt.nml": "adc4329d88d579144f5ef73d38239b0fb517b87831052d4d1f42b95e2e27f953",
+      "vsec.nml": "dc2dd9bb41ba2ad0c2e00b1cba787583c66d245f0856dd4e61ad40df42ca9142"
+    },
+    "fortran5": {
+      "vinp.nml": "db5a06d6ed3a6abf9ebebb4cc92a19b8c7b6399742b4a094a0bf3701534085f2",
+      "vmnt.nml": "adc4329d88d579144f5ef73d38239b0fb517b87831052d4d1f42b95e2e27f953",
+      "vsec.nml": "dc2dd9bb41ba2ad0c2e00b1cba787583c66d245f0856dd4e61ad40df42ca9142"
+    },
+    "fortran2": {
+      "vinp.nml": "ef1ce86f525af484cecb7fe7f1bb7572fcd0bf12777a9fe228c495ed658ac785",
+      "vmnt.nml": "adc4329d88d579144f5ef73d38239b0fb517b87831052d4d1f42b95e2e27f953",
+      "vsec.nml": "dc2dd9bb41ba2ad0c2e00b1cba787583c66d245f0856dd4e61ad40df42ca9142"
+    }
+  },
+  "order": [
+    [
+      "cpp2",
+      "cpp5",
+      "cpp6",
+      "fortran6",
+      "fortran5",
+      "fortran2"
+    ],
+    [
+      "fortran2",
+      "fortran5",
+      "fortran6",
+      "cpp6",
+      "cpp5",
+      "cpp2"
+    ]
+  ],
+  "runs": [
+    {
+      "round": 1,
+      "mode": "cpp2",
+      "wall_s": 33.310501196887344,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 32.988346,
+          "other_busy_on_cpu_s_estimate": 0.021653999999998064,
+          "runqueue_wait_s": 0.016023938,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 33.087187,
+          "other_busy_on_cpu_s_estimate": 0.002813000000003285,
+          "runqueue_wait_s": 0.008253060000000001,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 33.075068,
+          "other_busy_on_cpu_s_estimate": 0.004931999999996606,
+          "runqueue_wait_s": 0.007516384,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 33.054352,
+          "other_busy_on_cpu_s_estimate": 0.015647999999998774,
+          "runqueue_wait_s": 0.028173532,
+          "steal_s": 0.0
+        }
+      ],
+      "repeats_first_outputs_byte_for_byte": true,
+      "history_sha256": "a8b817a63611e5b2b9f72f29144b2ac43f75cf03d99facb84b48bb1ade1962aa",
+      "steps": 610,
+      "scientific_files": 29,
+      "printed_step_times_dt_and_pressure_history_match_cpp2": true,
+      "final_physical_time": 30.022015285809903,
+      "stage_iterations": 5409,
+      "max_absolute_error_vs_cpp2": 0.0,
+      "max_absolute_error_vs_cpp_original": 2.3092638912203256e-14,
+      "passes_original_per_file_1e-9": true
+    },
+    {
+      "round": 1,
+      "mode": "cpp5",
+      "wall_s": 24.918454451020807,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 24.620106,
+          "other_busy_on_cpu_s_estimate": 0.03989400000000032,
+          "runqueue_wait_s": 0.048565701,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 24.680479000000002,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.006628994,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 24.665841,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.0050994560000000005,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 24.682404000000002,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.005273334,
+          "steal_s": 0.0
+        }
+      ],
+      "repeats_first_outputs_byte_for_byte": true,
+      "history_sha256": "c848de83d47483561febd19aae8f55e649d8b916a8b70a3e18025f807984b89a",
+      "steps": 610,
+      "scientific_files": 29,
+      "printed_step_times_dt_and_pressure_history_match_cpp2": false,
+      "final_physical_time": 30.022014569014093,
+      "stage_iterations": 2212,
+      "same_mode_fortran_history_matches": false,
+      "per_file_error_vs_same_mode_fortran": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 1.8983996596944053e-09,
+        "favg/afl.xyz": 6.661338147750939e-16,
+        "favg/favg.0000.bin": 4.100346728819204e-10,
+        "favg/favg.0001.bin": 1.8983996596944053e-09,
+        "favg/favg.0002.bin": 3.102760270934368e-10,
+        "favg/favg.0003.bin": 1.5061507596669799e-10,
+        "flow/fl.xyz": 6.661338147750939e-16,
+        "flow/fl00100.q": 2.281702604634006e-11,
+        "flow/fl00200.q": 6.96000375388639e-12,
+        "flow/fl00300.q": 1.8662294053867212e-09,
+        "mntr/mnt.01.csv": 1.000000013351432e-09,
+        "mntr/mnt.02.csv": 9.999999994736442e-10,
+        "mntr/mnt.03.csv": 9.999999994736442e-10,
+        "mntr/mnt.04.csv": 2.3659999999988183e-09,
+        "mntr/mnt.05.csv": 1.4260000000008229e-09,
+        "mntr/mnt.06.csv": 1.0000000012083676e-09,
+        "mntr/mnt.07.csv": 1.000000006412538e-09,
+        "mntr/mnt.08.csv": 1.0000000012083676e-09,
+        "mntr/mnt.09.csv": 9.999999994736442e-10,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 4.62235063e-11,
+        "rstt/rstt.0000.bin": 8.756293374569384e-10,
+        "rstt/rstt.0001.bin": 1.8705835591430187e-09,
+        "rstt/rstt.0002.bin": 8.243568778987242e-10,
+        "rstt/rstt.0003.bin": 3.8505363307572704e-10
+      },
+      "fallbacks_to_pgs": 0,
+      "max_logged_third_stage_relative_residual": 0.009990664407076221,
+      "max_absolute_error_vs_cpp2": 0.0033039999999999736,
+      "max_absolute_error_vs_cpp_original": 0.0033039999999999736,
+      "substeps_with_different_iteration_count_vs_same_mode_fortran": 43,
+      "passes_original_per_file_1e-9": false
+    },
+    {
+      "round": 1,
+      "mode": "cpp6",
+      "wall_s": 23.412138778017834,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 23.173997,
+          "other_busy_on_cpu_s_estimate": 0.026002999999999332,
+          "runqueue_wait_s": 0.028068080000000002,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 23.176559,
+          "other_busy_on_cpu_s_estimate": 0.003440999999998695,
+          "runqueue_wait_s": 0.02090732,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 23.193241999999998,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.006884055,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 23.193633000000002,
+          "other_busy_on_cpu_s_estimate": 0.006366999999997347,
+          "runqueue_wait_s": 0.006873212,
+          "steal_s": 0.0
+        }
+      ],
+      "repeats_first_outputs_byte_for_byte": true,
+      "history_sha256": "0edb8e680b6595969853b403e61ffd13b73915378da0d9818c96166d59b420bd",
+      "steps": 610,
+      "scientific_files": 29,
+      "printed_step_times_dt_and_pressure_history_match_cpp2": false,
+      "final_physical_time": 30.022014606614505,
+      "stage_iterations": 1469,
+      "same_mode_fortran_history_matches": true,
+      "per_file_error_vs_same_mode_fortran": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 2.078337502098293e-12,
+        "favg/afl.xyz": 6.661338147750939e-16,
+        "favg/favg.0000.bin": 2.078337502098293e-12,
+        "favg/favg.0001.bin": 1.7132961716015416e-12,
+        "favg/favg.0002.bin": 1.4049872376631356e-12,
+        "favg/favg.0003.bin": 1.906919067096169e-12,
+        "flow/fl.xyz": 6.661338147750939e-16,
+        "flow/fl00100.q": 9.9298347322474e-13,
+        "flow/fl00200.q": 9.912071163853398e-13,
+        "flow/fl00300.q": 9.912071163853398e-13,
+        "mntr/mnt.01.csv": 1.0000000003410059e-10,
+        "mntr/mnt.02.csv": 1.0000000003410059e-10,
+        "mntr/mnt.03.csv": 0.0,
+        "mntr/mnt.04.csv": 9.999999960041972e-12,
+        "mntr/mnt.05.csv": 1.000000006846219e-11,
+        "mntr/mnt.06.csv": 1.000000001425208e-11,
+        "mntr/mnt.07.csv": 9.999999960041972e-11,
+        "mntr/mnt.08.csv": 1.0000000046778146e-10,
+        "mntr/mnt.09.csv": 0.0,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 1.1032999999999418e-12,
+        "rstt/rstt.0000.bin": 6.942436534505825e-14,
+        "rstt/rstt.0001.bin": 4.0400679763435976e-14,
+        "rstt/rstt.0002.bin": 5.820864623640176e-14,
+        "rstt/rstt.0003.bin": 4.28042746646734e-14
+      },
+      "fallbacks_to_pgs": 0,
+      "max_logged_third_stage_relative_residual": 0.002492272714867403,
+      "max_absolute_error_vs_cpp2": 0.0033039999999999736,
+      "max_absolute_error_vs_cpp_original": 0.0033039999999999736,
+      "substeps_with_different_iteration_count_vs_same_mode_fortran": 0,
+      "passes_original_per_file_1e-9": false
+    },
+    {
+      "round": 1,
+      "mode": "fortran6",
+      "wall_s": 21.376867362996563,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 21.132969000000003,
+          "other_busy_on_cpu_s_estimate": 0.027030999999997363,
+          "runqueue_wait_s": 0.029933425000000003,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 21.157357,
+          "other_busy_on_cpu_s_estimate": 0.0026429999999990628,
+          "runqueue_wait_s": 0.004394345,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 21.159306,
+          "other_busy_on_cpu_s_estimate": 0.0006939999999993063,
+          "runqueue_wait_s": 0.004055151,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 21.156116,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.004363420000000001,
+          "steal_s": 0.0
+        }
+      ],
+      "repeats_first_outputs_byte_for_byte": true,
+      "history_sha256": "0edb8e680b6595969853b403e61ffd13b73915378da0d9818c96166d59b420bd",
+      "steps": 610,
+      "scientific_files": 29,
+      "printed_step_times_dt_and_pressure_history_match_cpp2": false,
+      "final_physical_time": 30.022014606615496,
+      "stage_iterations": 1469,
+      "max_absolute_error_vs_cpp2": 0.0033039999999999736,
+      "max_absolute_error_vs_cpp_original": 0.0033039999999999736,
+      "passes_original_per_file_1e-9": false
+    },
+    {
+      "round": 1,
+      "mode": "fortran5",
+      "wall_s": 20.614653657888994,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 20.399615,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.008220219,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 20.377115,
+          "other_busy_on_cpu_s_estimate": 0.022884999999998712,
+          "runqueue_wait_s": 0.021214317,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 20.391934,
+          "other_busy_on_cpu_s_estimate": 0.008065999999999462,
+          "runqueue_wait_s": 0.007067439,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 20.398592,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.004896402,
+          "steal_s": 0.0
+        }
+      ],
+      "repeats_first_outputs_byte_for_byte": true,
+      "history_sha256": "940391a1d672ce169f4f014c6dab02591d0a1eb4237b3b41d97eca57fb0cb607",
+      "steps": 610,
+      "scientific_files": 29,
+      "printed_step_times_dt_and_pressure_history_match_cpp2": false,
+      "final_physical_time": 30.022014569015397,
+      "stage_iterations": 2215,
+      "max_absolute_error_vs_cpp2": 0.0033039999999999736,
+      "max_absolute_error_vs_cpp_original": 0.0033039999999999736,
+      "passes_original_per_file_1e-9": false
+    },
+    {
+      "round": 1,
+      "mode": "fortran2",
+      "wall_s": 51.367505113827065,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 51.093503999999996,
+          "other_busy_on_cpu_s_estimate": 0.01649600000000362,
+          "runqueue_wait_s": 0.026768938000000003,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 51.140505000000005,
+          "other_busy_on_cpu_s_estimate": 0.019494999999992046,
+          "runqueue_wait_s": 0.007955150000000001,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 51.144338000000005,
+          "other_busy_on_cpu_s_estimate": 0.005661999999993839,
+          "runqueue_wait_s": 0.007152295,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 51.132903,
+          "other_busy_on_cpu_s_estimate": 0.007097000000001685,
+          "runqueue_wait_s": 0.005331283,
+          "steal_s": 0.0
+        }
+      ],
+      "repeats_first_outputs_byte_for_byte": true,
+      "history_sha256": "a8b817a63611e5b2b9f72f29144b2ac43f75cf03d99facb84b48bb1ade1962aa",
+      "steps": 610,
+      "scientific_files": 29,
+      "printed_step_times_dt_and_pressure_history_match_cpp2": true,
+      "final_physical_time": 30.022015285809903,
+      "stage_iterations": 5409,
+      "max_absolute_error_vs_cpp2": 8.348877145181177e-14,
+      "max_absolute_error_vs_cpp_original": 8.526512829121202e-14,
+      "passes_original_per_file_1e-9": true
+    },
+    {
+      "round": 2,
+      "mode": "fortran2",
+      "wall_s": 50.76537044998258,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 50.526163000000004,
+          "other_busy_on_cpu_s_estimate": 0.013836999999995214,
+          "runqueue_wait_s": 0.013414053,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 50.504468,
+          "other_busy_on_cpu_s_estimate": 0.005531999999995207,
+          "runqueue_wait_s": 0.014639142,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 50.533051,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.004735162,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 50.529261,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.008355335,
+          "steal_s": 0.0
+        }
+      ],
+      "repeats_first_outputs_byte_for_byte": true,
+      "history_sha256": "a8b817a63611e5b2b9f72f29144b2ac43f75cf03d99facb84b48bb1ade1962aa",
+      "steps": 610,
+      "scientific_files": 29,
+      "printed_step_times_dt_and_pressure_history_match_cpp2": true,
+      "final_physical_time": 30.022015285809903,
+      "stage_iterations": 5409,
+      "max_absolute_error_vs_cpp2": 8.348877145181177e-14,
+      "max_absolute_error_vs_cpp_original": 8.526512829121202e-14,
+      "passes_original_per_file_1e-9": true
+    },
+    {
+      "round": 2,
+      "mode": "fortran5",
+      "wall_s": 21.803969929926097,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 21.577555,
+          "other_busy_on_cpu_s_estimate": 0.002444999999998032,
+          "runqueue_wait_s": 0.014964044000000001,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 21.575322,
+          "other_busy_on_cpu_s_estimate": 0.004677999999998406,
+          "runqueue_wait_s": 0.007357573,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 21.576269,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.005972016,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 21.579347,
+          "other_busy_on_cpu_s_estimate": 0.010653000000001356,
+          "runqueue_wait_s": 0.005717916,
+          "steal_s": 0.0
+        }
+      ],
+      "repeats_first_outputs_byte_for_byte": true,
+      "history_sha256": "940391a1d672ce169f4f014c6dab02591d0a1eb4237b3b41d97eca57fb0cb607",
+      "steps": 610,
+      "scientific_files": 29,
+      "printed_step_times_dt_and_pressure_history_match_cpp2": false,
+      "final_physical_time": 30.022014569015397,
+      "stage_iterations": 2215,
+      "max_absolute_error_vs_cpp2": 0.0033039999999999736,
+      "max_absolute_error_vs_cpp_original": 0.0033039999999999736,
+      "passes_original_per_file_1e-9": false
+    },
+    {
+      "round": 2,
+      "mode": "fortran6",
+      "wall_s": 20.564063041936606,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 20.343196,
+          "other_busy_on_cpu_s_estimate": 0.006804000000002475,
+          "runqueue_wait_s": 0.007840385,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 20.343262,
+          "other_busy_on_cpu_s_estimate": 0.006738000000002131,
+          "runqueue_wait_s": 0.007026299000000001,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 20.231441,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.0048270430000000005,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 20.343324,
+          "other_busy_on_cpu_s_estimate": 0.006676000000002347,
+          "runqueue_wait_s": 0.004594809,
+          "steal_s": 0.0
+        }
+      ],
+      "repeats_first_outputs_byte_for_byte": true,
+      "history_sha256": "0edb8e680b6595969853b403e61ffd13b73915378da0d9818c96166d59b420bd",
+      "steps": 610,
+      "scientific_files": 29,
+      "printed_step_times_dt_and_pressure_history_match_cpp2": false,
+      "final_physical_time": 30.022014606615496,
+      "stage_iterations": 1469,
+      "max_absolute_error_vs_cpp2": 0.0033039999999999736,
+      "max_absolute_error_vs_cpp_original": 0.0033039999999999736,
+      "passes_original_per_file_1e-9": false
+    },
+    {
+      "round": 2,
+      "mode": "cpp6",
+      "wall_s": 24.673791707027704,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 24.349933999999998,
+          "other_busy_on_cpu_s_estimate": 0.050066000000001054,
+          "runqueue_wait_s": 0.050549842000000005,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 24.438841,
+          "other_busy_on_cpu_s_estimate": 0.0011590000000012424,
+          "runqueue_wait_s": 0.010214476,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 24.435416999999998,
+          "other_busy_on_cpu_s_estimate": 0.014583000000001789,
+          "runqueue_wait_s": 0.014265499000000001,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 24.436438,
+          "other_busy_on_cpu_s_estimate": 0.0035620000000022856,
+          "runqueue_wait_s": 0.007720631,
+          "steal_s": 0.0
+        }
+      ],
+      "repeats_first_outputs_byte_for_byte": true,
+      "history_sha256": "0edb8e680b6595969853b403e61ffd13b73915378da0d9818c96166d59b420bd",
+      "steps": 610,
+      "scientific_files": 29,
+      "printed_step_times_dt_and_pressure_history_match_cpp2": false,
+      "final_physical_time": 30.022014606614505,
+      "stage_iterations": 1469,
+      "same_mode_fortran_history_matches": true,
+      "per_file_error_vs_same_mode_fortran": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 2.078337502098293e-12,
+        "favg/afl.xyz": 6.661338147750939e-16,
+        "favg/favg.0000.bin": 2.078337502098293e-12,
+        "favg/favg.0001.bin": 1.7132961716015416e-12,
+        "favg/favg.0002.bin": 1.4049872376631356e-12,
+        "favg/favg.0003.bin": 1.906919067096169e-12,
+        "flow/fl.xyz": 6.661338147750939e-16,
+        "flow/fl00100.q": 9.9298347322474e-13,
+        "flow/fl00200.q": 9.912071163853398e-13,
+        "flow/fl00300.q": 9.912071163853398e-13,
+        "mntr/mnt.01.csv": 1.0000000003410059e-10,
+        "mntr/mnt.02.csv": 1.0000000003410059e-10,
+        "mntr/mnt.03.csv": 0.0,
+        "mntr/mnt.04.csv": 9.999999960041972e-12,
+        "mntr/mnt.05.csv": 1.000000006846219e-11,
+        "mntr/mnt.06.csv": 1.000000001425208e-11,
+        "mntr/mnt.07.csv": 9.999999960041972e-11,
+        "mntr/mnt.08.csv": 1.0000000046778146e-10,
+        "mntr/mnt.09.csv": 0.0,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 1.1032999999999418e-12,
+        "rstt/rstt.0000.bin": 6.942436534505825e-14,
+        "rstt/rstt.0001.bin": 4.0400679763435976e-14,
+        "rstt/rstt.0002.bin": 5.820864623640176e-14,
+        "rstt/rstt.0003.bin": 4.28042746646734e-14
+      },
+      "fallbacks_to_pgs": 0,
+      "max_logged_third_stage_relative_residual": 0.002492272714867403,
+      "max_absolute_error_vs_cpp2": 0.0033039999999999736,
+      "max_absolute_error_vs_cpp_original": 0.0033039999999999736,
+      "substeps_with_different_iteration_count_vs_same_mode_fortran": 0,
+      "passes_original_per_file_1e-9": false
+    },
+    {
+      "round": 2,
+      "mode": "cpp5",
+      "wall_s": 24.443385996157303,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 24.218609999999998,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.014602805000000002,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 24.201179999999997,
+          "other_busy_on_cpu_s_estimate": 0.03882000000000119,
+          "runqueue_wait_s": 0.032785678,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 24.227911000000002,
+          "other_busy_on_cpu_s_estimate": 0.002088999999998009,
+          "runqueue_wait_s": 0.004785842,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 24.227936,
+          "other_busy_on_cpu_s_estimate": 0.012063999999998742,
+          "runqueue_wait_s": 0.004548,
+          "steal_s": 0.0
+        }
+      ],
+      "repeats_first_outputs_byte_for_byte": true,
+      "history_sha256": "c848de83d47483561febd19aae8f55e649d8b916a8b70a3e18025f807984b89a",
+      "steps": 610,
+      "scientific_files": 29,
+      "printed_step_times_dt_and_pressure_history_match_cpp2": false,
+      "final_physical_time": 30.022014569014093,
+      "stage_iterations": 2212,
+      "same_mode_fortran_history_matches": false,
+      "per_file_error_vs_same_mode_fortran": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 1.8983996596944053e-09,
+        "favg/afl.xyz": 6.661338147750939e-16,
+        "favg/favg.0000.bin": 4.100346728819204e-10,
+        "favg/favg.0001.bin": 1.8983996596944053e-09,
+        "favg/favg.0002.bin": 3.102760270934368e-10,
+        "favg/favg.0003.bin": 1.5061507596669799e-10,
+        "flow/fl.xyz": 6.661338147750939e-16,
+        "flow/fl00100.q": 2.281702604634006e-11,
+        "flow/fl00200.q": 6.96000375388639e-12,
+        "flow/fl00300.q": 1.8662294053867212e-09,
+        "mntr/mnt.01.csv": 1.000000013351432e-09,
+        "mntr/mnt.02.csv": 9.999999994736442e-10,
+        "mntr/mnt.03.csv": 9.999999994736442e-10,
+        "mntr/mnt.04.csv": 2.3659999999988183e-09,
+        "mntr/mnt.05.csv": 1.4260000000008229e-09,
+        "mntr/mnt.06.csv": 1.0000000012083676e-09,
+        "mntr/mnt.07.csv": 1.000000006412538e-09,
+        "mntr/mnt.08.csv": 1.0000000012083676e-09,
+        "mntr/mnt.09.csv": 9.999999994736442e-10,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 4.62235063e-11,
+        "rstt/rstt.0000.bin": 8.756293374569384e-10,
+        "rstt/rstt.0001.bin": 1.8705835591430187e-09,
+        "rstt/rstt.0002.bin": 8.243568778987242e-10,
+        "rstt/rstt.0003.bin": 3.8505363307572704e-10
+      },
+      "fallbacks_to_pgs": 0,
+      "max_logged_third_stage_relative_residual": 0.009990664407076221,
+      "max_absolute_error_vs_cpp2": 0.0033039999999999736,
+      "max_absolute_error_vs_cpp_original": 0.0033039999999999736,
+      "substeps_with_different_iteration_count_vs_same_mode_fortran": 43,
+      "passes_original_per_file_1e-9": false
+    },
+    {
+      "round": 2,
+      "mode": "cpp2",
+      "wall_s": 33.19975066697225,
+      "ranks": [
+        {
+          "mpi_local_rank": 0,
+          "cpu": 4,
+          "process_cpu_s": 32.978058000000004,
+          "other_busy_on_cpu_s_estimate": 0.0019419999999925608,
+          "runqueue_wait_s": 0.011985936,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 1,
+          "cpu": 5,
+          "process_cpu_s": 32.976325,
+          "other_busy_on_cpu_s_estimate": 0.0036749999999940997,
+          "runqueue_wait_s": 0.011937982000000001,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 2,
+          "cpu": 6,
+          "process_cpu_s": 32.982163,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.005840840000000001,
+          "steal_s": 0.0
+        },
+        {
+          "mpi_local_rank": 3,
+          "cpu": 7,
+          "process_cpu_s": 32.981252,
+          "other_busy_on_cpu_s_estimate": 0.0,
+          "runqueue_wait_s": 0.0050590520000000005,
+          "steal_s": 0.0
+        }
+      ],
+      "repeats_first_outputs_byte_for_byte": true,
+      "history_sha256": "a8b817a63611e5b2b9f72f29144b2ac43f75cf03d99facb84b48bb1ade1962aa",
+      "steps": 610,
+      "scientific_files": 29,
+      "printed_step_times_dt_and_pressure_history_match_cpp2": true,
+      "final_physical_time": 30.022015285809903,
+      "stage_iterations": 5409,
+      "max_absolute_error_vs_cpp2": 0.0,
+      "max_absolute_error_vs_cpp_original": 2.3092638912203256e-14,
+      "passes_original_per_file_1e-9": true
+    }
+  ],
+  "max_absolute_errors_vs_cpp2": {
+    "cpp2": {
+      "amx.csv": 0.0,
+      "favg/afl.q": 0.0,
+      "favg/afl.xyz": 0.0,
+      "favg/favg.0000.bin": 0.0,
+      "favg/favg.0001.bin": 0.0,
+      "favg/favg.0002.bin": 0.0,
+      "favg/favg.0003.bin": 0.0,
+      "flow/fl.xyz": 0.0,
+      "flow/fl00100.q": 0.0,
+      "flow/fl00200.q": 0.0,
+      "flow/fl00300.q": 0.0,
+      "mntr/mnt.01.csv": 0.0,
+      "mntr/mnt.02.csv": 0.0,
+      "mntr/mnt.03.csv": 0.0,
+      "mntr/mnt.04.csv": 0.0,
+      "mntr/mnt.05.csv": 0.0,
+      "mntr/mnt.06.csv": 0.0,
+      "mntr/mnt.07.csv": 0.0,
+      "mntr/mnt.08.csv": 0.0,
+      "mntr/mnt.09.csv": 0.0,
+      "nu5.csv": 0.0,
+      "nu6.csv": 0.0,
+      "pth.csv": 0.0,
+      "rey.csv": 0.0,
+      "rsd.csv": 0.0,
+      "rstt/rstt.0000.bin": 0.0,
+      "rstt/rstt.0001.bin": 0.0,
+      "rstt/rstt.0002.bin": 0.0,
+      "rstt/rstt.0003.bin": 0.0
+    },
+    "cpp5": {
+      "amx.csv": 7.000000010748408e-07,
+      "favg/afl.q": 3.535816367417066e-06,
+      "favg/afl.xyz": 0.0,
+      "favg/favg.0000.bin": 2.824868583828355e-06,
+      "favg/favg.0001.bin": 3.535816367417066e-06,
+      "favg/favg.0002.bin": 1.0202084099741882e-06,
+      "favg/favg.0003.bin": 1.0836529460434008e-06,
+      "flow/fl.xyz": 0.0,
+      "flow/fl00100.q": 7.167958120390949e-07,
+      "flow/fl00200.q": 7.167958102627381e-07,
+      "flow/fl00300.q": 7.167958102627381e-07,
+      "mntr/mnt.01.csv": 7.490000000002356e-06,
+      "mntr/mnt.02.csv": 4.752000000000228e-06,
+      "mntr/mnt.03.csv": 6.973999999999869e-06,
+      "mntr/mnt.04.csv": 1.6227000000000602e-05,
+      "mntr/mnt.05.csv": 1.1682999999998445e-05,
+      "mntr/mnt.06.csv": 1.6202999999999357e-05,
+      "mntr/mnt.07.csv": 7.054999999998868e-06,
+      "mntr/mnt.08.csv": 4.927000000001791e-06,
+      "mntr/mnt.09.csv": 6.732999999998351e-06,
+      "nu5.csv": 1.600000000046009e-05,
+      "nu6.csv": 1.1999999999900979e-05,
+      "pth.csv": 7.000000010748408e-07,
+      "rey.csv": 0.0033039999999999736,
+      "rsd.csv": 7.000000010748408e-07,
+      "rstt/rstt.0000.bin": 3.5134957773047537e-09,
+      "rstt/rstt.0001.bin": 2.8835063226040347e-09,
+      "rstt/rstt.0002.bin": 2.117584774197212e-09,
+      "rstt/rstt.0003.bin": 2.0331745176349614e-09
+    },
+    "cpp6": {
+      "amx.csv": 7.000000010748408e-07,
+      "favg/afl.q": 3.5215601784654993e-06,
+      "favg/afl.xyz": 0.0,
+      "favg/favg.0000.bin": 2.8266495100681688e-06,
+      "favg/favg.0001.bin": 3.5215601784654993e-06,
+      "favg/favg.0002.bin": 1.0337706607410624e-06,
+      "favg/favg.0003.bin": 1.078038596169506e-06,
+      "flow/fl.xyz": 0.0,
+      "flow/fl00100.q": 6.791954003659839e-07,
+      "flow/fl00200.q": 6.791953985896271e-07,
+      "flow/fl00300.q": 6.791953985896271e-07,
+      "mntr/mnt.01.csv": 7.490000000002356e-06,
+      "mntr/mnt.02.csv": 4.752000000000228e-06,
+      "mntr/mnt.03.csv": 6.973999999999869e-06,
+      "mntr/mnt.04.csv": 1.6227000000000602e-05,
+      "mntr/mnt.05.csv": 1.1682999999998445e-05,
+      "mntr/mnt.06.csv": 1.6202999999999357e-05,
+      "mntr/mnt.07.csv": 7.054999999998868e-06,
+      "mntr/mnt.08.csv": 4.927000000001791e-06,
+      "mntr/mnt.09.csv": 6.732999999998351e-06,
+      "nu5.csv": 1.600000000046009e-05,
+      "nu6.csv": 1.1999999999900979e-05,
+      "pth.csv": 7.000000010748408e-07,
+      "rey.csv": 0.0033039999999999736,
+      "rsd.csv": 7.000000010748408e-07,
+      "rstt/rstt.0000.bin": 3.617861814818324e-09,
+      "rstt/rstt.0001.bin": 2.5555541571797846e-09,
+      "rstt/rstt.0002.bin": 2.267796617161366e-09,
+      "rstt/rstt.0003.bin": 2.1205219802311603e-09
+    },
+    "fortran6": {
+      "amx.csv": 7.000000010748408e-07,
+      "favg/afl.q": 3.521560215435926e-06,
+      "favg/afl.xyz": 6.661338147750939e-16,
+      "favg/favg.0000.bin": 2.826649720066854e-06,
+      "favg/favg.0001.bin": 3.521560215435926e-06,
+      "favg/favg.0002.bin": 1.033770834601988e-06,
+      "favg/favg.0003.bin": 1.0780390145015417e-06,
+      "flow/fl.xyz": 6.661338147750939e-16,
+      "flow/fl00100.q": 6.791944073825107e-07,
+      "flow/fl00200.q": 6.791944073825107e-07,
+      "flow/fl00300.q": 6.791944073825107e-07,
+      "mntr/mnt.01.csv": 7.490000000002356e-06,
+      "mntr/mnt.02.csv": 4.752000000000228e-06,
+      "mntr/mnt.03.csv": 6.973999999999869e-06,
+      "mntr/mnt.04.csv": 1.6227000000000602e-05,
+      "mntr/mnt.05.csv": 1.1682999999998445e-05,
+      "mntr/mnt.06.csv": 1.6202999999999357e-05,
+      "mntr/mnt.07.csv": 7.054999999998868e-06,
+      "mntr/mnt.08.csv": 4.927000000001791e-06,
+      "mntr/mnt.09.csv": 6.732999999998351e-06,
+      "nu5.csv": 1.600000000046009e-05,
+      "nu6.csv": 1.1999999999900979e-05,
+      "pth.csv": 7.000000010748408e-07,
+      "rey.csv": 0.0033039999999999736,
+      "rsd.csv": 7.000000010748408e-07,
+      "rstt/rstt.0000.bin": 3.61787371545505e-09,
+      "rstt/rstt.0001.bin": 2.555553685334999e-09,
+      "rstt/rstt.0002.bin": 2.267796839205971e-09,
+      "rstt/rstt.0003.bin": 2.120523090454185e-09
+    },
+    "fortran5": {
+      "amx.csv": 7.000000010748408e-07,
+      "favg/afl.q": 3.5357677668490517e-06,
+      "favg/afl.xyz": 6.661338147750939e-16,
+      "favg/favg.0000.bin": 2.8248865392987987e-06,
+      "favg/favg.0001.bin": 3.5357677668490517e-06,
+      "favg/favg.0002.bin": 1.02029857562691e-06,
+      "favg/favg.0003.bin": 1.0836477963849234e-06,
+      "flow/fl.xyz": 6.661338147750939e-16,
+      "flow/fl00100.q": 7.167945081931748e-07,
+      "flow/fl00200.q": 7.16794506416818e-07,
+      "flow/fl00300.q": 7.16794506416818e-07,
+      "mntr/mnt.01.csv": 7.490000000002356e-06,
+      "mntr/mnt.02.csv": 4.752000000000228e-06,
+      "mntr/mnt.03.csv": 6.973999999999869e-06,
+      "mntr/mnt.04.csv": 1.6227000000000602e-05,
+      "mntr/mnt.05.csv": 1.1682999999998445e-05,
+      "mntr/mnt.06.csv": 1.6202999999999357e-05,
+      "mntr/mnt.07.csv": 7.054999999998868e-06,
+      "mntr/mnt.08.csv": 4.927000000001791e-06,
+      "mntr/mnt.09.csv": 6.732999999998351e-06,
+      "nu5.csv": 1.600000000046009e-05,
+      "nu6.csv": 1.1999999999900979e-05,
+      "pth.csv": 7.000000010748408e-07,
+      "rey.csv": 0.0033039999999999736,
+      "rsd.csv": 7.000000010748408e-07,
+      "rstt/rstt.0000.bin": 3.5297134733276725e-09,
+      "rstt/rstt.0001.bin": 2.472252458307622e-09,
+      "rstt/rstt.0002.bin": 2.1172008590752966e-09,
+      "rstt/rstt.0003.bin": 2.0329158356702237e-09
+    },
+    "fortran2": {
+      "amx.csv": 0.0,
+      "favg/afl.q": 8.348877145181177e-14,
+      "favg/afl.xyz": 6.661338147750939e-16,
+      "favg/favg.0000.bin": 4.884981308350689e-14,
+      "favg/favg.0001.bin": 8.348877145181177e-14,
+      "favg/favg.0002.bin": 6.927791673660977e-14,
+      "favg/favg.0003.bin": 5.861977570020827e-14,
+      "flow/fl.xyz": 6.661338147750939e-16,
+      "flow/fl00100.q": 1.5543122344752192e-15,
+      "flow/fl00200.q": 4.440892098500626e-15,
+      "flow/fl00300.q": 8.43769498715119e-15,
+      "mntr/mnt.01.csv": 0.0,
+      "mntr/mnt.02.csv": 0.0,
+      "mntr/mnt.03.csv": 0.0,
+      "mntr/mnt.04.csv": 0.0,
+      "mntr/mnt.05.csv": 0.0,
+      "mntr/mnt.06.csv": 0.0,
+      "mntr/mnt.07.csv": 0.0,
+      "mntr/mnt.08.csv": 0.0,
+      "mntr/mnt.09.csv": 0.0,
+      "nu5.csv": 0.0,
+      "nu6.csv": 0.0,
+      "pth.csv": 0.0,
+      "rey.csv": 0.0,
+      "rsd.csv": 1.0000000003187713e-16,
+      "rstt/rstt.0000.bin": 1.8457457784393227e-15,
+      "rstt/rstt.0001.bin": 1.4988010832439613e-15,
+      "rstt/rstt.0002.bin": 1.5376155210189424e-15,
+      "rstt/rstt.0003.bin": 1.4988010832439613e-15
+    }
+  },
+  "max_absolute_errors_vs_cpp_original": {
+    "cpp2": {
+      "amx.csv": 0.0,
+      "favg/afl.q": 2.3092638912203256e-14,
+      "favg/afl.xyz": 0.0,
+      "favg/favg.0000.bin": 1.5987211554602254e-14,
+      "favg/favg.0001.bin": 1.5987211554602254e-14,
+      "favg/favg.0002.bin": 2.3092638912203256e-14,
+      "favg/favg.0003.bin": 1.4210854715202004e-14,
+      "flow/fl.xyz": 0.0,
+      "flow/fl00100.q": 6.661338147750939e-16,
+      "flow/fl00200.q": 6.661338147750939e-16,
+      "flow/fl00300.q": 7.119955666712308e-16,
+      "mntr/mnt.01.csv": 0.0,
+      "mntr/mnt.02.csv": 0.0,
+      "mntr/mnt.03.csv": 0.0,
+      "mntr/mnt.04.csv": 0.0,
+      "mntr/mnt.05.csv": 0.0,
+      "mntr/mnt.06.csv": 0.0,
+      "mntr/mnt.07.csv": 0.0,
+      "mntr/mnt.08.csv": 0.0,
+      "mntr/mnt.09.csv": 0.0,
+      "nu5.csv": 0.0,
+      "nu6.csv": 0.0,
+      "pth.csv": 0.0,
+      "rey.csv": 0.0,
+      "rsd.csv": 1.0000000003187713e-16,
+      "rstt/rstt.0000.bin": 9.94294707332144e-16,
+      "rstt/rstt.0001.bin": 3.708513530986668e-16,
+      "rstt/rstt.0002.bin": 1.0566634373043726e-15,
+      "rstt/rstt.0003.bin": 6.536654897915106e-16
+    },
+    "cpp5": {
+      "amx.csv": 7.000000010748408e-07,
+      "favg/afl.q": 3.5358163671395104e-06,
+      "favg/afl.xyz": 0.0,
+      "favg/favg.0000.bin": 2.824868584216933e-06,
+      "favg/favg.0001.bin": 3.5358163671395104e-06,
+      "favg/favg.0002.bin": 1.0202084101962328e-06,
+      "favg/favg.0003.bin": 1.0836529495961145e-06,
+      "flow/fl.xyz": 0.0,
+      "flow/fl00100.q": 7.167958120390949e-07,
+      "flow/fl00200.q": 7.167958102627381e-07,
+      "flow/fl00300.q": 7.167958102627381e-07,
+      "mntr/mnt.01.csv": 7.490000000002356e-06,
+      "mntr/mnt.02.csv": 4.752000000000228e-06,
+      "mntr/mnt.03.csv": 6.973999999999869e-06,
+      "mntr/mnt.04.csv": 1.6227000000000602e-05,
+      "mntr/mnt.05.csv": 1.1682999999998445e-05,
+      "mntr/mnt.06.csv": 1.6202999999999357e-05,
+      "mntr/mnt.07.csv": 7.054999999998868e-06,
+      "mntr/mnt.08.csv": 4.927000000001791e-06,
+      "mntr/mnt.09.csv": 6.732999999998351e-06,
+      "nu5.csv": 1.600000000046009e-05,
+      "nu6.csv": 1.1999999999900979e-05,
+      "pth.csv": 7.000000010748408e-07,
+      "rey.csv": 0.0033039999999999736,
+      "rsd.csv": 7.000000010748408e-07,
+      "rstt/rstt.0000.bin": 3.513495687532814e-09,
+      "rstt/rstt.0001.bin": 2.8835064058707616e-09,
+      "rstt/rstt.0002.bin": 2.117584774197212e-09,
+      "rstt/rstt.0003.bin": 2.0331745176349614e-09
+    },
+    "cpp6": {
+      "amx.csv": 7.000000010748408e-07,
+      "favg/afl.q": 3.5215601781879435e-06,
+      "favg/afl.xyz": 0.0,
+      "favg/favg.0000.bin": 2.826649510456747e-06,
+      "favg/favg.0001.bin": 3.5215601781879435e-06,
+      "favg/favg.0002.bin": 1.033770660963107e-06,
+      "favg/favg.0003.bin": 1.0780385935049708e-06,
+      "flow/fl.xyz": 0.0,
+      "flow/fl00100.q": 6.791954003659839e-07,
+      "flow/fl00200.q": 6.791953985896271e-07,
+      "flow/fl00300.q": 6.791953985896271e-07,
+      "mntr/mnt.01.csv": 7.490000000002356e-06,
+      "mntr/mnt.02.csv": 4.752000000000228e-06,
+      "mntr/mnt.03.csv": 6.973999999999869e-06,
+      "mntr/mnt.04.csv": 1.6227000000000602e-05,
+      "mntr/mnt.05.csv": 1.1682999999998445e-05,
+      "mntr/mnt.06.csv": 1.6202999999999357e-05,
+      "mntr/mnt.07.csv": 7.054999999998868e-06,
+      "mntr/mnt.08.csv": 4.927000000001791e-06,
+      "mntr/mnt.09.csv": 6.732999999998351e-06,
+      "nu5.csv": 1.600000000046009e-05,
+      "nu6.csv": 1.1999999999900979e-05,
+      "pth.csv": 7.000000010748408e-07,
+      "rey.csv": 0.0033039999999999736,
+      "rsd.csv": 7.000000010748408e-07,
+      "rstt/rstt.0000.bin": 3.617861725046384e-09,
+      "rstt/rstt.0001.bin": 2.5555541571797846e-09,
+      "rstt/rstt.0002.bin": 2.267796617161366e-09,
+      "rstt/rstt.0003.bin": 2.1205219802311603e-09
+    },
+    "fortran6": {
+      "amx.csv": 7.000000010748408e-07,
+      "favg/afl.q": 3.5215602151583703e-06,
+      "favg/afl.xyz": 6.661338147750939e-16,
+      "favg/favg.0000.bin": 2.826649720455432e-06,
+      "favg/favg.0001.bin": 3.5215602151583703e-06,
+      "favg/favg.0002.bin": 1.0337708348240326e-06,
+      "favg/favg.0003.bin": 1.0780390118370065e-06,
+      "flow/fl.xyz": 6.661338147750939e-16,
+      "flow/fl00100.q": 6.791944073825107e-07,
+      "flow/fl00200.q": 6.791944073825107e-07,
+      "flow/fl00300.q": 6.791944073825107e-07,
+      "mntr/mnt.01.csv": 7.490000000002356e-06,
+      "mntr/mnt.02.csv": 4.752000000000228e-06,
+      "mntr/mnt.03.csv": 6.973999999999869e-06,
+      "mntr/mnt.04.csv": 1.6227000000000602e-05,
+      "mntr/mnt.05.csv": 1.1682999999998445e-05,
+      "mntr/mnt.06.csv": 1.6202999999999357e-05,
+      "mntr/mnt.07.csv": 7.054999999998868e-06,
+      "mntr/mnt.08.csv": 4.927000000001791e-06,
+      "mntr/mnt.09.csv": 6.732999999998351e-06,
+      "nu5.csv": 1.600000000046009e-05,
+      "nu6.csv": 1.1999999999900979e-05,
+      "pth.csv": 7.000000010748408e-07,
+      "rey.csv": 0.0033039999999999736,
+      "rsd.csv": 7.000000010748408e-07,
+      "rstt/rstt.0000.bin": 3.61787362568311e-09,
+      "rstt/rstt.0001.bin": 2.555553685334999e-09,
+      "rstt/rstt.0002.bin": 2.267796839205971e-09,
+      "rstt/rstt.0003.bin": 2.120523090454185e-09
+    },
+    "fortran5": {
+      "amx.csv": 7.000000010748408e-07,
+      "favg/afl.q": 3.535767766571496e-06,
+      "favg/afl.xyz": 6.661338147750939e-16,
+      "favg/favg.0000.bin": 2.824886539687377e-06,
+      "favg/favg.0001.bin": 3.535767766571496e-06,
+      "favg/favg.0002.bin": 1.0202985758489547e-06,
+      "favg/favg.0003.bin": 1.083647799937637e-06,
+      "flow/fl.xyz": 6.661338147750939e-16,
+      "flow/fl00100.q": 7.167945081931748e-07,
+      "flow/fl00200.q": 7.16794506416818e-07,
+      "flow/fl00300.q": 7.16794506416818e-07,
+      "mntr/mnt.01.csv": 7.490000000002356e-06,
+      "mntr/mnt.02.csv": 4.752000000000228e-06,
+      "mntr/mnt.03.csv": 6.973999999999869e-06,
+      "mntr/mnt.04.csv": 1.6227000000000602e-05,
+      "mntr/mnt.05.csv": 1.1682999999998445e-05,
+      "mntr/mnt.06.csv": 1.6202999999999357e-05,
+      "mntr/mnt.07.csv": 7.054999999998868e-06,
+      "mntr/mnt.08.csv": 4.927000000001791e-06,
+      "mntr/mnt.09.csv": 6.732999999998351e-06,
+      "nu5.csv": 1.600000000046009e-05,
+      "nu6.csv": 1.1999999999900979e-05,
+      "pth.csv": 7.000000010748408e-07,
+      "rey.csv": 0.0033039999999999736,
+      "rsd.csv": 7.000000010748408e-07,
+      "rstt/rstt.0000.bin": 3.5297133835557326e-09,
+      "rstt/rstt.0001.bin": 2.472252458307622e-09,
+      "rstt/rstt.0002.bin": 2.1172008590752966e-09,
+      "rstt/rstt.0003.bin": 2.0329158356702237e-09
+    },
+    "fortran2": {
+      "amx.csv": 0.0,
+      "favg/afl.q": 8.526512829121202e-14,
+      "favg/afl.xyz": 6.661338147750939e-16,
+      "favg/favg.0000.bin": 4.884981308350689e-14,
+      "favg/favg.0001.bin": 8.526512829121202e-14,
+      "favg/favg.0002.bin": 6.572520305780927e-14,
+      "favg/favg.0003.bin": 6.039613253960852e-14,
+      "flow/fl.xyz": 6.661338147750939e-16,
+      "flow/fl00100.q": 1.5543122344752192e-15,
+      "flow/fl00200.q": 4.440892098500626e-15,
+      "flow/fl00300.q": 8.43769498715119e-15,
+      "mntr/mnt.01.csv": 0.0,
+      "mntr/mnt.02.csv": 0.0,
+      "mntr/mnt.03.csv": 0.0,
+      "mntr/mnt.04.csv": 0.0,
+      "mntr/mnt.05.csv": 0.0,
+      "mntr/mnt.06.csv": 0.0,
+      "mntr/mnt.07.csv": 0.0,
+      "mntr/mnt.08.csv": 0.0,
+      "mntr/mnt.09.csv": 0.0,
+      "nu5.csv": 0.0,
+      "nu6.csv": 0.0,
+      "pth.csv": 0.0,
+      "rey.csv": 0.0,
+      "rsd.csv": 1.0000000003187713e-16,
+      "rstt/rstt.0000.bin": 2.1198320876436583e-15,
+      "rstt/rstt.0001.bin": 1.5265566588595902e-15,
+      "rstt/rstt.0002.bin": 1.7069679003611782e-15,
+      "rstt/rstt.0003.bin": 1.5265566588595902e-15
+    }
+  },
+  "median_wall_s": {
+    "cpp2": 33.2551259319298,
+    "cpp5": 24.680920223589055,
+    "cpp6": 24.04296524252277,
+    "fortran6": 20.970465202466585,
+    "fortran5": 21.209311793907546,
+    "fortran2": 51.066437781904824
+  },
+  "paired_ratios": {
+    "fortran2/cpp2": {
+      "rounds": [
+        1.542081423819196,
+        1.5290889066972708
+      ],
+      "median": 1.5355851652582335
+    },
+    "cpp2/fortran5": {
+      "rounds": [
+        1.6158651874386352,
+        1.5226470580206297
+      ],
+      "median": 1.5692561227296324
+    },
+    "cpp2/fortran6": {
+      "rounds": [
+        1.5582498890622274,
+        1.6144548185476524
+      ],
+      "median": 1.5863523538049398
+    },
+    "fortran2/fortran5": {
+      "rounds": [
+        2.4917956889452424,
+        2.3282627252345804
+      ],
+      "median": 2.410029207089911
+    },
+    "fortran2/fortran6": {
+      "rounds": [
+        2.4029482075911837,
+        2.4686449534051707
+      ],
+      "median": 2.4357965804981774
+    },
+    "cpp2/cpp5": {
+      "rounds": [
+        1.3367803874980195,
+        1.3582304297854444
+      ],
+      "median": 1.347505408641732
+    },
+    "cpp2/cpp6": {
+      "rounds": [
+        1.4227876193935471,
+        1.3455471725294716
+      ],
+      "median": 1.3841673959615095
+    },
+    "cpp5/fortran5": {
+      "rounds": [
+        1.208773858855727,
+        1.121052087060925
+      ],
+      "median": 1.164912972958326
+    },
+    "cpp6/fortran6": {
+      "rounds": [
+        1.0952090584864802,
+        1.1998500323943797
+      ],
+      "median": 1.14752954544043
+    }
+  },
+  "date": "2026-12-01",
+  "cpu": "Intel Core Ultra 9 275HX",
+  "baseline_cpp_revision": "8347085",
+  "native_cpp_source_revision": "2b6b1f47cf93c10adcc42b9b4572f8c014c97934",
+  "reference_fortran_revision": "ed5681c",
+  "result_excludes_cpu_timing_fields": true,
+  "pressure_residual_norm": "global max |b-Ap| / global max |b|",
+  "third_stage_source": "rsd.csv reports the final RK substage of each time step. independent_residual_audit covers all three stages.",
+  "cumulative_control": {
+    "baseline_cpp_binary_sha256": "660c9b864201dd2156e42de5000df1d8e0e4904ee04a1bb4da3e17a25c98bc75",
+    "native_cpp_binary_sha256": "4110816a2c4b9e345173108cded131ecda5c495d460e152fd8c91626f216bc4e",
+    "order": [
+      [
+        "original",
+        "2",
+        "5",
+        "6"
+      ],
+      [
+        "6",
+        "5",
+        "2",
+        "original"
+      ]
+    ],
+    "baseline_mode": 2,
+    "runs": [
+      {
+        "mode": "original",
+        "round": 1,
+        "wall_s": 106.44331118185073,
+        "steps": 610,
+        "scientific_files": 29,
+        "max_absolute_error_vs_original": 0.0,
+        "worst_file": "amx.csv",
+        "same_scientific_outputs_as_primary_run_byte_for_byte": true,
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 106.197844,
+            "other_busy_on_cpu_s_estimate": 0.0221559999999954,
+            "runqueue_wait_s": 0.027814211000000002,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 106.178551,
+            "other_busy_on_cpu_s_estimate": 0.011448999999998932,
+            "runqueue_wait_s": 0.012788644,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 106.19547,
+            "other_busy_on_cpu_s_estimate": 0.0045300000000025875,
+            "runqueue_wait_s": 0.005749947,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 106.18771,
+            "other_busy_on_cpu_s_estimate": 0.01229000000000724,
+            "runqueue_wait_s": 0.015567329000000001,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "original",
+        "round": 2,
+        "wall_s": 106.50916883093305,
+        "steps": 610,
+        "scientific_files": 29,
+        "max_absolute_error_vs_original": 0.0,
+        "worst_file": "amx.csv",
+        "same_scientific_outputs_as_primary_run_byte_for_byte": true,
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 106.25850600000001,
+            "other_busy_on_cpu_s_estimate": 0.02149399999998991,
+            "runqueue_wait_s": 0.021007502,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 106.240532,
+            "other_busy_on_cpu_s_estimate": 0.01946800000000337,
+            "runqueue_wait_s": 0.010561967,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 106.24706,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.008164011,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 106.252116,
+            "other_busy_on_cpu_s_estimate": 0.017883999999995126,
+            "runqueue_wait_s": 0.006338874,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "2",
+        "round": 1,
+        "wall_s": 32.96996316080913,
+        "steps": 610,
+        "scientific_files": 29,
+        "max_absolute_error_vs_original": 2.3092638912203256e-14,
+        "worst_file": "favg/afl.q",
+        "same_scientific_outputs_as_primary_run_byte_for_byte": true,
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 32.690381,
+            "other_busy_on_cpu_s_estimate": 0.00961900000000071,
+            "runqueue_wait_s": 0.009634567,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 32.721924,
+            "other_busy_on_cpu_s_estimate": 0.008075999999995531,
+            "runqueue_wait_s": 0.010429758,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 32.729957000000006,
+            "other_busy_on_cpu_s_estimate": 0.010042999999996027,
+            "runqueue_wait_s": 0.005308684,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 32.7024,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.005810372,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "2",
+        "round": 2,
+        "wall_s": 34.02913463092409,
+        "steps": 610,
+        "scientific_files": 29,
+        "max_absolute_error_vs_original": 2.3092638912203256e-14,
+        "worst_file": "favg/afl.q",
+        "same_scientific_outputs_as_primary_run_byte_for_byte": true,
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 33.722654999999996,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.010592794,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 33.808315,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.010347735,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 33.796981,
+            "other_busy_on_cpu_s_estimate": 0.013018999999999892,
+            "runqueue_wait_s": 0.005814257000000001,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 33.797744,
+            "other_busy_on_cpu_s_estimate": 0.002255999999995595,
+            "runqueue_wait_s": 0.005394454,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "5",
+        "round": 1,
+        "wall_s": 24.18453743401915,
+        "steps": 610,
+        "scientific_files": 29,
+        "max_absolute_error_vs_original": 0.0033039999999999736,
+        "worst_file": "rey.csv",
+        "same_scientific_outputs_as_primary_run_byte_for_byte": true,
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 23.916595,
+            "other_busy_on_cpu_s_estimate": 0.013404999999998779,
+            "runqueue_wait_s": 0.009626682000000001,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 23.947226999999998,
+            "other_busy_on_cpu_s_estimate": 0.0027730000000012467,
+            "runqueue_wait_s": 0.006533329,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 23.950657,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.004387415,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 23.950720999999998,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.004720567,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "5",
+        "round": 2,
+        "wall_s": 23.921484902035445,
+        "steps": 610,
+        "scientific_files": 29,
+        "max_absolute_error_vs_original": 0.0033039999999999736,
+        "worst_file": "rey.csv",
+        "same_scientific_outputs_as_primary_run_byte_for_byte": true,
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 23.700148,
+            "other_busy_on_cpu_s_estimate": 0.009852000000002192,
+            "runqueue_wait_s": 0.007937038,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 23.697252,
+            "other_busy_on_cpu_s_estimate": 0.0027480000000004168,
+            "runqueue_wait_s": 0.008539081,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 23.704767,
+            "other_busy_on_cpu_s_estimate": 0.005233000000000487,
+            "runqueue_wait_s": 0.005214957,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 23.701022,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.0050573120000000004,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "6",
+        "round": 1,
+        "wall_s": 24.232232860056683,
+        "steps": 610,
+        "scientific_files": 29,
+        "max_absolute_error_vs_original": 0.0033039999999999736,
+        "worst_file": "rey.csv",
+        "same_scientific_outputs_as_primary_run_byte_for_byte": true,
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 23.985456000000003,
+            "other_busy_on_cpu_s_estimate": 0.004543999999995663,
+            "runqueue_wait_s": 0.010408799,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 23.984817,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.009251118000000001,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 23.989183999999998,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.004484256000000001,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 23.990548,
+            "other_busy_on_cpu_s_estimate": 0.0,
+            "runqueue_wait_s": 0.004480823,
+            "steal_s": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "6",
+        "round": 2,
+        "wall_s": 24.07691142708063,
+        "steps": 610,
+        "scientific_files": 29,
+        "max_absolute_error_vs_original": 0.0033039999999999736,
+        "worst_file": "rey.csv",
+        "same_scientific_outputs_as_primary_run_byte_for_byte": true,
+        "ranks": [
+          {
+            "mpi_local_rank": 0,
+            "cpu": 4,
+            "process_cpu_s": 23.834269999999997,
+            "other_busy_on_cpu_s_estimate": 0.0057300000000033435,
+            "runqueue_wait_s": 0.008120931000000001,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 1,
+            "cpu": 5,
+            "process_cpu_s": 23.773363,
+            "other_busy_on_cpu_s_estimate": 0.006637000000001336,
+            "runqueue_wait_s": 0.008967205,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 2,
+            "cpu": 6,
+            "process_cpu_s": 23.847623000000002,
+            "other_busy_on_cpu_s_estimate": 0.0023769999999991853,
+            "runqueue_wait_s": 0.006035805,
+            "steal_s": 0.0
+          },
+          {
+            "mpi_local_rank": 3,
+            "cpu": 7,
+            "process_cpu_s": 23.828394,
+            "other_busy_on_cpu_s_estimate": 0.001605999999998886,
+            "runqueue_wait_s": 0.00452184,
+            "steal_s": 0.0
+          }
+        ]
+      }
+    ],
+    "ratio_statistic": "median of original/native times within the same round",
+    "median_wall_s": {
+      "original": 106.47624000639189,
+      "2": 33.49954889586661,
+      "5": 24.053011168027297,
+      "6": 24.154572143568657
+    },
+    "paired_ratios": {
+      "original/2": {
+        "rounds": [
+          3.2284934824670413,
+          3.1299405637586353
+        ],
+        "median": 3.1792170231128383
+      },
+      "original/5": {
+        "rounds": [
+          4.401296136932617,
+          4.452448051076893
+        ],
+        "median": 4.4268720940047555
+      },
+      "original/6": {
+        "rounds": [
+          4.392633225199279,
+          4.423705638221367
+        ],
+        "median": 4.4081694317103235
+      }
+    }
+  },
+  "independent_residual_audit": {
+    "5": {
+      "projections": 1830,
+      "startup_projections": 9,
+      "max_relative_residual_startup": 2.406126926821005e-06,
+      "max_relative_residual_by_stage": [
+        0.009966882557764482,
+        0.009973370314825801,
+        0.009990664245347754
+      ],
+      "max_relative_residual": 0.009990664245347754,
+      "target_after_startup": 0.01,
+      "max_difference_from_solver_reported_ratio": 8.044780119842443e-16,
+      "outputs_and_history_identical_to_uninstrumented": true
+    },
+    "6": {
+      "projections": 1830,
+      "startup_projections": 12,
+      "max_relative_residual_startup": 4.141374511899761e-06,
+      "max_relative_residual_by_stage": [
+        0.002489482048369411,
+        0.0024862901888995687,
+        0.0024922727752490145
+      ],
+      "max_relative_residual": 0.0024922727752490145,
+      "target_after_startup": 0.0025,
+      "max_difference_from_solver_reported_ratio": 7.710494332043797e-16,
+      "outputs_and_history_identical_to_uninstrumented": true
+    }
+  },
+  "branch_checks": {
+    "tight-5": {
+      "control": "Fortran, same mode and tighter input rerp=1e-8",
+      "steps": 10,
+      "files": 27,
+      "max_absolute_error": 1.0089706847793423e-12,
+      "worst_file": "favg/afl.q",
+      "per_file_max_absolute_error": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 1.0089706847793423e-12,
+        "favg/afl.xyz": 6.661338147750939e-16,
+        "favg/favg.0000.bin": 8.490985692333197e-13,
+        "favg/favg.0001.bin": 1.0089706847793423e-12,
+        "favg/favg.0002.bin": 8.490985692333197e-13,
+        "favg/favg.0003.bin": 9.094947017729282e-13,
+        "flow/fl.xyz": 6.661338147750939e-16,
+        "flow/fl00005.q": 6.217248937900877e-15,
+        "mntr/mnt.01.csv": 0.0,
+        "mntr/mnt.02.csv": 0.0,
+        "mntr/mnt.03.csv": 0.0,
+        "mntr/mnt.04.csv": 0.0,
+        "mntr/mnt.05.csv": 0.0,
+        "mntr/mnt.06.csv": 1.0000000027804608e-12,
+        "mntr/mnt.07.csv": 0.0,
+        "mntr/mnt.08.csv": 0.0,
+        "mntr/mnt.09.csv": 0.0,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 7.001000000001709e-18,
+        "rstt/rstt.0000.bin": 1.9984014443252818e-15,
+        "rstt/rstt.0001.bin": 4.130769619588304e-15,
+        "rstt/rstt.0002.bin": 1.9984014443252818e-15,
+        "rstt/rstt.0003.bin": 4.962393343466154e-15
+      },
+      "same_time_grid": true,
+      "same_pressure_history": true,
+      "stage_iterations": 122,
+      "runtime_pgs_fallbacks": 0,
+      "periodic_pgs_selected": false,
+      "max_logged_third_stage_relative_residual": 2.0454485077766105e-09
+    },
+    "restart-5": {
+      "control": "Fortran, same mode, common original C++ PGS checkpoints and averages",
+      "steps": 6,
+      "files": 27,
+      "max_absolute_error": 1.7712832069138873e-12,
+      "worst_file": "rstt/rstt.0003.bin",
+      "per_file_max_absolute_error": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 5.222489107836736e-13,
+        "favg/afl.xyz": 6.661338147750939e-16,
+        "favg/favg.0000.bin": 5.1514348342607263e-14,
+        "favg/favg.0001.bin": 4.68070027181966e-13,
+        "favg/favg.0002.bin": 6.572520305780927e-14,
+        "favg/favg.0003.bin": 5.222489107836736e-13,
+        "flow/fl.xyz": 6.661338147750939e-16,
+        "flow/fl00303.q": 1.0908352129565535e-12,
+        "mntr/mnt.01.csv": 0.0,
+        "mntr/mnt.02.csv": 0.0,
+        "mntr/mnt.03.csv": 0.0,
+        "mntr/mnt.04.csv": 0.0,
+        "mntr/mnt.05.csv": 0.0,
+        "mntr/mnt.06.csv": 0.0,
+        "mntr/mnt.07.csv": 0.0,
+        "mntr/mnt.08.csv": 0.0,
+        "mntr/mnt.09.csv": 0.0,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 1.4935000000002299e-15,
+        "rstt/rstt.0000.bin": 5.043033509023273e-13,
+        "rstt/rstt.0001.bin": 1.499437997810188e-12,
+        "rstt/rstt.0002.bin": 1.2669101878692857e-12,
+        "rstt/rstt.0003.bin": 1.7712832069138873e-12
+      },
+      "same_time_grid": true,
+      "same_pressure_history": true,
+      "stage_iterations": 48,
+      "runtime_pgs_fallbacks": 0,
+      "periodic_pgs_selected": false,
+      "max_logged_third_stage_relative_residual": 0.004420775891350206
+    },
+    "tight-6": {
+      "control": "Fortran, same mode and tighter input rerp=1e-8",
+      "steps": 10,
+      "files": 27,
+      "max_absolute_error": 1.0089706847793423e-12,
+      "worst_file": "favg/afl.q",
+      "per_file_max_absolute_error": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 1.0089706847793423e-12,
+        "favg/afl.xyz": 6.661338147750939e-16,
+        "favg/favg.0000.bin": 8.260059303211165e-13,
+        "favg/favg.0001.bin": 1.0089706847793423e-12,
+        "favg/favg.0002.bin": 8.242295734817162e-13,
+        "favg/favg.0003.bin": 9.112710586123285e-13,
+        "flow/fl.xyz": 6.661338147750939e-16,
+        "flow/fl00005.q": 6.439293542825908e-15,
+        "mntr/mnt.01.csv": 0.0,
+        "mntr/mnt.02.csv": 0.0,
+        "mntr/mnt.03.csv": 0.0,
+        "mntr/mnt.04.csv": 0.0,
+        "mntr/mnt.05.csv": 0.0,
+        "mntr/mnt.06.csv": 1.0000000027804608e-12,
+        "mntr/mnt.07.csv": 0.0,
+        "mntr/mnt.08.csv": 0.0,
+        "mntr/mnt.09.csv": 0.0,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 7.001000000001709e-18,
+        "rstt/rstt.0000.bin": 1.9984014443252818e-15,
+        "rstt/rstt.0001.bin": 4.018561470999632e-15,
+        "rstt/rstt.0002.bin": 1.9984014443252818e-15,
+        "rstt/rstt.0003.bin": 4.9439619065339e-15
+      },
+      "same_time_grid": true,
+      "same_pressure_history": true,
+      "stage_iterations": 117,
+      "runtime_pgs_fallbacks": 0,
+      "periodic_pgs_selected": false,
+      "max_logged_third_stage_relative_residual": 2.0454485077766105e-09
+    },
+    "restart-6": {
+      "control": "Fortran, same mode, common original C++ PGS checkpoints and averages",
+      "steps": 6,
+      "files": 27,
+      "max_absolute_error": 7.86922610407359e-14,
+      "worst_file": "rstt/rstt.0001.bin",
+      "per_file_max_absolute_error": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 1.4210854715202004e-14,
+        "favg/afl.xyz": 6.661338147750939e-16,
+        "favg/favg.0000.bin": 1.4210854715202004e-14,
+        "favg/favg.0001.bin": 1.4210854715202004e-14,
+        "favg/favg.0002.bin": 8.881784197001252e-15,
+        "favg/favg.0003.bin": 7.105427357601002e-15,
+        "flow/fl.xyz": 6.661338147750939e-16,
+        "flow/fl00303.q": 7.702638440271192e-14,
+        "mntr/mnt.01.csv": 0.0,
+        "mntr/mnt.02.csv": 0.0,
+        "mntr/mnt.03.csv": 0.0,
+        "mntr/mnt.04.csv": 0.0,
+        "mntr/mnt.05.csv": 0.0,
+        "mntr/mnt.06.csv": 0.0,
+        "mntr/mnt.07.csv": 0.0,
+        "mntr/mnt.08.csv": 0.0,
+        "mntr/mnt.09.csv": 0.0,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 4.000000001275085e-16,
+        "rstt/rstt.0000.bin": 6.956241138666996e-14,
+        "rstt/rstt.0001.bin": 7.86922610407359e-14,
+        "rstt/rstt.0002.bin": 7.352668821014596e-14,
+        "rstt/rstt.0003.bin": 7.089294429274418e-14
+      },
+      "same_time_grid": true,
+      "same_pressure_history": true,
+      "stage_iterations": 60,
+      "runtime_pgs_fallbacks": 0,
+      "periodic_pgs_selected": false,
+      "max_logged_third_stage_relative_residual": 0.0006439553231232661
+    },
+    "eight": {
+      "control": "Fortran in the same MPI layout and pressure mode",
+      "steps": 10,
+      "files": 35,
+      "max_absolute_error": 4.408175158232552e-09,
+      "worst_file": "favg/afl.q",
+      "per_file_max_absolute_error": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 4.408175158232552e-09,
+        "favg/afl.xyz": 6.661338147750939e-16,
+        "favg/favg.0000.bin": 2.745904836842783e-09,
+        "favg/favg.0001.bin": 4.408175158232552e-09,
+        "favg/favg.0002.bin": 3.0040947507359306e-09,
+        "favg/favg.0003.bin": 3.872377973834773e-09,
+        "favg/favg.0004.bin": 2.738346438491135e-09,
+        "favg/favg.0005.bin": 4.40261338496839e-09,
+        "favg/favg.0006.bin": 3.0015154806051214e-09,
+        "favg/favg.0007.bin": 3.866130526830602e-09,
+        "flow/fl.xyz": 6.661338147750939e-16,
+        "flow/fl00005.q": 2.5922123876673947e-12,
+        "mntr/mnt.01.csv": 9.999999960041972e-12,
+        "mntr/mnt.02.csv": 0.0,
+        "mntr/mnt.03.csv": 9.999999960041972e-11,
+        "mntr/mnt.04.csv": 4.000000000957448e-12,
+        "mntr/mnt.05.csv": 1.1000000000091882e-11,
+        "mntr/mnt.06.csv": 5.3000000001674754e-12,
+        "mntr/mnt.07.csv": 1.0000000003410059e-10,
+        "mntr/mnt.08.csv": 9.999999987147026e-12,
+        "mntr/mnt.09.csv": 0.0,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 1.1700999999999358e-12,
+        "rstt/rstt.0000.bin": 6.26858550419225e-11,
+        "rstt/rstt.0001.bin": 6.617345191771429e-11,
+        "rstt/rstt.0002.bin": 4.4248480042790445e-11,
+        "rstt/rstt.0003.bin": 2.996732961606241e-11,
+        "rstt/rstt.0004.bin": 6.275152077649115e-11,
+        "rstt/rstt.0005.bin": 6.613930930710055e-11,
+        "rstt/rstt.0006.bin": 4.4254221137239244e-11,
+        "rstt/rstt.0007.bin": 2.9533474732619525e-11
+      },
+      "same_time_grid": true,
+      "same_pressure_history": true,
+      "stage_iterations": 51,
+      "runtime_pgs_fallbacks": 0,
+      "periodic_pgs_selected": false,
+      "max_logged_third_stage_relative_residual": 0.0008522855580508
+    },
+    "eight-ob": {
+      "control": "Fortran, same constant-density case and mode",
+      "steps": 10,
+      "files": 34,
+      "max_absolute_error": 1.2605613797234128e-07,
+      "worst_file": "favg/afl.q",
+      "per_file_max_absolute_error": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 1.2605613797234128e-07,
+        "favg/afl.xyz": 6.661338147750939e-16,
+        "favg/favg.0000.bin": 9.85591483981807e-08,
+        "favg/favg.0001.bin": 9.70046567516647e-08,
+        "favg/favg.0002.bin": 1.2605613797234128e-07,
+        "favg/favg.0003.bin": 8.905872661557623e-08,
+        "favg/favg.0004.bin": 8.329380918326024e-08,
+        "favg/favg.0005.bin": 1.115624534975268e-07,
+        "favg/favg.0006.bin": 8.958618735732671e-08,
+        "favg/favg.0007.bin": 1.1702066160523827e-07,
+        "flow/fl.xyz": 6.661338147750939e-16,
+        "flow/fl00005.q": 4.96771399548991e-09,
+        "mntr/mnt.01.csv": 1.0000000012083676e-09,
+        "mntr/mnt.02.csv": 4.499999999975986e-11,
+        "mntr/mnt.03.csv": 9.999999994736442e-10,
+        "mntr/mnt.04.csv": 1.9880000000010896e-11,
+        "mntr/mnt.05.csv": 1.5400000000170987e-11,
+        "mntr/mnt.06.csv": 1.1000000000091882e-11,
+        "mntr/mnt.07.csv": 9.999999994736442e-10,
+        "mntr/mnt.08.csv": 4.2999999999281135e-11,
+        "mntr/mnt.09.csv": 1.0000000029430911e-09,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 2.1239000000000737e-11,
+        "rstt/rstt.0000.bin": 6.429257264593813e-09,
+        "rstt/rstt.0001.bin": 5.6533120413985744e-09,
+        "rstt/rstt.0002.bin": 6.092935536964814e-09,
+        "rstt/rstt.0003.bin": 5.610998197644844e-09,
+        "rstt/rstt.0004.bin": 7.082241592945679e-09,
+        "rstt/rstt.0005.bin": 7.667335259263798e-09,
+        "rstt/rstt.0006.bin": 7.151732988886763e-09,
+        "rstt/rstt.0007.bin": 8.02721551045838e-09
+      },
+      "same_time_grid": true,
+      "same_pressure_history": true,
+      "stage_iterations": 29,
+      "runtime_pgs_fallbacks": 0,
+      "periodic_pgs_selected": false,
+      "max_logged_third_stage_relative_residual": 0.00816704142562982
+    },
+    "general-y": {
+      "control": "Fortran in the same MPI layout and pressure mode",
+      "steps": 10,
+      "files": 27,
+      "max_absolute_error": 0.00044394089000000006,
+      "worst_file": "mntr/mnt.05.csv",
+      "per_file_max_absolute_error": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 1.2465631726854554e-07,
+        "favg/afl.xyz": 6.661338147750939e-16,
+        "favg/favg.0000.bin": 1.2161662432674802e-07,
+        "favg/favg.0001.bin": 1.0471268119260912e-07,
+        "favg/favg.0002.bin": 9.378709897589488e-08,
+        "favg/favg.0003.bin": 1.2465631726854554e-07,
+        "flow/fl.xyz": 6.661338147750939e-16,
+        "flow/fl00005.q": 7.017952307611028e-10,
+        "mntr/mnt.01.csv": 2.0000000093556292e-10,
+        "mntr/mnt.02.csv": 2.0000000006820118e-10,
+        "mntr/mnt.03.csv": 2.0000000006820118e-10,
+        "mntr/mnt.04.csv": 0.000138669142,
+        "mntr/mnt.05.csv": 0.00044394089000000006,
+        "mntr/mnt.06.csv": 0.00020015403099999998,
+        "mntr/mnt.07.csv": 1.3999999996100465e-09,
+        "mntr/mnt.08.csv": 1.0000000012083676e-09,
+        "mntr/mnt.09.csv": 9.999999994736442e-10,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 2.533499999999948e-11,
+        "rstt/rstt.0000.bin": 1.7574200081305058e-09,
+        "rstt/rstt.0001.bin": 1.1841372025988856e-09,
+        "rstt/rstt.0002.bin": 1.0708447192126977e-09,
+        "rstt/rstt.0003.bin": 1.3797750195534454e-09
+      },
+      "same_time_grid": true,
+      "same_pressure_history": true,
+      "stage_iterations": 54,
+      "runtime_pgs_fallbacks": 0,
+      "periodic_pgs_selected": false,
+      "max_logged_third_stage_relative_residual": 0.006994917518398514
+    },
+    "general-y-pgs-control": {
+      "control": "C++ versus Fortran, both using the legacy PGS",
+      "steps": 10,
+      "files": 27,
+      "max_absolute_error": 0.00044393758,
+      "worst_file": "mntr/mnt.05.csv",
+      "per_file_max_absolute_error": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 6.075140390748857e-13,
+        "favg/afl.xyz": 6.661338147750939e-16,
+        "favg/favg.0000.bin": 5.808686864838819e-13,
+        "favg/favg.0001.bin": 5.950795411990839e-13,
+        "favg/favg.0002.bin": 5.933031843596837e-13,
+        "favg/favg.0003.bin": 6.075140390748857e-13,
+        "flow/fl.xyz": 6.661338147750939e-16,
+        "flow/fl00005.q": 2.5979218776228663e-14,
+        "mntr/mnt.01.csv": 0.0,
+        "mntr/mnt.02.csv": 0.0,
+        "mntr/mnt.03.csv": 0.0,
+        "mntr/mnt.04.csv": 0.00013865816400000002,
+        "mntr/mnt.05.csv": 0.00044393758,
+        "mntr/mnt.06.csv": 0.00020016182499999998,
+        "mntr/mnt.07.csv": 0.0,
+        "mntr/mnt.08.csv": 0.0,
+        "mntr/mnt.09.csv": 0.0,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 0.0,
+        "rstt/rstt.0000.bin": 2.525757381022231e-15,
+        "rstt/rstt.0001.bin": 2.796374243274613e-15,
+        "rstt/rstt.0002.bin": 2.789435349370706e-15,
+        "rstt/rstt.0003.bin": 2.463307335887066e-15
+      },
+      "same_time_grid": true,
+      "same_pressure_history": true,
+      "stage_iterations": 89,
+      "runtime_pgs_fallbacks": 0,
+      "periodic_pgs_selected": false,
+      "max_logged_third_stage_relative_residual": 0.007834072477757921
+    },
+    "pencil-z": {
+      "control": "Fortran in the same MPI layout and pressure mode",
+      "steps": 10,
+      "files": 27,
+      "max_absolute_error": 0.00044395499999999935,
+      "worst_file": "mntr/mnt.05.csv",
+      "per_file_max_absolute_error": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 4.659090890868356e-09,
+        "favg/afl.xyz": 6.661338147750939e-16,
+        "favg/favg.0000.bin": 4.350109605866237e-09,
+        "favg/favg.0001.bin": 1.6207299655720663e-11,
+        "favg/favg.0002.bin": 1.5652318101979116e-11,
+        "favg/favg.0003.bin": 4.659090890868356e-09,
+        "flow/fl.xyz": 6.661338147750939e-16,
+        "flow/fl00005.q": 3.264550386744211e-12,
+        "mntr/mnt.01.csv": 1.0000000003410059e-10,
+        "mntr/mnt.02.csv": 0.00013975580000000036,
+        "mntr/mnt.03.csv": 9.999999960041972e-11,
+        "mntr/mnt.04.csv": 1.1000000000091882e-11,
+        "mntr/mnt.05.csv": 0.00044395499999999935,
+        "mntr/mnt.06.csv": 6.399999999499037e-12,
+        "mntr/mnt.07.csv": 1.0000000003410059e-10,
+        "mntr/mnt.08.csv": 0.00017071789999999892,
+        "mntr/mnt.09.csv": 0.0,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 1.1230000000002245e-12,
+        "rstt/rstt.0000.bin": 4.6193006884853727e-11,
+        "rstt/rstt.0001.bin": 1.2910298264473541e-11,
+        "rstt/rstt.0002.bin": 2.1285546784356735e-11,
+        "rstt/rstt.0003.bin": 3.313868483009047e-11
+      },
+      "same_time_grid": true,
+      "same_pressure_history": true,
+      "stage_iterations": 51,
+      "runtime_pgs_fallbacks": 0,
+      "periodic_pgs_selected": false,
+      "max_logged_third_stage_relative_residual": 0.0008512364548358301
+    },
+    "pencil-z-pgs-control": {
+      "control": "C++ versus Fortran, both using the legacy PGS",
+      "steps": 10,
+      "files": 27,
+      "max_absolute_error": 0.0004439509999999997,
+      "worst_file": "mntr/mnt.05.csv",
+      "per_file_max_absolute_error": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 6.608047442568932e-13,
+        "favg/afl.xyz": 6.661338147750939e-16,
+        "favg/favg.0000.bin": 6.608047442568932e-13,
+        "favg/favg.0001.bin": 2.643718577388654e-14,
+        "favg/favg.0002.bin": 2.8696446260911834e-14,
+        "favg/favg.0003.bin": 4.0678571622265736e-13,
+        "flow/fl.xyz": 6.661338147750939e-16,
+        "flow/fl00005.q": 2.5757174171303632e-14,
+        "mntr/mnt.01.csv": 0.0,
+        "mntr/mnt.02.csv": 0.00013975589999999996,
+        "mntr/mnt.03.csv": 0.0,
+        "mntr/mnt.04.csv": 0.0,
+        "mntr/mnt.05.csv": 0.0004439509999999997,
+        "mntr/mnt.06.csv": 0.0,
+        "mntr/mnt.07.csv": 0.0,
+        "mntr/mnt.08.csv": 0.0001707184000000004,
+        "mntr/mnt.09.csv": 0.0,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 0.0,
+        "rstt/rstt.0000.bin": 4.279996496103777e-15,
+        "rstt/rstt.0001.bin": 3.682502843242383e-15,
+        "rstt/rstt.0002.bin": 3.7029298897983676e-15,
+        "rstt/rstt.0003.bin": 3.88935845335725e-15
+      },
+      "same_time_grid": true,
+      "same_pressure_history": true,
+      "stage_iterations": 92,
+      "runtime_pgs_fallbacks": 0,
+      "periodic_pgs_selected": false,
+      "max_logged_third_stage_relative_residual": 0.009015391528644733
+    },
+    "periodic-5": {
+      "control": "native C++ mode 2 with x-periodicity",
+      "steps": 10,
+      "files": 27,
+      "max_absolute_error": 0.0,
+      "worst_file": "amx.csv",
+      "per_file_max_absolute_error": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 0.0,
+        "favg/afl.xyz": 0.0,
+        "favg/favg.0000.bin": 0.0,
+        "favg/favg.0001.bin": 0.0,
+        "favg/favg.0002.bin": 0.0,
+        "favg/favg.0003.bin": 0.0,
+        "flow/fl.xyz": 0.0,
+        "flow/fl00005.q": 0.0,
+        "mntr/mnt.01.csv": 0.0,
+        "mntr/mnt.02.csv": 0.0,
+        "mntr/mnt.03.csv": 0.0,
+        "mntr/mnt.04.csv": 0.0,
+        "mntr/mnt.05.csv": 0.0,
+        "mntr/mnt.06.csv": 0.0,
+        "mntr/mnt.07.csv": 0.0,
+        "mntr/mnt.08.csv": 0.0,
+        "mntr/mnt.09.csv": 0.0,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 0.0,
+        "rstt/rstt.0000.bin": 0.0,
+        "rstt/rstt.0001.bin": 0.0,
+        "rstt/rstt.0002.bin": 0.0,
+        "rstt/rstt.0003.bin": 0.0
+      },
+      "same_time_grid": true,
+      "same_pressure_history": true,
+      "stage_iterations": 90,
+      "runtime_pgs_fallbacks": 0,
+      "periodic_pgs_selected": true,
+      "max_logged_third_stage_relative_residual": 0.00700234119707195
+    },
+    "periodic-6": {
+      "control": "native C++ mode 2 with x-periodicity",
+      "steps": 10,
+      "files": 27,
+      "max_absolute_error": 0.0,
+      "worst_file": "amx.csv",
+      "per_file_max_absolute_error": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 0.0,
+        "favg/afl.xyz": 0.0,
+        "favg/favg.0000.bin": 0.0,
+        "favg/favg.0001.bin": 0.0,
+        "favg/favg.0002.bin": 0.0,
+        "favg/favg.0003.bin": 0.0,
+        "flow/fl.xyz": 0.0,
+        "flow/fl00005.q": 0.0,
+        "mntr/mnt.01.csv": 0.0,
+        "mntr/mnt.02.csv": 0.0,
+        "mntr/mnt.03.csv": 0.0,
+        "mntr/mnt.04.csv": 0.0,
+        "mntr/mnt.05.csv": 0.0,
+        "mntr/mnt.06.csv": 0.0,
+        "mntr/mnt.07.csv": 0.0,
+        "mntr/mnt.08.csv": 0.0,
+        "mntr/mnt.09.csv": 0.0,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "pth.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 0.0,
+        "rstt/rstt.0000.bin": 0.0,
+        "rstt/rstt.0001.bin": 0.0,
+        "rstt/rstt.0002.bin": 0.0,
+        "rstt/rstt.0003.bin": 0.0
+      },
+      "same_time_grid": true,
+      "same_pressure_history": true,
+      "stage_iterations": 90,
+      "runtime_pgs_fallbacks": 0,
+      "periodic_pgs_selected": true,
+      "max_logged_third_stage_relative_residual": 0.00700234119707195
+    },
+    "four-ob-5-vs-6": {
+      "control": "native C++ smth=6, both solve the same constant-density operator",
+      "steps": 10,
+      "files": 26,
+      "max_absolute_error": 0.0,
+      "worst_file": "amx.csv",
+      "per_file_max_absolute_error": {
+        "amx.csv": 0.0,
+        "favg/afl.q": 0.0,
+        "favg/afl.xyz": 0.0,
+        "favg/favg.0000.bin": 0.0,
+        "favg/favg.0001.bin": 0.0,
+        "favg/favg.0002.bin": 0.0,
+        "favg/favg.0003.bin": 0.0,
+        "flow/fl.xyz": 0.0,
+        "flow/fl00005.q": 0.0,
+        "mntr/mnt.01.csv": 0.0,
+        "mntr/mnt.02.csv": 0.0,
+        "mntr/mnt.03.csv": 0.0,
+        "mntr/mnt.04.csv": 0.0,
+        "mntr/mnt.05.csv": 0.0,
+        "mntr/mnt.06.csv": 0.0,
+        "mntr/mnt.07.csv": 0.0,
+        "mntr/mnt.08.csv": 0.0,
+        "mntr/mnt.09.csv": 0.0,
+        "nu5.csv": 0.0,
+        "nu6.csv": 0.0,
+        "rey.csv": 0.0,
+        "rsd.csv": 0.0,
+        "rstt/rstt.0000.bin": 0.0,
+        "rstt/rstt.0001.bin": 0.0,
+        "rstt/rstt.0002.bin": 0.0,
+        "rstt/rstt.0003.bin": 0.0
+      },
+      "same_time_grid": true,
+      "same_pressure_history": true,
+      "stage_iterations": 29,
+      "runtime_pgs_fallbacks": 0,
+      "periodic_pgs_selected": false,
+      "max_logged_third_stage_relative_residual": 0.00816704142562982
+    },
+    "80-step-cpp-vs-fortran-module-5": {
+      "control": "same C++ physics, original Fortran pressure module, 80 steps with averages starting at 0",
+      "steps": 80,
+      "files": 27,
+      "same_pressure_history": true,
+      "max_absolute_error": 1.5151553789394256e-08,
+      "worst_file": "favg/afl.q",
+      "rey.csv": 0.0
+    },
+    "80-step-cpp-vs-fortran-module-6": {
+      "control": "same C++ physics, original Fortran pressure module, 80 steps with averages starting at 0",
+      "steps": 80,
+      "files": 27,
+      "same_pressure_history": true,
+      "max_absolute_error": 9.999999994736442e-10,
+      "worst_file": "mntr/mnt.03.csv",
+      "rey.csv": 0.0
+    }
+  },
+  "branch_comparison_note": "Same numerical mode is used across languages for the branch checks unless indicated. The monitor-5 discrepancy for 1x4x1 and 1x1x4 also occurs with legacy PGS in both projects. These are additional layouts, not the 1x2x2 timing case.",
+  "mpi_pressure_comparison": {
+    "cpp5": {
+      "point_to_point_sends_all_ranks": 44240,
+      "point_to_point_bytes_all_ranks": 5001314304,
+      "allreduce_calls_per_rank": 8478,
+      "iterations": 2212,
+      "all_operations": {
+        "Isend": {
+          "calls": 17696,
+          "sends": 17696,
+          "bytes": 289931264,
+          "seconds_per_rank": 0.00355092525
+        },
+        "Irecv": {
+          "calls": 17696,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 0.00230750275
+        },
+        "Sendrecv": {
+          "calls": 26544,
+          "sends": 26544,
+          "bytes": 4711383040,
+          "seconds_per_rank": 0.346641309
+        },
+        "Waitall": {
+          "calls": 8848,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 0.1355241245
+        },
+        "Allreduce": {
+          "calls": 33912,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 0.35256311425
+        },
+        "stage_elapsed": {
+          "calls": 7320,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 5.96784733375
+        }
+      },
+      "max_output_difference_from_uninstrumented": 0.0,
+      "files_and_step_history_identical_to_uninstrumented": true
+    },
+    "cpp6": {
+      "point_to_point_sends_all_ranks": 29380,
+      "point_to_point_bytes_all_ranks": 3321397248,
+      "allreduce_calls_per_rank": 8055,
+      "iterations": 1469,
+      "all_operations": {
+        "Isend": {
+          "calls": 11752,
+          "sends": 11752,
+          "bytes": 192544768,
+          "seconds_per_rank": 0.00253346325
+        },
+        "Irecv": {
+          "calls": 11752,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 0.00181489325
+        },
+        "Sendrecv": {
+          "calls": 17628,
+          "sends": 17628,
+          "bytes": 3128852480,
+          "seconds_per_rank": 0.2436445765
+        },
+        "Waitall": {
+          "calls": 5876,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 0.07784141225
+        },
+        "Allreduce": {
+          "calls": 32220,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 0.30264574025
+        },
+        "stage_elapsed": {
+          "calls": 7320,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 5.62408382475
+        }
+      },
+      "max_output_difference_from_uninstrumented": 0.0,
+      "files_and_step_history_identical_to_uninstrumented": true
+    },
+    "fortran5": {
+      "point_to_point_sends_all_ranks": 44300,
+      "point_to_point_bytes_all_ranks": 5008097280,
+      "allreduce_calls_per_rank": 8475,
+      "iterations": 2215,
+      "all_operations": {
+        "Isend": {
+          "calls": 17720,
+          "sends": 17720,
+          "bytes": 290324480,
+          "seconds_per_rank": 0.0029746095
+        },
+        "Irecv": {
+          "calls": 17720,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 0.0019172515
+        },
+        "Sendrecv": {
+          "calls": 26580,
+          "sends": 26580,
+          "bytes": 4717772800,
+          "seconds_per_rank": 0.3546523745
+        },
+        "Waitall": {
+          "calls": 8860,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 0.08890593375
+        },
+        "Allreduce": {
+          "calls": 33900,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 0.2816587595
+        },
+        "stage_elapsed": {
+          "calls": 7320,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 5.2489113775
+        }
+      },
+      "max_output_difference_from_uninstrumented": 0.0,
+      "files_and_step_history_identical_to_uninstrumented": true
+    },
+    "fortran6": {
+      "point_to_point_sends_all_ranks": 29380,
+      "point_to_point_bytes_all_ranks": 3321397248,
+      "allreduce_calls_per_rank": 8055,
+      "iterations": 1469,
+      "all_operations": {
+        "Isend": {
+          "calls": 11752,
+          "sends": 11752,
+          "bytes": 192544768,
+          "seconds_per_rank": 0.00230600675
+        },
+        "Irecv": {
+          "calls": 11752,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 0.00141511725
+        },
+        "Sendrecv": {
+          "calls": 17628,
+          "sends": 17628,
+          "bytes": 3128852480,
+          "seconds_per_rank": 0.28448335125
+        },
+        "Waitall": {
+          "calls": 5876,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 0.074577068
+        },
+        "Allreduce": {
+          "calls": 32220,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 0.32909851125
+        },
+        "stage_elapsed": {
+          "calls": 7320,
+          "sends": 0,
+          "bytes": 0,
+          "seconds_per_rank": 5.24138831475
+        }
+      },
+      "max_output_difference_from_uninstrumented": 0.0,
+      "files_and_step_history_identical_to_uninstrumented": true
+    }
+  },
+  "clean_production_build_matches_installed_and_timed_binary": true
+}
